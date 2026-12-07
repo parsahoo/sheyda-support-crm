@@ -1,0 +1,534 @@
+// Sheyda Support CRM — data contract (Prisma 6, PostgreSQL 16 + pgvector).
+// Source: docs/specs/01-prd.md §11. Times are stored UTC (D-36). IDs: see PRD §11.4.
+// Soft delete via deletedAt where present. AuditLog is append-only (DB grant: INSERT, SELECT only).
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+// ---------- Enums ----------
+
+enum Role {
+  agent
+  team_lead
+  knowledge_owner
+  admin
+}
+
+enum AgentStatus {
+  available
+  break
+  offline
+  on_call
+  acw
+}
+
+enum ChannelType {
+  chat
+  call
+  callback
+  form
+  bot_handoff
+}
+
+enum Priority {
+  critical
+  urgent
+  normal
+}
+
+enum ConversationStatus {
+  queued
+  bot
+  open
+  waiting_customer
+  snoozed
+  resolved
+}
+
+/// D-21, taxonomyVersion = 1
+enum CategoryCode {
+  C1
+  C2
+  B1
+  B3
+  B4
+  TV
+  F2
+  UNK
+}
+
+enum Outcome {
+  resolved
+  escalated
+  follow_up
+  no_answer
+  spam
+}
+
+enum IdentityStatus {
+  unverified
+  otp_verified
+  logged_in
+}
+
+enum TicketStatus {
+  open
+  waiting_external
+  done
+}
+
+enum FlamingoStatus {
+  pending_send
+  submitted
+  in_review
+  needs_info
+  fixed
+  released
+  rejected
+}
+
+enum KbStatus {
+  draft
+  shadow
+  review
+  live
+  conflict
+  expired
+  retired
+}
+
+enum KbAudience {
+  customer
+  agent_only
+}
+
+enum AutomationLevel {
+  off
+  suggest
+  bot
+  tool
+}
+
+enum SuggestionOutcome {
+  shown
+  used
+  edited
+  dismissed
+}
+
+enum HandoffReason {
+  explicit_request
+  still_issue_twice
+  low_confidence
+  sensitive_category
+  angry_tone
+  tool_failed
+}
+
+enum CallEndReason {
+  completed
+  abandoned_in_queue
+  dropped_in_call
+  missed
+  transferred
+}
+
+enum OutboxStatus {
+  pending
+  sent
+  failed
+}
+
+enum IncidentStatus {
+  active
+  resolved
+}
+
+// ---------- Staff ----------
+
+model User {
+  id            String           @id @default(cuid())
+  email         String           @unique
+  name          String
+  roles         Role[]
+  passwordHash  String
+  totpSecretEnc String
+  status        AgentStatus      @default(offline)
+  isActive      Boolean          @default(true)
+  failedLogins  Int              @default(0)
+  lockedUntil   DateTime?
+  uiPrefs       Json             @default("{}") /// { theme, panels: { [key]: { w, closed } } }
+  lastLoginAt   DateTime?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  conversations Conversation[]   @relation("Assignee")
+  statusLogs    AgentStatusLog[]
+}
+
+model AgentStatusLog {
+  id        String      @id @default(cuid())
+  userId    String
+  user      User        @relation(fields: [userId], references: [id])
+  status    AgentStatus
+  startedAt DateTime    @default(now())
+  endedAt   DateTime?
+
+  @@index([userId, startedAt])
+}
+
+// ---------- Customers ----------
+
+model Customer {
+  id            String          @id /// CUS-<base32 8>
+  sheydaUserId  String          @unique /// account id in Sheyda backend
+  displayName   String?
+  phones        CustomerPhone[]
+  conversations Conversation[]
+  tickets       Ticket[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+model CustomerPhone {
+  id         String    @id @default(cuid())
+  customerId String
+  customer   Customer  @relation(fields: [customerId], references: [id])
+  e164       String /// +989121234567 (normalized, see normalizePhone)
+  isPrimary  Boolean   @default(false)
+  verifiedAt DateTime?
+
+  @@unique([customerId, e164])
+  @@index([e164])
+}
+
+model Block {
+  id        String    @id @default(cuid())
+  e164      String    @unique
+  reason    String
+  createdBy String
+  createdAt DateTime  @default(now())
+  liftedAt  DateTime?
+  liftedBy  String?
+}
+
+// ---------- Conversations ----------
+
+model Conversation {
+  id              String             @id /// CNV-<n>
+  number          Int                @unique @default(autoincrement())
+  channel         ChannelType
+  externalId      String? /// telephony call id or chat session id
+  status          ConversationStatus @default(queued)
+  priority        Priority           @default(normal)
+  customerId      String?
+  customer        Customer?          @relation(fields: [customerId], references: [id])
+  fromE164        String?
+  assigneeId      String?
+  assignee        User?              @relation("Assignee", fields: [assigneeId], references: [id])
+  identityStatus  IdentityStatus     @default(unverified)
+  category        CategoryCode?
+  categoryReason  String? /// required when category = UNK
+  outcome         Outcome?
+  summary         String?            @db.VarChar(140)
+  slaDueAt        DateTime?
+  firstResponseAt DateTime?
+  resolvedAt      DateTime?
+  closedReason    String? /// auto_inactive | agent
+  sharedIssueId   String?
+  sharedIssue     SharedIssue?       @relation(fields: [sharedIssueId], references: [id])
+  version         Int                @default(0) /// optimistic lock (FR-QUEUE-04)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  messages        Message[]
+  followUps       FollowUp[]
+  call            Call?
+  handoff         Handoff?
+  suggestions     AiSuggestion[]
+  ticketId        String?
+  ticket          Ticket?            @relation(fields: [ticketId], references: [id])
+
+  @@index([status, priority, createdAt])
+  @@index([assigneeId, status])
+  @@index([customerId, createdAt])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  author         String /// customer | bot | user:<id> | system
+  body           String
+  isInternal     Boolean      @default(false) /// never returned by /api/public (FR-BOT-10)
+  suggestionId   String?
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+model FollowUp {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  dueAt          DateTime
+  note           String?
+  doneAt         DateTime?
+  createdBy      String
+}
+
+model Handoff {
+  id             String        @id @default(cuid())
+  conversationId String        @unique
+  conversation   Conversation  @relation(fields: [conversationId], references: [id])
+  reason         HandoffReason
+  why            String
+  botDid         String
+  remaining      String
+  createdAt      DateTime      @default(now())
+}
+
+model Call {
+  id             String         @id @default(cuid())
+  conversationId String         @unique
+  conversation   Conversation   @relation(fields: [conversationId], references: [id])
+  telephonyId    String         @unique
+  direction      String /// inbound | outbound
+  ringingAt      DateTime
+  answeredAt     DateTime?
+  endedAt        DateTime?
+  endReason      CallEndReason?
+  acwStartedAt   DateTime?
+  acwEndedAt     DateTime?
+  recordingUrl   String? /// v2, retention D-25
+  transcript     Json? /// masked segments [{ side, text, t }]
+  deleteAfter    DateTime? /// D-25 retention job
+}
+
+model Callback {
+  id         String        @id @default(cuid())
+  e164       String
+  topic      CategoryCode?
+  preferred  String /// morning | evening
+  queuedRank Int?
+  createdAt  DateTime      @default(now())
+  doneAt     DateTime?
+}
+
+// ---------- Tickets & Flamingo ----------
+
+model Ticket {
+  id            String         @id /// TKT-<n>
+  customerId    String
+  customer      Customer       @relation(fields: [customerId], references: [id])
+  ownerId       String?
+  priority      Priority       @default(normal)
+  dueAt         DateTime?
+  status        TicketStatus   @default(open)
+  category      CategoryCode
+  conversations Conversation[]
+  escalations   Escalation[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Escalation {
+  id             String        @id @default(cuid())
+  ticketId       String
+  ticket         Ticket        @relation(fields: [ticketId], references: [id])
+  idempotencyKey String        @unique
+  destination    String
+  fields         Json /// validated by contracts/category-fields.json
+  summary        String        @db.VarChar(500)
+  flamingoItemId String?
+  flamingoItem   FlamingoItem? @relation(fields: [flamingoItemId], references: [id])
+  createdBy      String
+  createdAt      DateTime      @default(now())
+}
+
+model FlamingoItem {
+  id            String         @id /// FLM-<n> from Flamingo
+  status        FlamingoStatus @default(pending_send)
+  title         String
+  fixedVersion  String?
+  affectedCount Int            @default(0)
+  lastSyncedAt  DateTime?
+  escalations   Escalation[]
+  sharedIssue   SharedIssue?
+}
+
+model SharedIssue {
+  id             String         @id @default(cuid())
+  flamingoItemId String         @unique
+  flamingoItem   FlamingoItem   @relation(fields: [flamingoItemId], references: [id])
+  conversations  Conversation[]
+  incident       Incident?
+}
+
+model Incident {
+  id            String         @id @default(cuid())
+  sharedIssueId String         @unique
+  sharedIssue   SharedIssue    @relation(fields: [sharedIssueId], references: [id])
+  category      CategoryCode
+  bannerText    String         @db.VarChar(120)
+  botText       String         @db.VarChar(300)
+  status        IncidentStatus @default(active)
+  declaredBy    String
+  declaredAt    DateTime       @default(now())
+  resolvedBy    String?
+  resolvedAt    DateTime?
+}
+
+model OutboxMessage {
+  id             String       @id @default(cuid())
+  target         String /// flamingo | sms
+  idempotencyKey String       @unique
+  payload        Json
+  status         OutboxStatus @default(pending)
+  attempts       Int          @default(0)
+  nextAttemptAt  DateTime     @default(now())
+  lastError      String?
+  createdAt      DateTime     @default(now())
+
+  @@index([status, nextAttemptAt])
+}
+
+// ---------- Knowledge ----------
+
+model Category {
+  code               CategoryCode    @id
+  taxonomyVersion    Int             @default(1)
+  isSensitive        Boolean         @default(false) /// C2, B3
+  level              AutomationLevel @default(off)
+  levelChangedAt     DateTime?
+  levelChangedBy     String? /// user id or "system:gate"
+  requiredFields     String[] /// keys from contracts/category-fields.json
+  defaultDestination String?
+}
+
+model KbItem {
+  id             String          @id /// KB-<n>
+  category       CategoryCode
+  audience       KbAudience      @default(customer)
+  channels       ChannelType[]
+  status         KbStatus        @default(draft)
+  ownerId        String
+  reviewAt       DateTime
+  expiresAt      DateTime?
+  pinnedFrom     DateTime?
+  pinnedUntil    DateTime?
+  errorCodes     String[]
+  currentVersion Int             @default(1)
+  learnedFrom    Json? /// { conversations: n, agents: n }
+  uses30d        Int             @default(0)
+  resolveRate    Float?
+  deletedAt      DateTime?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  questions      KbQuestion[]
+  versions       KbItemVersion[]
+
+  @@index([status, category])
+}
+
+model KbQuestion {
+  id        String                       @id @default(cuid())
+  kbItemId  String
+  kbItem    KbItem                       @relation(fields: [kbItemId], references: [id])
+  text      String
+  isPrimary Boolean                      @default(false)
+  embedding Unsupported("vector(1024)")?
+}
+
+model KbItemVersion {
+  id        String   @id @default(cuid())
+  kbItemId  String
+  kbItem    KbItem   @relation(fields: [kbItemId], references: [id])
+  version   Int
+  answer    String
+  editedBy  String
+  createdAt DateTime @default(now())
+
+  @@unique([kbItemId, version])
+}
+
+model KbGap {
+  id             String   @id @default(cuid())
+  conversationId String
+  note           String?
+  createdBy      String
+  createdAt      DateTime @default(now())
+}
+
+model AiSuggestion {
+  id             String            @id @default(cuid())
+  conversationId String
+  conversation   Conversation      @relation(fields: [conversationId], references: [id])
+  kind           String /// reply | category | tool
+  maskedInput    String
+  output         String
+  sourceKbItemId String?
+  confidence     Float
+  modelVersion   String
+  outcome        SuggestionOutcome @default(shown)
+  createdAt      DateTime          @default(now())
+
+  @@index([conversationId])
+}
+
+// ---------- Admin ----------
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  action     String /// phone.reveal | otp.send | subscription.activate | role.change | ...
+  entityType String
+  entityId   String
+  before     Json?
+  after      Json?
+  reason     String?
+  createdAt  DateTime @default(now())
+
+  @@index([actorId, createdAt])
+  @@index([action, createdAt])
+}
+
+model BusinessHours {
+  weekday  Int     @id /// 0 = Saturday ... 6 = Friday
+  opensAt  String? /// "09:00", null = closed
+  closesAt String?
+}
+
+model Holiday {
+  date  DateTime @id @db.Date
+  title String
+}
+
+model SlaPolicy {
+  priority          Priority @id
+  firstResponseMins Int
+}
+
+model Macro {
+  id        String        @id @default(cuid())
+  key       String        @unique /// used after #
+  body      String
+  category  CategoryCode?
+  createdBy String
+  updatedAt DateTime      @updatedAt
+}
+
+model AnalyticsEvent {
+  id         String   @id @default(cuid())
+  name       String
+  props      Json
+  occurredAt DateTime @default(now())
+
+  @@index([name, occurredAt])
+}

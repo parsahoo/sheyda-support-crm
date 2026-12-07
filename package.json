@@ -1,0 +1,11 @@
+{
+  "name": "sheyda-support-crm-handoff",
+  "private": true,
+  "description": "Sheyda support CRM: specs, contracts, design tokens and the hi-fi prototype.",
+  "scripts": {
+    "start": "sh scripts/serve.sh",
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "build:spec": "node scripts/build-spec.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

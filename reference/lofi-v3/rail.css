@@ -1,0 +1,27 @@
+/* منوی اصلی (ریل) — مشترک همهٔ صفحه‌های داخلی؛ در هر دو تم مشکی می‌ماند */
+.rail{width:64px;flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0;background:#08050f;color:#fff;font-size:13px;overflow-y:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail-logo{width:36px;height:36px;border-radius:12px;background:#8b5cf6;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.rail-gap{height:8px;flex:none}
+.rail-sp{flex:1}
+.rail-i{width:48px;padding:8px 0;border:0;border-radius:12px;background:none;color:inherit;font:inherit;font-size:10px;line-height:1.4;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;text-decoration:none;flex:none}
+.rail-i:hover{background:#171224}
+.rail-i.on,.rail-i.bg-ink-2{background:#241c38}
+.rail-i.on svg{color:#c4b5fd}
+.rail-i:focus-visible,.rail-status:focus-visible{outline:2px solid #a78bfa;outline-offset:1px}
+.rail-demo{border:1px solid rgba(255,255,255,.2)}
+.rail-q{width:18px;height:18px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:11px;line-height:1}
+.rail-status{margin-top:8px;border:0;background:none;color:inherit;font:inherit;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex:none}
+.rail-av{position:relative;width:32px;height:32px;border-radius:999px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:12px}
+.rail-dot{position:absolute;bottom:-2px;left:-2px;width:12px;height:12px;border-radius:999px;background:#22c55e;box-shadow:0 0 0 2px #08050f}
+#verDot{display:none;font-size:10px;font-weight:800;color:#0d081b;background:#a78bfa;border-radius:4px;padding:0 4px;margin-top:2px}
+body.v1 #verDot{display:inline-block}
+
+/* پنجرهٔ کوچک «دمو» در صفحه‌هایی که منوی کامل دمو ندارند */
+.rail-pop{position:fixed;z-index:80;min-width:210px;padding:6px;border-radius:12px;background:#171224;color:#f1edf9;border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.4);font-size:13px}
+.rail-pop[hidden]{display:none}
+.rail-pop-h{padding:6px 10px 4px;font-size:11px;color:#a49bb6}
+.rail-pop [role^=menuitem]{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:right;text-decoration:none;cursor:pointer}
+.rail-pop [role^=menuitem]:hover,.rail-pop [role^=menuitem]:focus-visible{background:rgba(255,255,255,.07);outline:0}
+.rail-pop [aria-checked]::before{content:"";width:14px;flex:none}
+.rail-pop [aria-checked="true"]::before{content:"✓";color:#c4b5fd}

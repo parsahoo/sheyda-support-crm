@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>مرکز راهنمای شیدا — لو-فای ۳</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0b19; --surface:#171224; --surface-2:#1f1830; --line:rgba(255,255,255,.09);
+  --text:#f4f1fb; --muted:#a59cb8; --brand:#7c3aed; --brand-soft:#b794ff; --brand-ink:#1a0f33;
+  --ok:#00d592; --warn:#fbbf24; --r:12px;
+}
+*{box-sizing:border-box} html,body{margin:0}
+[hidden]{display:none!important}
+body{font-family:IranYekanX,Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.7}
+a{color:inherit} button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand-soft);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1010px;margin:0 auto;padding:0 20px}
+.narrow{max-width:600px}
+/* برچسب نسخه برای PM؛ در نمای نسخهٔ ۱ پنهان */
+.ver{display:inline-block;font-size:10px;line-height:15px;font-weight:700;color:#a78bfa;border:1px solid rgba(167,139,250,.5);border-radius:4px;padding:0 4px;vertical-align:middle;margin-inline-start:6px}
+body.v1 [data-ver="2"],body.v1 [data-ver="3"],body.v1 .ver{display:none!important}
+
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
+.logo{display:flex;align-items:center;gap:6px;font-weight:800;font-size:20px}
+.logo i{display:inline-flex;gap:2px}.logo i b{width:4px;height:14px;background:var(--brand);border-radius:1px}
+.sep{width:1px;height:20px;background:var(--line)}
+.ghost{border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 14px;font-size:13px;text-decoration:none;white-space:nowrap}
+.ghost:hover{background:var(--surface)}
+.inc{background:rgba(251,191,36,.10);border-bottom:1px solid rgba(251,191,36,.35);color:#fde68a;font-size:14px}
+.inc .wrap{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+
+.hero{background:radial-gradient(60% 120% at 50% 0%,#3b1a63 0%,rgba(59,26,99,.35) 45%,transparent 75%);padding:60px 0 44px;text-align:center}
+.hero h1{font-size:44px;margin:0 0 26px;font-weight:900}
+.search{display:flex;align-items:center;gap:10px;max-width:660px;margin:0 auto;background:var(--surface);border:1px solid #6d3fd1;border-radius:var(--r);padding:7px}
+.search svg{flex:none;margin-right:10px;color:var(--brand-soft)}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;padding:8px 4px}
+.search input::placeholder{color:var(--muted)}
+.btn-primary{background:var(--brand-soft);color:var(--brand-ink);border:0;border-radius:8px;padding:9px 20px;font-weight:800;white-space:nowrap}
+.btn-primary:hover{background:#c9adff}
+.btn-line{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:9px 18px;text-decoration:none}
+.btn-line:hover{background:var(--surface-2)}
+.lnk{background:none;border:0;padding:0;color:var(--brand-soft);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+/* چهار مشکل پرتکرار زیر جست‌وجو (R-C21) */
+.quick-h{color:var(--muted);font-size:13px;margin:22px 0 10px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px;margin:0 auto}
+.quick button{display:flex;align-items:center;gap:10px;text-align:right;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.5}
+.quick button:hover{border-color:var(--brand-soft);background:var(--surface)}
+.quick .ico{width:30px;height:30px}
+
+h2{font-size:20px;margin:0 0 18px}
+section{padding:40px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h3{display:flex;align-items:center;gap:10px;font-size:16px;margin:0 0 6px}
+.ico{width:34px;height:34px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;color:var(--brand-soft);flex:none}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{border-top:1px solid var(--line)}
+.card li button{display:block;width:100%;text-align:right;background:none;border:0;padding:12px 0;font-size:14px}
+.card li button:hover{color:var(--brand-soft)}
+.more{color:var(--brand-soft);font-size:13px;background:none;border:0;padding:10px 0 0}
+.season{padding:26px 0 0}
+.season .card{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.tag{font-size:12px;font-weight:700;color:var(--warn);background:rgba(251,191,36,.12);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.help{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.help .card{padding:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.muted{color:var(--muted);font-size:13px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-left:6px}
+.dot.off{background:#6b7280}
+.field{display:block;font-size:13px;font-weight:700;margin-top:12px}
+.field input,.field select,.field textarea{display:block;width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-weight:400;padding:9px 12px;outline:0}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand-soft)}
+.err{color:#fda4af;font-size:13px;margin:8px 0 0}
+.okmsg{color:#6ee7b7;margin:12px 0 0}
+.tvqr{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.qr{width:72px;height:72px;border-radius:6px;flex:none}
+/* درخواست‌های من: سه وضعیت ساده (R-C17) */
+.status{display:inline-flex;align-items:center;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.status.s1{background:rgba(148,163,184,.16);color:#cbd5e1}.status.s2{background:rgba(96,165,250,.16);color:#93c5fd}.status.s3{background:rgba(0,213,146,.14);color:#6ee7b7}
+.req{margin-top:12px}.req-h{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.steps3{display:flex;gap:6px;margin-top:10px}.steps3 span{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps3 span.on{background:var(--brand-soft)}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+/* جواب */
+.crumb{color:var(--muted);font-size:13px;margin-bottom:12px}
+.crumb button{background:none;border:0;color:var(--brand-soft);padding:0}
+.ans{max-width:720px}
+.ans h1{font-size:30px;margin:0 0 16px}
+.ans .body{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;font-size:16px}
+.ai-box{max-width:720px;margin:0 auto 26px;text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.ai-box small{color:var(--brand-soft);font-weight:700}
+.ai-box ol{margin:6px 0 0;padding-right:20px}
+.list button{display:block;width:100%;text-align:right;background:none;border:0;border-top:1px solid var(--line);padding:12px 0}
+.list button:first-child{border-top:0}
+/* چت */
+#launcher{position:fixed;left:24px;bottom:24px;width:58px;height:58px;border-radius:50%;border:0;background:var(--brand);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.45);display:grid;place-items:center;z-index:40}
+#bot{position:fixed;left:24px;bottom:96px;width:380px;height:560px;max-height:calc(100vh - 120px);background:var(--surface);border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:41;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#bot.on{display:flex}
+#bot header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+#bot header b{flex:1}
+#bot header button{background:none;border:0;color:var(--muted);font-size:13px}
+#log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 12px;border-radius:12px;font-size:14px;white-space:pre-line}
+.m.bot{background:var(--surface-2);align-self:flex-start;border-top-right-radius:4px}
+.m.op{background:rgba(0,213,146,.12);align-self:flex-start;border-top-right-radius:4px}
+.m.me{background:var(--brand);color:#fff;align-self:flex-end;border-top-left-radius:4px}
+.m.sys{align-self:center;color:var(--muted);font-size:12px;background:none;text-align:center;padding:2px 8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
+.opts button,.opts a{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;text-decoration:none}
+.opts button:hover{border-color:var(--brand-soft)}
+#bot form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#bot input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;padding:9px 12px;outline:0}
+#bot input:focus{border-color:var(--brand-soft)}
+#bot form button{background:var(--brand);border:0;border-radius:10px;width:42px;color:#fff;flex:none}
+.note{font-size:11px;color:var(--muted);text-align:center;padding:0 12px 10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);border-radius:10px;padding:10px 16px;font-size:14px;z-index:60;max-width:calc(100vw - 32px);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-direction:column;gap:12px}
+.links{display:flex;gap:16px;flex-wrap:wrap}
+.demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
+.demo button,.demo a{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 10px;font-size:12px;text-decoration:none}
+.demo button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.quick{grid-template-columns:repeat(2,1fr)}.help{grid-template-columns:1fr}.hero h1{font-size:32px}#bot{left:8px;right:8px;width:auto}}
+/* موبایل ۳۷۵: بدون اسکرول افقی، ربات تمام‌صفحه (R-C22) */
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr}
+  header.top .sep,.back{display:none}
+  .hero{padding:34px 0 28px}.hero h1{font-size:26px;margin-bottom:18px}
+  .search{padding:5px}.search svg{margin-right:6px}.search .btn-primary{padding:9px 14px}
+  section{padding:28px 0}.ans h1{font-size:24px}
+  #bot{inset:0;width:auto;height:auto;max-height:none;border-radius:0;border:0}
+  body.botopen #launcher{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="panels.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span class="logo"><i aria-hidden="true"><b></b><b></b><b></b></i>شیدا</span><span class="sep"></span><b>مرکز راهنما</b>
+  <span style="flex:1"></span>
+  <button class="ghost" id="myReqBtn" data-ver="2">درخواست‌های من</button>
+  <a class="ghost back" href="#" onclick="home();return false">بازگشت به شیدا</a>
+</div></header>
+<div class="inc" id="incBar" role="status" hidden><div class="wrap">
+  <b>⚠ مشکل شناخته‌شده:</b><span>بعضی پرداخت‌های امروز موفق بوده ولی اشتراک فعال نشده. در حال رفعیم؛ لازم نیست دوباره پرداخت کنی و بعد از رفع پیامک می‌گیری.</span>
+  <button class="lnk" id="incMore">جزئیات</button></div></div>
+
+<main id="home">
+  <div class="hero"><div class="wrap">
+    <h1>چطور می‌تونیم کمک کنیم؟</h1>
+    <form class="search" id="sForm" role="search">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <label for="sIn" class="sr-only">جست‌وجو در راهنما</label>
+      <input id="sIn" autocomplete="off">
+      <button class="btn-primary">جست‌وجو</button>
+    </form>
+    <p class="quick-h">مشکل رایج داری؟ مستقیم از همین‌جا حلش کن</p>
+    <div class="quick" id="quick"></div>
+  </div></div>
+
+  <div class="wrap">
+    <div id="results" hidden style="padding-top:30px"></div>
+    <section class="season" id="season" aria-label="مناسبتی"></section>
+    <section><h2>موضوعات راهنما</h2><div class="grid" id="grid"></div></section>
+    <section style="padding-top:0">
+      <div class="help">
+        <div class="card" id="contact"></div>
+        <div class="card">
+          <h3 style="margin-bottom:8px">قبل از تماس آماده کن</h3>
+          <ul class="muted" style="margin:0;padding-right:18px;font-size:14px;list-style:disc">
+            <li style="border:0">کد پیگیری پرداخت (برای مشکل خرید)</li><li style="border:0">مدل تلویزیون یا گوشی</li><li style="border:0">کد خطای روی صفحه</li></ul>
+          <div class="tvqr" data-ver="3">
+            <svg class="qr" viewBox="0 0 29 29" aria-hidden="true"><rect width="29" height="29" fill="#fff"/><path fill="#0f0b19" d="M2 2h7v7H2zM20 2h7v7h-7zM2 20h7v7H2z"/><path fill="#fff" d="M3 3h5v5H3zM21 3h5v5h-5zM3 21h5v5H3z"/><path fill="#0f0b19" d="M4 4h3v3H4zM22 4h3v3h-3zM4 22h3v3H4zM11 2h2v2h-2zM14 4h2v2h-2zM11 7h3v2h-3zM16 9h2v3h-2zM11 12h2v2h-2zM2 11h3v2H2zM7 13h2v2H7zM20 11h2v2h-2zM24 13h3v2h-3zM13 16h4v2h-4zM11 20h2v3h-2zM15 22h3v2h-3zM20 18h2v2h-2zM23 20h4v2h-4zM20 24h2v3h-2zM24 24h3v3h-3z"/></svg>
+            <div><b style="font-size:14px">مشکل روی تلویزیونه؟</b><span class="ver">ن۳</span>
+              <p class="muted" style="margin:2px 0 6px">QR صفحهٔ خطای اپ تلویزیون رو با گوشی اسکن کن؛ چت با مدل دستگاه و کد خطا باز می‌شه و لازم نیست چیزی تایپ کنی.</p>
+              <button class="lnk" id="tvScan">شبیه‌سازی اسکن QR</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="answer" hidden><div class="wrap" style="padding-top:34px;padding-bottom:40px">
+  <div class="crumb"><button onclick="home()">مرکز راهنما</button> / <span id="aTopic"></span></div>
+  <div class="ans">
+    <h1 id="aQ"></h1>
+    <div class="body" id="aA"></div>
+    <div class="card" style="margin-top:16px">
+      <b>مشکلت حل شد؟</b>
+      <div class="row" style="margin-top:8px" id="aDone"></div>
+    </div>
+    <div id="aRelBox"><h2 style="margin-top:30px">سؤال‌های مرتبط</h2><div class="list" id="aRel"></div></div>
+  </div>
+</div></main>
+
+<main id="requests" hidden><div class="wrap narrow" style="padding-top:34px;padding-bottom:40px">
+  <div class="crumb"><button onclick="home()">مرکز راهنما</button> / درخواست‌های من</div>
+  <h1 style="font-size:28px;margin:0 0 4px">درخواست‌های من</h1>
+  <p class="muted" style="margin:0 0 6px">وضعیت درخواست‌هایی که از چت، تماس یا ربات ثبت کرده‌ای. برای دیدنشان با شمارهٔ حساب وارد شو.</p>
+  <div id="reqBody"></div>
+</div></main>
+
+<main id="biz" hidden><div class="wrap narrow" style="padding-top:34px;padding-bottom:40px">
+  <div class="crumb"><button onclick="home()">مرکز راهنما</button> / همکاری تجاری و رسانه</div>
+  <h1 style="font-size:28px;margin:0 0 4px">همکاری تجاری و رسانه</h1>
+  <p class="muted" style="margin:0">این فرم مستقیم به تیم همکاری‌ها می‌رود و وارد صف پشتیبانی مشتری‌ها نمی‌شود. برای مشکل اشتراک یا پخش، از دستیار یا تماس استفاده کن.</p>
+  <div id="bizBody" style="margin-top:14px"></div>
+</div></main>
+
+<footer><div class="wrap">
+  <div class="links"><button class="lnk" id="bizLink">همکاری تجاری و رسانه</button><button class="lnk" id="reqLink" data-ver="2">درخواست‌های من</button><a class="lnk" href="tel:90002908">تماس با ۹۰۰۰۲۹۰۸</a></div>
+  <div class="demo" aria-label="کنترل‌های دمو">
+    <span>دمو:</span>
+    <button id="dVer" aria-pressed="false">نمای نسخهٔ ۱ (۱۸ آذر)</button>
+    <button id="dHours" aria-pressed="false">خارج از ساعت کاری</button>
+    <button id="dInc" aria-pressed="false">بنر حادثه</button>
+    <button id="dCode" data-ver="2">کد خطای PB-204</button>
+    <button id="dTv" data-ver="3">اسکن QR تلویزیون</button>
+    <a href="workspace.html">میز کار ↗</a><a href="knowledge.html">پایگاه دانش ↗</a>
+  </div>
+  <span>لو-فای مرکز راهنمای شیدا · دادهٔ نمونه · نسخهٔ ۳٫۱</span>
+</div></footer>
+
+<!-- چت: در نسخهٔ ۱ گفتگو با پشتیبان، از نسخهٔ ۳ دستیار -->
+<button id="launcher" aria-label="گفتگو" aria-expanded="false" onclick="toggleBot()">
+  <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></button>
+<div id="bot" role="dialog" aria-labelledby="botTitle">
+  <header><span class="ico" aria-hidden="true" style="width:30px;height:30px">✦</span><b id="botTitle">دستیار شیدا</b><button onclick="resetBot()">گفتگوی جدید</button><button onclick="toggleBot()" aria-label="بستن">✕</button></header>
+  <div id="log" aria-live="polite"></div>
+  <form id="bForm"><input id="bIn" placeholder="مشکلت رو بنویس…" autocomplete="off" aria-label="پیام"><button aria-label="ارسال">➤</button></form>
+  <div class="note">رمز یا اطلاعات کارت بانکی رو این‌جا ننویس.</div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="data.js"></script>
+<script>
+const KB = window.SHEYDA_KB;
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, kids = []) => { const n = Object.assign(document.createElement(tag), props); kids.forEach(k => n.append(k)); return n; };
+const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const toEn = s => String(s).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const maskP = p => fa(p.slice(0, 4)) + ' ●●● ' + fa(p.slice(-4));
+const params = new URLSearchParams(location.search);
+const V1 = localStorage.getItem('sheyda-ver') === '1';
+document.body.classList.toggle('v1', V1);
+// کلید خاموش دستیار در «کیفیت دستیار» (R-K10): ربات کنار می‌رود و همه‌چیز مثل چت مستقیم با پشتیبان است
+const NOBOT = V1 || localStorage.getItem('sheyda-ai-off') === '1';
+let inHours = params.get('hours') !== 'off';
+let incident = !!localStorage.getItem('sheyda-incident') || params.get('incident') === '1';
+const PHONE_MASK = '۰۹۱۲ ●●● ۶۷۸۹';
+const toast = t => { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(e._t); e._t = setTimeout(() => { e.hidden = true; }, 3400); };
+const ICONS = {
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>', device:'<rect x="3" y="4" width="13" height="10" rx="1"/><rect x="15" y="9" width="6" height="11" rx="1"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 11h5M16 15h5"/>', wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01"/>',
+  play:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>' };
+const icon = k => `<span class="ico"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg></span>`;
+
+// موضوع‌ها به ترتیب حجم تماس (R-C10): پرداخت، پخش، اینترنت رایگان، ورود …
+const ORDER = ['pay', 'play', 'free', 'login', 'device', 'account', 'intro'];
+const topics = [...KB.topics].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+// مشتری فقط پرسش و پاسخ منتشرشده را می‌بیند (قاعدهٔ L9)
+const live = () => topics.flatMap(t => t.qa.filter(x => x.status === 'live').map(x => ({ ...x, topic: t })));
+let currentQ = null;
+
+// کد خطا ← جواب همان کد (R-C04)
+const ERR = {
+  'PB-204': { t: 'PB-204 · پخش روی تلویزیون متوقف شد', a: 'نسخهٔ اپ شیدا روی تلویزیونت قدیمی است و با پخش جدید سازگار نیست.', steps: ['اپ شیدا را از گوگل‌پلی یا کافه‌بازارِ تلویزیون به نسخهٔ ۳٫۶٫۰ به‌روز کن.', 'کیفیت پخش را روی «خودکار» بگذار.', 'اگر باز هم صفحه سیاه شد، دستگاه را یک بار خاموش و روشن کن.'] },
+  'PB-101': { t: 'PB-101 · اتصال به سرور پخش برقرار نشد', a: 'اینترنت یا فیلترشکن مانع اتصال است.', steps: ['فیلترشکن را خاموش کن.', 'صفحه یا اپ را دوباره باز کن.'] },
+  'AC-403': { t: 'AC-403 · سقف دستگاه‌های هم‌زمان پر است', a: 'اشتراکت روی بیشترین تعداد دستگاه هم‌زمان در حال پخش است.', steps: ['از «حساب من ← دستگاه‌ها» دستگاه‌هایی را که استفاده نمی‌کنی خارج کن.'] } };
+const codeOf = s => { const m = toEn(s).toUpperCase().match(/\b([A-Z]{2})\s*[-‐–]?\s*(\d{3})\b/); return m ? `${m[1]}-${m[2]}` : null; };
+const stepsTxt = e => e.steps.map((s, i) => `${fa(i + 1)}. ${s}`).join('\n');
+
+// پرسش‌های مناسبتی زمان‌دار (R-C19)
+const SEASON = { title: 'اکران آنلاین «بامداد خمار ۲»', until: 'تا ۳۰ آذر', topic: { id: 'season', title: 'مناسبتی' }, qa: [
+  { q: 'بلیت اکران آنلاین «بامداد خمار ۲» رو چطور بخرم؟', a: 'از صفحهٔ فیلم «خرید بلیت اکران» رو بزن. بلیت جدا از اشتراکه و تا ۷۲ ساعت بعد از شروع تماشا اعتبار داره.' },
+  { q: 'اکران آنلاین روی تلویزیون پخش می‌شه؟', a: 'بله، روی اپ تلویزیون اندرویدی و اندروید باکس با نسخهٔ ۳٫۶٫۰ به بعد. روی مرورگر تلویزیون فعلاً نه.' }] };
+
+// ---------- خانه ----------
+const small = matchMedia('(max-width:520px)').matches;
+$('#sIn').placeholder = V1 ? (small ? 'سؤالت رو بنویس' : 'مثلاً چطور روی تلویزیون وارد شیدا بشم؟') : (small ? 'سؤال یا کد خطا' : 'سؤالت یا کد خطا رو بنویس؛ مثلاً PB-204');
+$('#botTitle').textContent = NOBOT ? 'گفتگو با پشتیبان' : 'دستیار شیدا';
+$('#launcher').setAttribute('aria-label', NOBOT ? 'گفتگو با پشتیبان' : 'گفتگو با دستیار شیدا');
+const QUICK = [
+  { ico: 'card', t: 'پولم کم شد، اشتراک فعال نشد', run: () => flowSub(), qa: 'اگر پرداخت ناموفق بود یا اشتراکم فعال نشد، چیکار کنم؟' },
+  { ico: 'play', t: 'فیلم روی تلویزیون پخش نمی‌شه', run: () => flowTv(), qa: 'چطور خطای پخش در مرورگر تلویزیون رو برطرف کنم؟' },
+  { ico: 'user', t: 'کد ورود به دستم نمی‌رسه', run: () => answerQA('کد ورود به دستم نمی‌رسه'), qa: 'کد ورود به دستم نمی‌رسه' },
+  { ico: 'wifi', t: 'اینترنتم رایگان حساب نمی‌شه', run: () => flowFree(), qa: 'چطور با اینترنت ایرانسل، مخابرات یا مبین‌نت رایگان تماشا کنم؟' }];
+QUICK.forEach(x => $('#quick').append(el('button', { type: 'button', innerHTML: icon(x.ico) + `<span>${x.t}</span>`, onclick: () => {
+  // نسخهٔ ۱ ربات ندارد: جواب منتشرشدهٔ همان مشکل، وگرنه مستقیم چت با پشتیبان با همین موضوع
+  if (NOBOT) { const a = live().find(y => y.q === x.qa); if (a) return showAnswer(a); openBot(null, false); say('me', x.t); return setTimeout(() => handoff(x.t), 350); }
+  openBot(null, false); say('me', x.t); setTimeout(x.run, 350); } })));
+
+$('#season').append(el('div', { className: 'card' }, [
+  el('span', { className: 'tag', textContent: 'مناسبتی · ' + SEASON.until }), el('b', { textContent: SEASON.title }),
+  ...SEASON.qa.map(x => el('button', { className: 'lnk', textContent: x.q, onclick: () => showAnswer({ ...x, topic: SEASON.topic }) })),
+  el('span', { className: 'muted', textContent: 'زمان‌دار؛ بعد از ۳۰ آذر خودکار برداشته می‌شود' })]));
+
+topics.forEach(t => {
+  const ul = el('ul');
+  t.qa.filter(x => x.status === 'live').slice(0, 3).forEach(x => ul.append(el('li', {}, [el('button', { textContent: x.q, onclick: () => showAnswer({ ...x, topic: t }) })])));
+  const card = el('div', { className: 'card' });
+  card.innerHTML = `<h3>${icon(t.icon)}${t.title}</h3>`;
+  card.append(ul, el('button', { className: 'more', textContent: 'همهٔ سؤال‌ها', onclick: () => showTopic(t) }));
+  $('#grid').append(card);
+});
+
+// ساعت کاری و زمان انتظار زنده؛ خارج از ساعت ← تماس برگشتی (R-C15، R-Q04)
+function renderContact() {
+  const c = $('#contact');
+  c.innerHTML = inHours ? `<h2 style="margin-bottom:4px">هنوز جواب نگرفتی؟</h2>
+      <p class="muted" style="margin:0">${NOBOT ? 'پشتیبان‌ها در چت جواب می‌دن.' : 'دستیار شیدا همین الان جواب می‌ده. اگه حل نشد، مستقیم به پشتیبان وصلت می‌کنه.'}</p>
+      <div class="row"><button class="btn-primary" data-bot>${NOBOT ? 'گفتگو با پشتیبان' : 'گفتگو با دستیار شیدا'}</button><a class="btn-line" href="tel:90002908">تماس با ${KB.phone}</a></div>
+      <p class="muted" style="margin:12px 0 0"><span class="dot"></span>پشتیبان‌ها آنلاین‌اند · انتظار چت حدود ۳ دقیقه · تلفن حدود ۶ دقیقه</p>
+      <p class="muted" style="margin:0">${KB.hours}</p>`
+    : `<h2 style="margin-bottom:4px">الان خارج از ساعت کاری هستیم</h2>
+      <p class="muted" style="margin:0">پشتیبان‌ها شنبه ساعت ۹ برمی‌گردن. درخواست تماس برگشتی ثبت کن تا نوبتت حفظ بشه${NOBOT ? '' : '؛ دستیار همین الان هم جواب می‌ده'}.</p>
+      <div class="row"><button class="btn-primary" data-cb>درخواست تماس برگشتی</button>${NOBOT ? '' : '<button class="btn-line" data-bot>گفتگو با دستیار</button>'}</div>
+      <div id="cbBox"></div>
+      <p class="muted" style="margin:12px 0 0"><span class="dot off"></span>آفلاین · ${KB.hours}</p>`;
+  c.querySelectorAll('[data-bot]').forEach(b => { b.onclick = () => openBot(); });
+  const cb = c.querySelector('[data-cb]'); if (cb) cb.onclick = () => cbForm($('#cbBox'));
+}
+function cbForm(box) {
+  box.innerHTML = `<form novalidate><label class="field">شمارهٔ موبایل<input id="cbPhone" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹"></label>
+    <label class="field">موضوع<select id="cbTopic"><option>اشتراک و پرداخت</option><option>پخش و تلویزیون</option><option>ورود و حساب</option><option>سایر</option></select></label>
+    <p class="err" id="cbErr" role="alert" hidden></p><button class="btn-primary" style="margin-top:12px">ثبت درخواست</button></form>`;
+  $('#cbPhone').focus();
+  box.querySelector('form').onsubmit = e => { e.preventDefault(); const p = toEn($('#cbPhone').value).replace(/\D/g, ''), topic = $('#cbTopic').value;
+    if (!/^09\d{9}$/.test(p)) { $('#cbErr').textContent = 'شمارهٔ موبایل ۱۱ رقمی که با ۰۹ شروع می‌شه رو بنویس.'; $('#cbErr').hidden = false; return; }
+    addRequest('تماس برگشتی · ' + topic);
+    box.innerHTML = `<p class="okmsg">✓ نوبتت ثبت شد. شنبه بین ۹ تا ۹:۳۰ با ${maskP(p)} تماس می‌گیریم. اگه زودتر حل شد، پیامک «لغو» بفرست.</p>`; };
+}
+
+// ---------- نماها ----------
+const VIEWS = ['home', 'answer', 'requests', 'biz'];
+function show(id) { VIEWS.forEach(v => { $('#' + v).hidden = v !== id; }); scrollTo(0, 0); }
+function home() { show('home'); $('#results').hidden = true; }
+function showAnswer(x) {
+  currentQ = x; show('answer');
+  $('#aTopic').textContent = x.topic.title; $('#aQ').textContent = x.q; $('#aA').textContent = x.a;
+  $('#aDone').innerHTML = '';
+  $('#aDone').append(el('button', { className: 'btn-line', textContent: 'آره، حل شد', onclick: e => { e.target.parentElement.innerHTML = '<span class="muted">ممنون که خبر دادی 🌱</span>'; } }),
+    el('button', { className: 'btn-line', textContent: 'هنوز مشکل دارم', onclick: () => openBot(currentQ) }));
+  const rel = $('#aRel'); rel.innerHTML = '';
+  live().filter(y => y.topic.id === x.topic.id && y.q !== x.q).forEach(y => rel.append(el('button', { textContent: y.q, onclick: () => showAnswer(y) })));
+  $('#aRelBox').hidden = !rel.children.length;
+}
+function showTopic(t) {
+  const r = $('#results'); r.hidden = false; r.innerHTML = '';
+  r.append(el('h2', { textContent: t.title }));
+  const l = el('div', { className: 'list card' });
+  live().filter(y => y.topic === t).forEach(y => l.append(el('button', { textContent: y.q, onclick: () => showAnswer(y) })));
+  r.append(l); r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// جست‌وجو: جواب کوتاه با منبع (ن۳) و فهرست نزدیک؛ کد خطا جواب همان کد را می‌دهد (ن۲)
+const words = s => s.replace(/[؟?،,.]/g, ' ').split(/\s+/).filter(w => w.length > 1);
+function match(text) {
+  const w = words(text);
+  return live().map(x => ({ x, s: w.filter(k => x.q.includes(k)).length * 2 + w.filter(k => x.a.includes(k)).length })).filter(o => o.s > 0).sort((a, b) => b.s - a.s).map(o => o.x);
+}
+function errCard(code) {
+  const e = ERR[code], box = el('div', { className: 'ai-box' });
+  if (!e) {
+    box.innerHTML = `<small>کد خطای ${code}</small><p style="margin:6px 0 10px">این کد رو هنوز در راهنما نداریم. برای دستیار بفرستش تا بررسی کنه.</p>`;
+    box.append(el('button', { className: 'btn-primary', textContent: 'گفتگو با دستیار', onclick: () => { openBot(null, false); say('me', 'کد خطای ' + code); setTimeout(() => handoffAsk('کد خطای ' + code), 350); } }));
+    return box;
+  }
+  box.innerHTML = `<small>جواب کد خطا<span class="ver">ن۲</span></small><h3 style="margin:4px 0">${e.t}</h3><p style="margin:0 0 6px">${e.a}</p><ol>${e.steps.map(s => `<li>${s}</li>`).join('')}</ol>`;
+  const row = el('div', { className: 'row' });
+  row.append(el('button', { className: 'btn-line', textContent: 'حل شد', onclick: () => { row.innerHTML = '<span class="muted">ممنون که خبر دادی 🌱</span>'; } }),
+    el('button', { className: 'btn-line', textContent: 'هنوز مشکل دارم', onclick: () => { openBot(null, false); say('me', `کد خطای ${code} حل نشد`); setTimeout(() => notSolved('کد خطای ' + code), 350); } }));
+  box.append(row); return box;
+}
+function search(q) {
+  $('#sIn').value = q; const r = $('#results'); r.hidden = false; r.innerHTML = '';
+  const code = !V1 && codeOf(q);
+  if (code) { r.append(errCard(code)); }
+  else {
+    const hits = match(q);
+    if (!hits.length) {
+      r.append(el('div', { className: 'ai-box' }, [el('small', { textContent: 'جوابی پیدا نکردیم' }),
+        el('p', { textContent: NOBOT ? 'سؤالت رو در چت برای پشتیبان بنویس.' : 'سؤالت رو برای دستیار بنویس؛ اگه نتونست، به پشتیبان وصلت می‌کنه.', style: 'margin:6px 0 10px' }),
+        el('button', { className: 'btn-primary', textContent: NOBOT ? 'گفتگو با پشتیبان' : 'گفتگو با دستیار', onclick: () => openBot() })]));
+    } else {
+      if (!NOBOT) { const top = hits[0]; r.append(el('div', { className: 'ai-box' }, [el('small', { innerHTML: '✦ جواب کوتاه<span class="ver">ن۳</span>' }), el('p', { textContent: top.a, style: 'margin:6px 0' }),
+        el('button', { className: 'lnk', textContent: 'منبع: ' + top.q, onclick: () => showAnswer(top) })])); }
+      const l = el('div', { className: 'list card' }); hits.slice(0, 5).forEach(y => l.append(el('button', { textContent: y.q, onclick: () => showAnswer(y) }))); r.append(l);
+    }
+  }
+  r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('#sForm').onsubmit = e => { e.preventDefault(); const q = $('#sIn').value.trim(); if (q) search(q); };
+
+// ---------- درخواست‌های من: ورود با OTP و سه وضعیت (R-C17) ----------
+const ST3 = ['', 'ثبت شد', 'در حال بررسی', 'حل شد'];
+const REQS = [
+  { id: 'FLM-1042', t: 'اشتراک بعد از پرداخت فعال نشد', s: 2, at: 'ثبت از چت · ۲ روز پیش', news: 'دیروز ۱۸:۲۰ · پرداختت در بانک تأیید شده؛ داریم اشتراکت رو درست می‌کنیم.' },
+  { id: 'FLM-0877', t: 'بازگشت وجه پرداخت تکراری', s: 3, at: 'ثبت از تماس · ۱۰ مهر', news: '۱۲ مهر · مبلغ ۲۸۹٬۰۰۰ تومان به کارتت برگشت.' }];
+let reqN = 1, reqStep = 'phone', reqPhone = '';
+function addRequest(t) { REQS.unshift({ id: 'REQ-' + fa(4100 + reqN++), t, s: 1, at: 'ثبت همین الان', news: 'درخواستت ثبت شد؛ پشتیبان به‌زودی بررسی می‌کنه.' }); }
+function renderReq() {
+  const b = $('#reqBody');
+  if (reqStep === 'phone') {
+    b.innerHTML = `<form class="card" novalidate style="margin-top:14px"><label class="field" style="margin-top:0">شمارهٔ موبایل حساب شیدا<input id="rqPhone" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹"></label>
+      <p class="err" id="rqErr" role="alert" hidden></p><button class="btn-primary" style="margin-top:12px">ارسال کد</button></form>`;
+    b.querySelector('form').onsubmit = e => { e.preventDefault(); const p = toEn($('#rqPhone').value).replace(/\D/g, '');
+      if (!/^09\d{9}$/.test(p)) { $('#rqErr').textContent = 'شمارهٔ ۱۱ رقمی که با ۰۹ شروع می‌شه رو بنویس.'; $('#rqErr').hidden = false; return; }
+      reqPhone = p; reqStep = 'otp'; renderReq(); };
+    return $('#rqPhone').focus();
+  }
+  if (reqStep === 'otp') {
+    b.innerHTML = `<form class="card" novalidate style="margin-top:14px"><label class="field" style="margin-top:0">کد ۵ رقمی که به ${maskP(reqPhone)} فرستادیم<input id="rqOtp" inputmode="numeric" maxlength="5" autocomplete="one-time-code" placeholder="کد ۵ رقمی"></label>
+      <p class="muted" style="margin:6px 0 0">برای دیدن حالت خطا ۰۰۰۰۰ بنویس.</p><p class="err" id="rqErr" role="alert" hidden></p>
+      <div class="row"><button class="btn-primary">ورود</button><button type="button" class="btn-line" id="rqBack">تغییر شماره</button></div></form>`;
+    $('#rqBack').onclick = () => { reqStep = 'phone'; renderReq(); };
+    b.querySelector('form').onsubmit = e => { e.preventDefault(); const c = toEn($('#rqOtp').value).replace(/\D/g, '');
+      if (c.length !== 5 || c === '00000') { $('#rqErr').textContent = c.length !== 5 ? 'کد باید ۵ رقم باشه.' : 'کد اشتباهه. دوباره بنویس یا کد تازه بگیر.'; $('#rqErr').hidden = false; return; }
+      reqStep = 'list'; renderReq(); };
+    return $('#rqOtp').focus();
+  }
+  b.innerHTML = `<p class="muted" style="margin:10px 0 0">وارد شدی با ${maskP(reqPhone)} · <button class="lnk" id="rqOut" style="font-size:13px">خروج</button></p>
+    <p class="muted" style="margin:4px 0 0">وضعیت‌ها: <span class="status s1">ثبت شد</span> <span class="status s2">در حال بررسی</span> <span class="status s3">حل شد</span></p>`
+    + REQS.map(r => `<div class="card req"><div class="req-h"><b>${r.t}</b><span class="status s${r.s}">${ST3[r.s]}</span></div>
+      <div class="steps3" aria-hidden="true">${[1, 2, 3].map(i => `<span class="${i <= r.s ? 'on' : ''}"></span>`).join('')}</div>
+      <p style="margin:10px 0 0;font-size:14px">${r.news}</p><p class="muted" style="margin:2px 0 0;font-size:12px"><span class="num">${r.id}</span> · ${r.at}</p></div>`).join('');
+  $('#rqOut').onclick = () => { reqStep = 'phone'; reqPhone = ''; renderReq(); };
+}
+const openReq = () => { show('requests'); renderReq(); };
+$('#myReqBtn').onclick = openReq; $('#reqLink').onclick = openReq;
+
+// ---------- همکاری تجاری، خارج از صف (R-C18) ----------
+function renderBiz() {
+  const b = $('#bizBody');
+  b.innerHTML = `<form class="card" novalidate id="bizF">
+    <label class="field" style="margin-top:0">نام و نام خانوادگی<input name="fullname" autocomplete="name"></label>
+    <label class="field">شرکت یا رسانه<input name="company" autocomplete="organization"></label>
+    <label class="field">ایمیل کاری<input name="email" type="email" autocomplete="email" dir="ltr"></label>
+    <label class="field">موضوع<select name="topic"><option>تبلیغات و اسپانسری</option><option>پخش و تأمین محتوا</option><option>همکاری فنی و سازمانی</option><option>رسانه و خبرنگاری</option><option>سایر</option></select></label>
+    <label class="field">پیام<textarea name="message" rows="4"></textarea></label>
+    <p class="err" id="bizErr" role="alert" hidden></p>
+    <button class="btn-primary" style="margin-top:12px">ارسال به تیم همکاری‌ها</button></form>`;
+  $('#bizF').onsubmit = e => { e.preventDefault(); const f = e.target.elements, err = $('#bizErr');
+    const miss = [['fullname', 'نام'], ['company', 'شرکت یا رسانه'], ['email', 'ایمیل'], ['message', 'پیام']].filter(([k]) => !f[k].value.trim()).map(x => x[1]);
+    if (miss.length) { err.textContent = 'این‌ها لازم است: ' + miss.join('، '); err.hidden = false; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { err.textContent = 'ایمیل درست نیست.'; err.hidden = false; return; }
+    b.innerHTML = '<div class="card"><p class="okmsg" style="margin:0">✓ پیامت به تیم همکاری‌ها رسید. تا ۳ روز کاری با ایمیل جواب می‌گیری.</p><p class="muted" style="margin:6px 0 0">کد پیگیری: <span class="num">BIZ-2041</span> · این پیام وارد صف پشتیبانی مشتری‌ها نمی‌شه.</p></div>'; };
+}
+$('#bizLink').onclick = () => { show('biz'); renderBiz(); };
+
+// ---------------- چت ----------------
+const log = $('#log');
+const say = (who, text) => { log.append(el('div', { className: 'm ' + who, textContent: text })); log.scrollTop = log.scrollHeight; };
+const options = list => { const o = el('div', { className: 'opts' }); list.forEach(([t, fn]) => o.append(el('button', { type: 'button', textContent: t, onclick: () => { o.remove(); say('me', t); setTimeout(fn, 350); } }))); log.append(o); log.scrollTop = log.scrollHeight; };
+let botStep = null, ident = null, pendingNext = null, otpTries = 0, waiting = false, handed = false, cbTopic = '';
+
+function setBot(on) {
+  $('#bot').classList.toggle('on', on); document.body.classList.toggle('botopen', on); $('#launcher').setAttribute('aria-expanded', String(on));
+  if (!on && waiting && !V1) toast('گفتگو بسته نشد؛ جواب پشتیبان با پیامک به ' + PHONE_MASK + ' میاد و از همون‌جا ادامه می‌دی.');
+}
+function toggleBot() { const on = !$('#bot').classList.contains('on'); setBot(on); if (on && !log.children.length) greet(true); if (on) $('#bIn').focus(); }
+function openBot(fromQ, withOpts = true) {
+  setBot(true); if (!log.children.length) greet(withOpts && !fromQ);
+  if (fromQ) { say('me', 'هنوز مشکل دارم: ' + fromQ.q); setTimeout(() => notSolved(fromQ.q), 350); }
+  $('#bIn').focus();
+}
+function resetBot() { log.innerHTML = ''; botStep = null; pendingNext = null; waiting = false; handed = false; greet(true); }
+function greet(withOpts) {
+  if (NOBOT) {
+    say('bot', inHours ? 'سلام! پیامت رو بنویس؛ یکی از پشتیبان‌ها حدود ۳ دقیقه دیگه جواب می‌ده.' : `سلام! الان خارج از ساعت کاری هستیم (${KB.hours}).`);
+    if (!inHours) options([['درخواست تماس برگشتی', () => cbInBot()]]);
+    return;
+  }
+  say('bot', 'سلام! من دستیار شیدام. مشکلت رو بنویس' + (withOpts ? ' یا یکی از این‌ها رو انتخاب کن.' : '.'));
+  if (withOpts) options([['اشتراکم فعال نشده', flowSub], ['فیلم روی تلویزیون پخش نمی‌شه', flowTv], ['کد ورود به دستم نمی‌رسه', () => answerQA('کد ورود به دستم نمی‌رسه')], ['اینترنتم رایگان حساب نمی‌شه', flowFree], ['کد هدیه یا تخفیف دارم', flowGift]]);
+}
+function answerQA(q) { const x = live().find(y => y.q === q) || match(q)[0]; if (!x) return handoffAsk(q); say('bot', x.a); askSolved(x.q); }
+function askSolved(topic) { say('bot', 'مشکلت حل شد؟'); options([['آره، حل شد', () => say('bot', 'عالیه! اگه سؤال دیگه‌ای داشتی همین‌جا بنویس.')], ['هنوز مشکل دارم', () => notSolved(topic)]]); }
+function notSolved(topic) {
+  if (NOBOT) return handoff(topic);
+  say('bot', 'متأسفم که حل نشد. می‌تونم همین الان به پشتیبان وصلت کنم؛ خلاصهٔ گفتگو رو براش می‌فرستم تا لازم نباشه دوباره توضیح بدی.'); handoffAsk(topic);
+}
+function handoffAsk(topic) { options([['گفتگو با پشتیبان', () => handoff(topic)], ['تماس تلفنی', callInfo]]); }
+function callInfo() {
+  if (!inHours) { say('bot', `خط تلفن الان بسته است (${KB.hours}). تماس برگشتی ثبت کنم؟ نوبتت حفظ می‌شه.`); return options([['ثبت تماس برگشتی', () => cbInBot()]]); }
+  say('bot', `شمارهٔ پشتیبانی: ${KB.phone}\n${KB.hours}\nحدود ۶ دقیقه انتظار.`); const o = el('div', { className: 'opts' }); o.append(el('a', { href: 'tel:90002908', textContent: 'تماس با ' + KB.phone })); log.append(o);
+}
+// تحویل به پشتیبان: «لازم نیست تکرار کنی» و ادامه با پیامک (R-C23)
+function handoff(topic) {
+  if (handed) return say('bot', 'به پشتیبان وصل هستی؛ پیامت رو همین‌جا بنویس.');
+  if (!inHours) return offHours(topic);
+  handed = true; addRequest(topic || 'گفتگو با پشتیبان');
+  say('sys', 'در حال وصل شدن به پشتیبان…');
+  setTimeout(() => {
+    say('bot', V1 ? 'به صف پشتیبانی وصل شدی · حدود ۳ دقیقه انتظار'
+      : `به پشتیبان وصل شدی · حدود ۳ دقیقه\nلازم نیست دوباره توضیح بدی؛ خلاصهٔ همین گفتگو رو دیده.\nاگه این صفحه رو ببندی، جواب با پیامک به ${PHONE_MASK} میاد و از همون‌جا ادامه می‌دی.`);
+    waiting = true;
+    setTimeout(() => { waiting = false;
+      if (!V1 && !$('#bot').classList.contains('on')) toast('مینا جواب داد؛ پیامکش به ' + PHONE_MASK + ' رفت');
+      say('sys', 'مینا از پشتیبانی شیدا وارد گفتگو شد');
+      say('op', 'سلام، مینا هستم.' + (topic && !V1 ? ` خلاصه رو دیدم: «${topic}».` : '') + ' الان بررسی می‌کنم.'); }, 3200);
+  }, 900);
+}
+function offHours(topic) {
+  say('bot', `پشتیبان‌ها الان آنلاین نیستن (${KB.hours}). تماس برگشتی ثبت کنم؟ نوبتت حفظ می‌شه و اول وقت باهات تماس می‌گیریم.`);
+  options([['ثبت تماس برگشتی', () => cbInBot(topic)], ['پیام بذار، با پیامک جواب بگیر', () => { addRequest(topic || 'پیام خارج از ساعت'); say('bot', `پیامت ثبت شد ✅ اول وقت کاری جواب با پیامک به ${PHONE_MASK} میاد.`); }]]);
+}
+function cbInBot(topic) { cbTopic = topic || ''; say('bot', 'شمارهٔ موبایلت رو بنویس تا باهات تماس بگیریم.'); botStep = 'cbphone'; }
+function cbPhone(v) {
+  const p = toEn(v).replace(/\D/g, '');
+  if (!/^09\d{9}$/.test(p)) { say('bot', 'شمارهٔ ۱۱ رقمی که با ۰۹ شروع می‌شه رو بنویس.'); botStep = 'cbphone'; return; }
+  addRequest('تماس برگشتی' + (cbTopic ? ' · ' + cbTopic : '')); say('bot', `نوبتت ثبت شد ✅ شنبه بین ۹ تا ۹:۳۰ با ${maskP(p)} تماس می‌گیریم.`);
+}
+// پیش از هر تغییر روی حساب، هویت لازم است: ورود یا کد پیامکی (R-C11)
+function needIdentity(next) {
+  if (ident) return next();
+  say('bot', 'برای تغییر روی حسابت، اول باید مطمئن بشیم خودتی.');
+  options([['ورود به حساب شیدا', () => { ident = 'login'; say('sys', '✓ وارد شدی · مریم احمدی'); next(); }],
+    ['کد پیامکی به شمارهٔ حساب', () => { say('bot', `کد ۵ رقمی که به ${PHONE_MASK} فرستادیم رو بنویس.\n(برای دیدن حالت خطا ۰۰۰۰۰ بنویس)`); botStep = 'otp'; pendingNext = next; otpTries = 0; }]]);
+}
+function otpStep(v) {
+  const c = toEn(v).replace(/\D/g, '');
+  if (c.length !== 5) { say('bot', 'کد باید ۵ رقم باشه.'); botStep = 'otp'; return; }
+  if (c === '00000') {
+    otpTries += 1;
+    if (otpTries >= 3) { say('bot', 'سه بار کد اشتباه وارد شد. برای امنیت حسابت، پشتیبان ادامه می‌ده.'); return handoff('تأیید هویت ناموفق'); }
+    say('bot', 'کد اشتباهه. یک بار دیگه بنویس.'); botStep = 'otp'; return;
+  }
+  ident = 'otp'; say('sys', '✓ هویت تأیید شد'); const n = pendingNext; pendingNext = null; if (n) n();
+}
+// «پولم کم شد»: در حادثه، اول وضعیت مشکل مشترک (R-C19)
+function flowSub() {
+  if (incident) {
+    say('bot', 'این مشکل رو می‌شناسیم: بعضی پرداخت‌های امروز موفق بوده ولی اشتراک فعال نشده. تیم فنی داره رفعش می‌کنه و بعد از رفع، اشتراکت خودکار فعال می‌شه. لازم نیست دوباره پرداخت کنی.');
+    return options([['وقتی حل شد خبرم کن', () => say('bot', `ثبت شد ✅ بعد از رفع به ${PHONE_MASK} پیامک می‌دیم.\nپیگیری: مشکل مشترک FLM-1100`)], ['خریدم مال قبل از امروزه', askSource]]);
+  }
+  askSource();
+}
+function askSource() {
+  say('bot', 'اشتراک رو از کجا خریدی؟');
+  options([['وب‌سایت یا اپ شیدا', askTracking], ['کافه‌بازار یا مایکت', () => { say('bot', 'خریدهای کافه‌بازار و مایکت از طریق خود اون فروشگاه فعال می‌شن. از «حساب من ← بازیابی خرید» در اپ شیدا استفاده کن.'); askSolved('اشتراک از کافه‌بازار فعال نشده'); }], ['مطمئن نیستم', askTracking]]);
+}
+function askTracking() { say('bot', 'کد پیگیری پرداخت رو بنویس (از پیامک بانک). مثلاً ۸۴۲۱۹۳'); botStep = 'tracking'; }
+function trackingResult(v) {
+  const code = toEn(v).replace(/\D/g, '');
+  if (code.length !== 6) { say('bot', 'کد پیگیری باید ۶ رقم باشه. یک بار دیگه بنویس.'); botStep = 'tracking'; return; }
+  say('sys', 'در حال بررسی تراکنش…');
+  setTimeout(() => {
+    if (code === '000000') { say('bot', 'تراکنشی با این کد پیدا نکردیم. ممکنه پرداخت از حساب دیگه‌ای بوده باشه.'); return handoffAsk('پرداخت با کد ' + fa(code) + ' پیدا نشد'); }
+    say('bot', `پرداخت ۲۸۹٬۰۰۰ تومانی تو (کد ${fa(code)}) موفق بوده ولی اشتراک فعال نشده.`);
+    needIdentity(() => { say('sys', 'در حال فعال‌سازی…');
+      setTimeout(() => { say('bot', 'فعالش کردم ✅ اشتراک سه‌ماهه تا ۱۵ اسفند ۱۴۰۵ فعاله.\nاین کار در سابقهٔ حسابت ثبت شد.'); askSolved('فعال نشدن اشتراک بعد از پرداخت'); }, 900); });
+  }, 1000);
+}
+// کد هدیه یا تخفیف با چهار حالت (R-C13)
+const GIFT = { 'GIFT-7Q2K': 'ok', 'YALDA-1404': 'expired', 'GIFT-USED': 'used' };
+function flowGift() { say('bot', 'کد هدیه یا تخفیف رو بنویس.'); say('sys', 'نمونه برای دمو: GIFT-7Q2K · YALDA-1404 · GIFT-USED · هر کد دیگر'); botStep = 'gift'; }
+function giftResult(v) {
+  const code = toEn(v).toUpperCase().replace(/\s+/g, ''), st = GIFT[code];
+  if (st === 'expired') { say('bot', `کد ${code} از ۳۰ آذر ۱۴۰۴ منقضی شده و دیگه کار نمی‌کنه. کدهای تازه رو در شبکه‌های اجتماعی شیدا اعلام می‌کنیم.`); return askSolved('کد هدیهٔ منقضی'); }
+  if (st === 'used') { say('bot', `کد ${code} قبلاً یک بار استفاده شده و دوباره قابل استفاده نیست. اگه خودت استفاده نکردی، پشتیبان بررسی می‌کنه.`); return handoffAsk('کد هدیهٔ استفاده‌شده ' + code); }
+  if (!st) { say('bot', 'این کد رو پیدا نکردیم. حروف، عددها و خط تیره رو دوباره بررسی کن و بنویس.'); botStep = 'gift'; return; }
+  needIdentity(() => { say('sys', 'در حال اعمال کد…');
+    setTimeout(() => { say('bot', 'کد اعمال شد ✅ یک ماه اشتراک به حسابت اضافه شد؛ اعتبار تا ۱۵ دی ۱۴۰۵.'); askSolved('کد هدیه'); }, 800); });
+}
+function flowTv() {
+  say('bot', 'شیدا رو روی تلویزیون چطور باز کردی؟');
+  options([['با مرورگر تلویزیون', () => answerQA('چطور خطای پخش در مرورگر تلویزیون رو برطرف کنم؟')], ['با اپ شیدا روی تلویزیون', tvApp], ['با اندروید باکس', tvApp]]);
+}
+function tvApp() { say('bot', 'روی صفحه کد خطایی می‌بینی؟ اگه آره بنویسش (مثل PB-204)، اگه نه «نه» بنویس.'); botStep = 'tvcode'; }
+function tvCode(v) {
+  const code = codeOf(v), e = code && ERR[code];
+  if (e) { say('bot', `${e.t}\n${e.a}\n${stepsTxt(e)}`); return askSolved('خطای ' + code + ' روی تلویزیون'); }
+  say('bot', 'اپ شیدا رو به آخرین نسخه به‌روز کن و کیفیت پخش رو روی «خودکار» بگذار. مدل دستگاه و کد خطا رو هم برای پشتیبان ثبت کردم.'); askSolved('خطای پخش تلویزیون ' + v);
+}
+// QR روی تلویزیون ← چت با مدل دستگاه (R-C02)
+function fromTv() {
+  if (NOBOT) return;
+  openBot(null, false); say('sys', 'ورود از QR تلویزیون · Mi Box S · اپ ۳٫۴٫۱ · خطای PB-204'); const e = ERR['PB-204'];
+  setTimeout(() => { say('bot', `مدل دستگاه و کد خطا رسید؛ لازم نیست چیزی تایپ کنی.\n${e.a}\n${stepsTxt(e)}`); askSolved('خطای PB-204 روی Mi Box S'); }, 500);
+}
+function flowFree() {
+  say('bot', 'اینترنت خونه یا گوشیت از کدوم شرکته؟');
+  options([['ایرانسل', freeOk], ['مبین‌نت', freeOk], ['مخابرات', () => { say('bot', 'قرارداد مخابرات با شیدا تمام شده و فعلاً تماشا با اینترنت مخابرات رایگان نیست.'); askSolved('اینترنت مخابرات'); }], ['نمی‌دونم', freeOk]]);
+}
+function freeOk() { say('sys', 'در حال بررسی اینترنت تو…'); setTimeout(() => { say('bot', 'اینترنتت ایرانسل تشخیص داده شد و تماشا برات رایگانه ✅ اگه هنوز پیام اشتراک می‌بینی، اپ رو یک بار ببند و باز کن.'); askSolved('تماشای رایگان ایرانسل'); }, 1000); }
+
+$('#bForm').onsubmit = e => {
+  e.preventDefault(); const v = $('#bIn').value.trim(); if (!v) return; $('#bIn').value = ''; say('me', v);
+  setTimeout(() => {
+    const step = botStep; botStep = null;
+    if (step === 'tracking') return trackingResult(v);
+    if (step === 'otp') return otpStep(v);
+    if (step === 'gift') return giftResult(v);
+    if (step === 'tvcode') return tvCode(v);
+    if (step === 'cbphone') return cbPhone(v);
+    if (handed) return;
+    if (NOBOT) return handoff(v);
+    if (codeOf(v)) return tvCode(v);
+    if (/پول|پرداخت|فعال نشد|کم شد/.test(v)) return flowSub();
+    if (/هدیه|تخفیف|gift/i.test(v)) return flowGift();
+    if (/تلویزیون|tv|صفحه سیاه/i.test(v)) return flowTv();
+    if (/رایگان|ایرانسل|مخابرات|مبین/.test(v)) return flowFree();
+    if (/پشتیبان|اپراتور|آدم|انسان/.test(v)) return handoff(v);
+    const hit = match(v)[0];
+    if (hit) { say('bot', hit.a); return askSolved(hit.q); }
+    say('bot', 'جواب این سؤال رو هنوز بلد نیستم. به پشتیبان وصلت کنم؟ جوابش رو یاد می‌گیرم تا دفعهٔ بعد خودم بگم.'); handoffAsk(v);
+  }, 350);
+};
+
+// ---------- بنر حادثه و کنترل‌های دمو ----------
+function renderInc() { $('#incBar').hidden = !incident; $('#dInc').setAttribute('aria-pressed', String(incident)); }
+// در نسخهٔ ۱ متن بنر کافی است؛ از نسخهٔ ۳ «جزئیات» جریان ربات را با پیام حادثه باز می‌کند
+$('#incMore').hidden = V1;
+$('#incMore').onclick = () => { openBot(null, false); say('me', 'اشتراکم فعال نشده'); setTimeout(flowSub, 350); };
+$('#dVer').setAttribute('aria-pressed', String(V1));
+$('#dVer').onclick = () => { localStorage.setItem('sheyda-ver', V1 ? 'all' : '1'); location.reload(); };
+$('#dHours').onclick = () => { inHours = !inHours; $('#dHours').setAttribute('aria-pressed', String(!inHours)); renderContact(); toast(inHours ? 'ساعت کاری: پشتیبان‌ها آنلاین‌اند' : 'خارج از ساعت کاری: تماس برگشتی به‌جای تماس مستقیم'); };
+$('#dInc').onclick = () => { incident = !incident; if (incident) localStorage.setItem('sheyda-incident', 'C2'); else localStorage.removeItem('sheyda-incident'); renderInc(); };
+$('#dCode').onclick = () => { home(); search('PB-204'); };
+$('#dTv').onclick = fromTv; $('#tvScan').onclick = fromTv;
+
+$('#dHours').setAttribute('aria-pressed', String(!inHours));
+renderContact(); renderInc();
+if (params.get('code') && !V1) search(params.get('code'));
+if (params.get('from') === 'tv') fromTv();
+</script>
+</body>
+</html>

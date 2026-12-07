@@ -1,0 +1,488 @@
+openapi: 3.1.0
+info:
+  title: Sheyda Support CRM API
+  version: 1.0.0
+  description: |
+    Contract for apps/api (NestJS). Source: docs/specs/01-prd.md. Persian UI text never comes from the API;
+    errors return a stable `code` that the web app maps to locales/fa.json.
+    Staff endpoints: /api/v1 (cookie session `sid`). Public endpoints: /api/public/v1 (anonymous or customer OTP session `csid`).
+    External systems (x-external) are contracts WE propose; teams implement them (D-10, D-23).
+servers:
+  - url: https://support.sheyda.tv
+tags:
+  - name: auth
+  - name: conversations
+  - name: customers
+  - name: calls
+  - name: search
+  - name: escalations
+  - name: lead
+  - name: kb
+  - name: ai
+  - name: admin
+  - name: public
+  - name: webhooks
+  - name: external-sheyda
+  - name: external-flamingo
+
+components:
+  securitySchemes:
+    staffSession: { type: apiKey, in: cookie, name: sid }
+    customerSession: { type: apiKey, in: cookie, name: csid }
+    webhookSignature: { type: apiKey, in: header, name: X-Signature, description: "hex(HMAC-SHA256(secret, timestamp + '.' + body)); X-Timestamp within 300s (NFR-SEC-04)" }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string } }
+    IfMatch: { name: If-Match, in: header, required: true, schema: { type: integer }, description: Conversation.version (optimistic lock) }
+    IdempotencyKey: { name: Idempotency-Key, in: header, required: true, schema: { type: string, format: uuid } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Error:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string, examples: [auth.invalid, auth.locked, queue.alreadyTaken, wrapup.categoryRequired, case.otpLocked, case.activate.limit, errors.forbidden, validation] }
+        fields: { type: object, additionalProperties: { type: string }, description: field -> error code }
+        retryAfterSeconds: { type: integer }
+    CategoryCode: { type: string, enum: [C1, C2, B1, B3, B4, TV, F2, UNK] }
+    Priority: { type: string, enum: [critical, urgent, normal] }
+    ChannelType: { type: string, enum: [chat, call, callback, form, bot_handoff] }
+    Outcome: { type: string, enum: [resolved, escalated, follow_up, no_answer, spam] }
+    IdentityStatus: { type: string, enum: [unverified, otp_verified, logged_in] }
+    AgentStatus: { type: string, enum: [available, break, offline, on_call, acw] }
+    KbStatus: { type: string, enum: [draft, shadow, review, live, conflict, expired, retired] }
+    AutomationLevel: { type: string, enum: [off, suggest, bot, tool] }
+    FlamingoStatus: { type: string, enum: [pending_send, submitted, in_review, needs_info, fixed, released, rejected] }
+    Role: { type: string, enum: [agent, team_lead, knowledge_owner, admin] }
+    Page:
+      type: object
+      properties:
+        nextCursor: { type: [string, 'null'] }
+    Me:
+      type: object
+      required: [id, name, roles, status, uiPrefs]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        roles: { type: array, items: { $ref: '#/components/schemas/Role' } }
+        status: { $ref: '#/components/schemas/AgentStatus' }
+        uiPrefs: { type: object }
+        defaultRoute: { type: string, enum: [/work, /lead, /kb, /settings] }
+    ConversationSummary:
+      type: object
+      required: [id, channel, status, priority, waitingSince, version]
+      properties:
+        id: { type: string, examples: [CNV-20481] }
+        channel: { $ref: '#/components/schemas/ChannelType' }
+        status: { type: string, enum: [queued, bot, open, waiting_customer, snoozed, resolved] }
+        priority: { $ref: '#/components/schemas/Priority' }
+        customerName: { type: [string, 'null'] }
+        maskedPhone: { type: [string, 'null'], examples: ['0912 ●●● 4567'] }
+        preview: { type: string, maxLength: 120 }
+        category: { oneOf: [{ $ref: '#/components/schemas/CategoryCode' }, { type: 'null' }] }
+        assignee: { type: [object, 'null'], properties: { id: { type: string }, name: { type: string } } }
+        waitingSince: { type: string, format: date-time }
+        slaDueAt: { type: [string, 'null'], format: date-time }
+        incident: { type: boolean }
+        unread: { type: integer }
+        version: { type: integer }
+    Message:
+      type: object
+      required: [id, author, body, isInternal, createdAt]
+      properties:
+        id: { type: string }
+        author: { type: string, description: 'customer | bot | user:<id> | system' }
+        authorName: { type: [string, 'null'] }
+        body: { type: string }
+        isInternal: { type: boolean }
+        createdAt: { type: string, format: date-time }
+    Conversation:
+      allOf:
+        - $ref: '#/components/schemas/ConversationSummary'
+        - type: object
+          properties:
+            customerId: { type: [string, 'null'] }
+            identityStatus: { $ref: '#/components/schemas/IdentityStatus' }
+            messages: { type: array, items: { $ref: '#/components/schemas/Message' } }
+            handoff: { type: [object, 'null'], properties: { reason: { type: string }, why: { type: string }, botDid: { type: string }, remaining: { type: string } } }
+            ticketId: { type: [string, 'null'] }
+            followUp: { type: [object, 'null'], properties: { dueAt: { type: string, format: date-time } } }
+    WrapUp:
+      type: object
+      required: [category, outcome, summary]
+      properties:
+        category: { $ref: '#/components/schemas/CategoryCode' }
+        categoryReason: { type: string, minLength: 5, description: required when category = UNK }
+        outcome: { $ref: '#/components/schemas/Outcome' }
+        summary: { type: string, minLength: 5, maxLength: 140 }
+        manualEntry: { type: object, description: FR-CASE-09 fields when Sheyda API was down }
+    Transaction:
+      type: object
+      required: [trackingCode, amountToman, gateway, status, paidAt]
+      properties:
+        trackingCode: { type: string, pattern: '^[0-9]{12}$' }
+        amountToman: { type: integer }
+        gateway: { type: string }
+        status: { type: string, enum: [success, failed, pending] }
+        paidAt: { type: string, format: date-time }
+    CustomerFile:
+      type: object
+      required: [customerId, phones, identityStatus, sections]
+      properties:
+        customerId: { type: string }
+        displayName: { type: [string, 'null'] }
+        phones: { type: array, items: { type: object, properties: { masked: { type: string }, isPrimary: { type: boolean } } } }
+        identityStatus: { $ref: '#/components/schemas/IdentityStatus' }
+        diagnosis: { type: [object, 'null'], properties: { ruleId: { type: string }, messageKey: { type: string }, params: { type: object }, tone: { type: string, enum: [success, warning, danger, neutral] }, suggestedCategory: { oneOf: [{ $ref: '#/components/schemas/CategoryCode' }, { type: 'null' }] } } }
+        sections:
+          type: object
+          description: Each section is independently available (FR-CASE-09)
+          properties:
+            subscription: { $ref: '#/components/schemas/Section' }
+            transactions: { $ref: '#/components/schemas/Section' }
+            devices: { $ref: '#/components/schemas/Section' }
+            tickets: { $ref: '#/components/schemas/Section' }
+            history: { $ref: '#/components/schemas/Section' }
+    Section:
+      type: object
+      required: [available]
+      properties:
+        available: { type: boolean }
+        stale: { type: boolean }
+        fetchedAt: { type: [string, 'null'], format: date-time }
+        data: {}
+    EscalationRequest:
+      type: object
+      required: [conversationId, category, destination, fields, summary]
+      properties:
+        conversationId: { type: string }
+        category: { $ref: '#/components/schemas/CategoryCode' }
+        destination: { type: string }
+        fields: { type: object, description: validated by contracts/category-fields.json }
+        summary: { type: string, maxLength: 500 }
+        linkFlamingoItemId: { type: [string, 'null'] }
+    KbItem:
+      type: object
+      required: [id, category, audience, status, questions, answer, ownerId, reviewAt, version]
+      properties:
+        id: { type: string, examples: [KB-0142] }
+        category: { $ref: '#/components/schemas/CategoryCode' }
+        audience: { type: string, enum: [customer, agent_only] }
+        channels: { type: array, items: { $ref: '#/components/schemas/ChannelType' } }
+        status: { $ref: '#/components/schemas/KbStatus' }
+        questions: { type: array, minItems: 1, items: { type: object, properties: { id: { type: string }, text: { type: string }, isPrimary: { type: boolean } } } }
+        answer: { type: string, maxLength: 4000 }
+        ownerId: { type: string }
+        reviewAt: { type: string, format: date }
+        expiresAt: { type: [string, 'null'], format: date }
+        version: { type: integer }
+        stats: { type: object, properties: { uses30d: { type: integer }, resolveRate: { type: [number, 'null'] }, stillIssueRate: { type: [number, 'null'] }, lastUsedAt: { type: [string, 'null'], format: date-time } } }
+        learnedFrom: { type: [object, 'null'], properties: { conversations: { type: integer }, agents: { type: integer } } }
+
+security:
+  - staffSession: []
+
+paths:
+  /api/v1/auth/login:
+    post:
+      tags: [auth]
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [email, password], properties: { email: { type: string, format: email }, password: { type: string, minLength: 12 } } } } } }
+      responses:
+        '200': { description: 'Password ok; TOTP required', content: { application/json: { schema: { type: object, properties: { challengeId: { type: string } } } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '423': { $ref: '#/components/responses/Error' }
+  /api/v1/auth/totp:
+    post:
+      tags: [auth]
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [challengeId, code], properties: { challengeId: { type: string }, code: { type: string, pattern: '^[0-9]{6}$' } } } } } }
+      responses:
+        '200': { description: Signed in; sets sid cookie, content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+  /api/v1/auth/logout:
+    post: { tags: [auth], responses: { '204': { description: Signed out } } }
+  /api/v1/me:
+    get: { tags: [auth], responses: { '200': { description: Current user, content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } }, '401': { $ref: '#/components/responses/Error' } } }
+  /api/v1/me/status:
+    put:
+      tags: [auth]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [status], properties: { status: { type: string, enum: [available, break, offline] } } } } } }
+      responses: { '204': { description: Updated } }
+  /api/v1/me/ui-prefs:
+    patch:
+      tags: [auth]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, properties: { theme: { type: string, enum: [dark, light] }, panels: { type: object } } } } } }
+      responses: { '204': { description: Saved } }
+
+  /api/v1/conversations:
+    get:
+      tags: [conversations]
+      parameters:
+        - { name: view, in: query, required: true, schema: { type: string, enum: [mine, unassigned, all, unanswered, followup, closed] } }
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200': { description: 'Ordered by priority desc, waitingSince asc (FR-QUEUE-03)', content: { application/json: { schema: { allOf: [{ $ref: '#/components/schemas/Page' }, { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/ConversationSummary' } }, counts: { type: object, additionalProperties: { type: integer } } } }] } } } }
+  /api/v1/conversations/{id}:
+    get:
+      tags: [conversations]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses: { '200': { description: Conversation, content: { application/json: { schema: { $ref: '#/components/schemas/Conversation' } } } }, '404': { $ref: '#/components/responses/Error' } }
+  /api/v1/conversations/{id}/take:
+    post:
+      tags: [conversations]
+      parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/IfMatch' }]
+      responses:
+        '200': { description: Taken, content: { application/json: { schema: { $ref: '#/components/schemas/Conversation' } } } }
+        '409': { description: 'queue.alreadyTaken (includes takenBy name) or queue.capacityReached', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /api/v1/conversations/{id}/messages:
+    post:
+      tags: [conversations]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [body, isInternal], properties: { body: { type: string, minLength: 1, maxLength: 4000 }, isInternal: { type: boolean }, suggestionId: { type: [string, 'null'] } } } } } }
+      responses: { '201': { description: Sent, content: { application/json: { schema: { $ref: '#/components/schemas/Message' } } } } }
+  /api/v1/conversations/{id}/resolve:
+    post:
+      tags: [conversations]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/WrapUp' } } } }
+      responses: { '200': { description: Resolved }, '422': { $ref: '#/components/responses/Error' } }
+  /api/v1/conversations/{id}/follow-up:
+    post:
+      tags: [conversations]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [dueAt], properties: { dueAt: { type: string, format: date-time }, note: { type: string } } } } } }
+      responses: { '200': { description: Snoozed } }
+  /api/v1/conversations/{id}/transfer:
+    post:
+      tags: [conversations]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [toUserId], properties: { toUserId: { type: string }, note: { type: string } } } } } }
+      responses: { '200': { description: Transferred }, '403': { $ref: '#/components/responses/Error' } }
+  /api/v1/conversations/{id}/kb-gap:
+    post: { tags: [conversations], parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '201': { description: Recorded } } }
+  /api/v1/blocks:
+    post:
+      tags: [conversations]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [conversationId, reason], properties: { conversationId: { type: string }, reason: { type: string, minLength: 3 } } } } } }
+      responses: { '201': { description: Blocked; conversation outcome = spam } }
+  /api/v1/blocks/{id}:
+    delete: { tags: [admin], parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '204': { description: 'Lifted (team_lead, admin)' } } }
+
+  /api/v1/customers:
+    get:
+      tags: [customers]
+      parameters:
+        - { name: query, in: query, schema: { type: string } }
+        - { name: filter, in: query, schema: { type: string, enum: [all, active, inactive, openTicket, blocked] } }
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses: { '200': { description: Customers } }
+  /api/v1/customers/{id}/file:
+    get:
+      tags: [customers]
+      parameters: [{ $ref: '#/components/parameters/Id' }, { name: conversationId, in: query, schema: { type: string } }]
+      responses: { '200': { description: File, content: { application/json: { schema: { $ref: '#/components/schemas/CustomerFile' } } } } }
+  /api/v1/customers/{id}/otp:
+    post:
+      tags: [customers]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [conversationId], properties: { conversationId: { type: string } } } } } }
+      responses: { '202': { description: 'Sent to primary phone (D-26: 5 digits, 120s)' }, '429': { $ref: '#/components/responses/Error' } }
+  /api/v1/customers/{id}/otp/verify:
+    post:
+      tags: [customers]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [conversationId, code], properties: { conversationId: { type: string }, code: { type: string, pattern: '^[0-9]{5}$' } } } } } }
+      responses: { '200': { description: identityStatus = otp_verified }, '400': { $ref: '#/components/responses/Error' }, '423': { $ref: '#/components/responses/Error' } }
+  /api/v1/customers/{id}/phone-reveal:
+    post:
+      tags: [customers]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses: { '200': { description: 'Full phone; AuditLog phone.reveal written', content: { application/json: { schema: { type: object, properties: { e164: { type: string }, visibleSeconds: { const: 30 } } } } } } }
+  /api/v1/customers/{id}/subscription/activate:
+    post:
+      tags: [customers]
+      description: v2 only (D-22). Requires otp_verified. Limit 20/agent/day.
+      parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [conversationId, trackingCode, reason], properties: { conversationId: { type: string }, trackingCode: { type: string }, reason: { type: string, minLength: 10 } } } } } }
+      responses: { '200': { description: Activated }, '403': { $ref: '#/components/responses/Error' }, '429': { $ref: '#/components/responses/Error' }, '502': { $ref: '#/components/responses/Error' } }
+  /api/v1/transactions/{trackingCode}:
+    get:
+      tags: [customers]
+      parameters: [{ name: trackingCode, in: path, required: true, schema: { type: string, pattern: '^[0-9]{12}$' } }]
+      responses: { '200': { description: Transaction, content: { application/json: { schema: { $ref: '#/components/schemas/Transaction' } } } }, '404': { $ref: '#/components/responses/Error' } }
+
+  /api/v1/search:
+    get:
+      tags: [search]
+      parameters: [{ name: q, in: query, required: true, schema: { type: string, minLength: 2 } }, { name: limit, in: query, schema: { type: integer, default: 5, maximum: 20 } }]
+      responses: { '200': { description: Grouped results, content: { application/json: { schema: { type: object, properties: { customers: { type: array, items: { type: object } }, conversations: { type: array, items: { type: object } }, tickets: { type: array, items: { type: object } }, kbItems: { type: array, items: { type: object } } } } } } } }
+
+  /api/v1/calls/{id}/{action}:
+    post:
+      tags: [calls]
+      parameters: [{ $ref: '#/components/parameters/Id' }, { name: action, in: path, required: true, schema: { type: string, enum: [answer, decline, mute, unmute, hold, resume, hangup] } }]
+      responses: { '204': { description: Command accepted; state arrives via socket } }
+  /api/v1/calls/{id}/transfer:
+    post: { tags: [calls], parameters: [{ $ref: '#/components/parameters/Id' }], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [toUserId], properties: { toUserId: { type: string } } } } } }, responses: { '204': { description: Transferring } } }
+  /api/v1/calls/{id}/acw:
+    post:
+      tags: [calls]
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { required: true, content: { application/json: { schema: { allOf: [{ $ref: '#/components/schemas/WrapUp' }, { type: object, properties: { trackingCode: { type: [string, 'null'] }, fieldSources: { type: object, additionalProperties: { type: string, enum: [system, assistant, agent] } } } }] } } } }
+      responses: { '200': { description: ACW done; agent available } }
+  /api/v1/calls/outbound:
+    post: { tags: [calls], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [customerId], properties: { customerId: { type: string }, conversationId: { type: [string, 'null'] } } } } } }, responses: { '202': { description: Dialing } } }
+
+  /api/v1/escalations:
+    post:
+      tags: [escalations]
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/EscalationRequest' } } } }
+      responses:
+        '201': { description: 'Created; status pending_send until Flamingo acks', content: { application/json: { schema: { type: object, properties: { escalationId: { type: string }, flamingoItemId: { type: [string, 'null'] }, status: { $ref: '#/components/schemas/FlamingoStatus' } } } } } }
+        '422': { $ref: '#/components/responses/Error' }
+  /api/v1/flamingo/items:
+    get:
+      tags: [escalations]
+      parameters: [{ name: query, in: query, required: true, schema: { type: string } }, { name: status, in: query, schema: { type: string, enum: [open] } }]
+      responses: { '200': { description: 'Similar open items (proxy to Flamingo, cached 30s)' } }
+
+  /api/v1/lead/overview:
+    get: { tags: [lead], responses: { '200': { description: 'attention[], queue counts, agents[], categoryVolume[], flamingoHealth, generatedAt' }, '403': { $ref: '#/components/responses/Error' } } }
+  /api/v1/incidents:
+    post:
+      tags: [lead]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [category, bannerText, botText, flamingoItemId], properties: { category: { $ref: '#/components/schemas/CategoryCode' }, bannerText: { type: string, maxLength: 120 }, botText: { type: string, maxLength: 300 }, flamingoItemId: { type: string } } } } } }
+      responses: { '201': { description: Declared }, '403': { $ref: '#/components/responses/Error' } }
+  /api/v1/incidents/{id}/resolve:
+    post: { tags: [lead], parameters: [{ $ref: '#/components/parameters/Id' }], requestBody: { content: { application/json: { schema: { type: object, properties: { smsText: { type: string, maxLength: 160 } } } } } }, responses: { '200': { description: 'Resolved; SMS queued to linked customers' } } }
+  /api/v1/reports:
+    get: { tags: [lead], parameters: [{ name: from, in: query, required: true, schema: { type: string, format: date } }, { name: to, in: query, required: true, schema: { type: string, format: date } }], responses: { '200': { description: Metrics M-01..M-13 with baselineMissing flags } } }
+
+  /api/v1/kb/items:
+    get:
+      tags: [kb]
+      parameters: [{ name: status, in: query, schema: { type: string } }, { name: category, in: query, schema: { $ref: '#/components/schemas/CategoryCode' } }, { name: audience, in: query, schema: { type: string } }, { name: q, in: query, schema: { type: string } }, { $ref: '#/components/parameters/Cursor' }, { $ref: '#/components/parameters/Limit' }]
+      responses: { '200': { description: Items, content: { application/json: { schema: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/KbItem' } }, counts: { type: object } } } } } } }
+    post:
+      tags: [kb]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/KbItem' } } } }
+      responses: { '201': { description: Created as draft } }
+  /api/v1/kb/items/{id}:
+    patch:
+      tags: [kb]
+      parameters: [{ $ref: '#/components/parameters/Id' }, { name: If-Match, in: header, required: true, schema: { type: integer }, description: KbItem.version }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/KbItem' } } } }
+      responses: { '200': { description: New version saved (L12) }, '409': { $ref: '#/components/responses/Error' } }
+    delete: { tags: [kb], parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '204': { description: Soft deleted } } }
+  /api/v1/kb/items/{id}/restore:
+    post: { tags: [kb], parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: Restored } } }
+  /api/v1/kb/items/{id}/approve:
+    post: { tags: [kb], description: knowledge_owner only for sensitive categories, parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: live }, '403': { $ref: '#/components/responses/Error' } } }
+  /api/v1/kb/items/{id}/versions:
+    get: { tags: [kb], parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: Versions } } }
+  /api/v1/kb/import:
+    post:
+      tags: [kb]
+      requestBody: { required: true, content: { multipart/form-data: { schema: { type: object, required: [file], properties: { file: { type: string, format: binary }, mapping: { type: string, description: JSON column mapping }, dryRun: { type: boolean, default: true } } } } } }
+      responses: { '200': { description: 'dryRun: rows, duplicates (similarity >= 0.9); else created count' } }
+  /api/v1/kb/categories:
+    get: { tags: [kb], responses: { '200': { description: 'Categories with level, gate (accepted of last 50), health' } } }
+  /api/v1/kb/categories/{code}/level:
+    patch:
+      tags: [kb]
+      parameters: [{ name: code, in: path, required: true, schema: { $ref: '#/components/schemas/CategoryCode' } }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [level], properties: { level: { $ref: '#/components/schemas/AutomationLevel' }, overrideGate: { type: boolean, default: false } } } } } }
+      responses: { '200': { description: Changed }, '422': { description: 'tool level before v4 or gate not met without override', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } } }
+  /api/v1/ai/kill-switch:
+    post: { tags: [ai], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [enabled], properties: { enabled: { type: boolean } } } } } }, responses: { '200': { description: 'Broadcast ai.killSwitch within 5s' } } }
+  /api/v1/ai/suggestions/{id}/outcome:
+    post: { tags: [ai], parameters: [{ $ref: '#/components/parameters/Id' }], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [outcome], properties: { outcome: { type: string, enum: [used, edited, dismissed] } } } } } }, responses: { '204': { description: Recorded } } }
+
+  /api/v1/users:
+    get: { tags: [admin], responses: { '200': { description: Users } } }
+    post: { tags: [admin], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [email, name, roles], properties: { email: { type: string, format: email }, name: { type: string }, roles: { type: array, items: { $ref: '#/components/schemas/Role' } } } } } } }, responses: { '201': { description: Invited } } }
+  /api/v1/users/{id}:
+    patch: { tags: [admin], parameters: [{ $ref: '#/components/parameters/Id' }], requestBody: { required: true, content: { application/json: { schema: { type: object, properties: { roles: { type: array, items: { $ref: '#/components/schemas/Role' } }, isActive: { type: boolean } } } } } }, responses: { '200': { description: Updated; audit role.change } } }
+  /api/v1/business-hours:
+    get: { tags: [admin], responses: { '200': { description: Hours and holidays } } }
+    put: { tags: [admin], requestBody: { required: true, content: { application/json: { schema: { type: object } } } }, responses: { '204': { description: Saved } } }
+  /api/v1/sla:
+    get: { tags: [admin], responses: { '200': { description: 'SLA minutes per priority, maxConcurrentChats, reminderHours, autoCloseHours' } } }
+    put: { tags: [admin], requestBody: { required: true, content: { application/json: { schema: { type: object } } } }, responses: { '204': { description: Saved } } }
+  /api/v1/macros:
+    get: { tags: [admin], responses: { '200': { description: Macros } } }
+    post: { tags: [admin], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [key, body], properties: { key: { type: string, pattern: '^[a-z0-9-]+$' }, body: { type: string }, category: { $ref: '#/components/schemas/CategoryCode' } } } } } }, responses: { '201': { description: Created }, '422': { $ref: '#/components/responses/Error' } } }
+  /api/v1/audit-logs:
+    get: { tags: [admin], parameters: [{ name: actorId, in: query, schema: { type: string } }, { name: action, in: query, schema: { type: string } }, { name: from, in: query, schema: { type: string, format: date-time } }, { name: to, in: query, schema: { type: string, format: date-time } }, { $ref: '#/components/parameters/Cursor' }], responses: { '200': { description: Append-only log } } }
+
+  /api/public/v1/hc/home:
+    get: { tags: [public], security: [], responses: { '200': { description: 'topics (ordered by 30d volume), topIssues[4], pinned[], incident, contact { open, waitMinutes, opensAt }' } } }
+  /api/public/v1/hc/search:
+    get: { tags: [public], security: [], parameters: [{ name: q, in: query, required: true, schema: { type: string } }], responses: { '200': { description: 'results[<=5], aiAnswer { text, sourceKbItemId } | null (v3)' } } }
+  /api/public/v1/hc/articles/{slug}:
+    get: { tags: [public], security: [], parameters: [{ name: slug, in: path, required: true, schema: { type: string } }], responses: { '200': { description: Live customer-audience KbItem only }, '404': { $ref: '#/components/responses/Error' } } }
+  /api/public/v1/hc/feedback:
+    post: { tags: [public], security: [], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [kbItemId, helpful], properties: { kbItemId: { type: string }, helpful: { type: boolean } } } } } }, responses: { '204': { description: Recorded } } }
+  /api/public/v1/hc/contact-status:
+    get: { tags: [public], security: [], responses: { '200': { description: '{ open, chatWaitMinutes, phoneWaitMinutes, opensAt }' } } }
+  /api/public/v1/hc/callbacks:
+    post: { tags: [public], security: [{ customerSession: [] }], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [topic, preferred], properties: { topic: { $ref: '#/components/schemas/CategoryCode' }, preferred: { type: string, enum: [morning, evening] } } } } } }, responses: { '201': { description: Created; SMS sms.callback.created } } }
+  /api/public/v1/otp:
+    post: { tags: [public], security: [], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [phone], properties: { phone: { type: string } } } } } }, responses: { '202': { description: Sent }, '429': { $ref: '#/components/responses/Error' } } }
+  /api/public/v1/otp/verify:
+    post: { tags: [public], security: [], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [phone, code], properties: { phone: { type: string }, code: { type: string, pattern: '^[0-9]{5}$' } } } } } }, responses: { '200': { description: Sets csid cookie }, '400': { $ref: '#/components/responses/Error' } } }
+  /api/public/v1/chat/sessions:
+    post: { tags: [public], security: [], requestBody: { content: { application/json: { schema: { type: object, properties: { deviceModel: { type: string }, entry: { type: string, enum: [home, answer, qr] } } } } } }, responses: { '201': { description: '{ sessionId, mode: bot|queue, waitMinutes }' } } }
+  /api/public/v1/chat/sessions/{id}/messages:
+    post: { tags: [public], security: [], parameters: [{ $ref: '#/components/parameters/Id' }], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [body], properties: { body: { type: string, maxLength: 2000 }, action: { type: string, enum: [text, top_issue, to_human, still_issue, resolved, tracking_code, otp, gift_code] } } } } } }, responses: { '201': { description: Accepted; replies via socket /public (never isInternal) } } }
+
+  /api/v1/webhooks/flamingo:
+    post:
+      tags: [webhooks]
+      security: [{ webhookSignature: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [eventId, itemId, status, occurredAt], properties: { eventId: { type: string }, itemId: { type: string }, status: { $ref: '#/components/schemas/FlamingoStatus' }, fixedVersion: { type: [string, 'null'] }, comment: { type: [string, 'null'] }, occurredAt: { type: string, format: date-time } } } } } }
+      responses: { '204': { description: 'Processed idempotently by eventId' }, '401': { description: Bad signature } }
+  /api/v1/webhooks/telephony:
+    post:
+      tags: [webhooks]
+      security: [{ webhookSignature: [] }]
+      description: Events listed in contracts/events.md (call.*). Used when TelephonyAdapter=live and ARI is bridged by the telephony gateway.
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [event, callId, occurredAt], properties: { event: { type: string, enum: [call.ringing, call.answered, call.ended, call.recording_ready] }, callId: { type: string }, from: { type: string }, agentExt: { type: string }, endReason: { type: string }, occurredAt: { type: string, format: date-time } } } } } }
+      responses: { '204': { description: Accepted } }
+
+  # ---------- External contracts we propose (implemented by other teams) ----------
+  /sheyda/v1/account-lookup/{e164}:
+    get: { tags: [external-sheyda], x-external: sheyda, security: [], parameters: [{ name: e164, in: path, required: true, schema: { type: string } }], responses: { '200': { description: 'accounts[] { userId, phones[], displayName }' } } }
+  /sheyda/v1/accounts/{userId}/subscription:
+    get: { tags: [external-sheyda], x-external: sheyda, security: [], parameters: [{ name: userId, in: path, required: true, schema: { type: string } }], responses: { '200': { description: '{ active, plan, startsAt, endsAt, source: purchase|isp|code }' } } }
+  /sheyda/v1/accounts/{userId}/subscription/activate:
+    post: { tags: [external-sheyda], x-external: sheyda, security: [], parameters: [{ name: userId, in: path, required: true, schema: { type: string } }, { $ref: '#/components/parameters/IdempotencyKey' }], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [trackingCode, actor, reason], properties: { trackingCode: { type: string }, actor: { type: string }, reason: { type: string } } } } } }, responses: { '200': { description: Activated } } }
+  /sheyda/v1/accounts/{userId}/transactions:
+    get: { tags: [external-sheyda], x-external: sheyda, security: [], parameters: [{ name: userId, in: path, required: true, schema: { type: string } }, { name: limit, in: query, schema: { type: integer, default: 5 } }], responses: { '200': { description: 'Transaction[]' } } }
+  /sheyda/v1/transactions/{trackingCode}:
+    get: { tags: [external-sheyda], x-external: sheyda, security: [], parameters: [{ name: trackingCode, in: path, required: true, schema: { type: string } }], responses: { '200': { description: Transaction } } }
+  /sheyda/v1/accounts/{userId}/devices:
+    get: { tags: [external-sheyda], x-external: sheyda, security: [], parameters: [{ name: userId, in: path, required: true, schema: { type: string } }], responses: { '200': { description: '[{ id, model, platform, appVersion, lastErrorCode, lastSeenAt }]' } } }
+  /sheyda/v1/isp/check:
+    get: { tags: [external-sheyda], x-external: sheyda, security: [], parameters: [{ name: ip, in: query, schema: { type: string } }, { name: userId, in: query, schema: { type: string } }], responses: { '200': { description: '{ isp, eligible, conditions }' } } }
+  /sheyda/v1/gift-codes/{code}:
+    get: { tags: [external-sheyda], x-external: sheyda, security: [], parameters: [{ name: code, in: path, required: true, schema: { type: string } }], responses: { '200': { description: '{ state: valid|used|expired|invalid, conditions }' } } }
+  /flamingo/v1/items:
+    post: { tags: [external-flamingo], x-external: flamingo, security: [], parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [category, destination, fields, summary, customerRef], properties: { category: { $ref: '#/components/schemas/CategoryCode' }, destination: { type: string }, fields: { type: object }, summary: { type: string }, customerRef: { type: string, description: 'HMAC of customer id; no PII (FR-FLM-07)' }, affectedCustomers: { type: integer } } } } } }, responses: { '201': { description: '{ id: FLM-<n>, status }' } } }
+    get: { tags: [external-flamingo], x-external: flamingo, security: [], parameters: [{ name: query, in: query, schema: { type: string } }, { name: status, in: query, schema: { type: string } }], responses: { '200': { description: Items } } }
+  /flamingo/v1/items/{id}:
+    get: { tags: [external-flamingo], x-external: flamingo, security: [], parameters: [{ $ref: '#/components/parameters/Id' }], responses: { '200': { description: '{ id, status, assignee, fixedVersion }' } } }
+  /flamingo/v1/items/{id}/links:
+    post: { tags: [external-flamingo], x-external: flamingo, security: [], parameters: [{ $ref: '#/components/parameters/Id' }], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [crmTicketId, customerRef], properties: { crmTicketId: { type: string }, customerRef: { type: string } } } } } }, responses: { '201': { description: Linked; affectedCount incremented } } }
+  /flamingo/v1/items/{id}/comments:
+    post: { tags: [external-flamingo], x-external: flamingo, security: [], parameters: [{ $ref: '#/components/parameters/Id' }], requestBody: { required: true, content: { application/json: { schema: { type: object, required: [body], properties: { body: { type: string } } } } } }, responses: { '201': { description: Comment } } }

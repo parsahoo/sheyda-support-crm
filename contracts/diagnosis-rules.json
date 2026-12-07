@@ -1,0 +1,37 @@
+{
+  "description": "Data-only diagnosis card rules (FR-CASE-02). Evaluated top to bottom; first match wins. No AI. Message keys in locales/fa.json.",
+  "rules": [
+    {
+      "id": "paid-not-active",
+      "when": { "lastSuccessfulTxnWithinHours": 24, "subscriptionActive": false },
+      "messageKey": "case.diagnosis.paidNotActive",
+      "params": ["lastSuccessfulTxn.paidAt"],
+      "tone": "warning",
+      "suggestedCategory": "C2"
+    },
+    {
+      "id": "isp-eligible-inactive",
+      "when": { "ispEligible": true, "subscriptionActive": false },
+      "messageKey": "case.diagnosis.ispEligibleInactive",
+      "params": ["isp.name"],
+      "tone": "warning",
+      "suggestedCategory": "B4"
+    },
+    {
+      "id": "active-ok",
+      "when": { "subscriptionActive": true },
+      "messageKey": "case.diagnosis.activeOk",
+      "params": ["subscription.endsAt"],
+      "tone": "success",
+      "suggestedCategory": null
+    },
+    {
+      "id": "no-data",
+      "when": {},
+      "messageKey": "case.diagnosis.noData",
+      "params": [],
+      "tone": "neutral",
+      "suggestedCategory": null
+    }
+  ]
+}

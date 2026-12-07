@@ -1,0 +1,596 @@
+// Sheyda support CRM — hi-fi visual prototype (staff app). Reference only; production is apps/web (D-33).
+// All UI text comes from locales/fa.json. Synthetic data lives in data.js.
+import { icon } from './icons.js';
+import * as D from './data.js';
+
+let FA = {};
+const nf = new Intl.NumberFormat('fa-IR', { useGrouping: false });
+export const fa = (n) => (typeof n === 'number' ? nf.format(n) : n);
+export function t(key, params = {}) {
+  const v = key.split('.').reduce((o, k) => (o == null ? o : o[k]), FA);
+  if (typeof v !== 'string') return key;
+  return v.replace(/\{\{(\w+)\}\}/g, (_, k) => fa(params[k] ?? ''));
+}
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+const CHANNEL_ICON = { chat: 'chat', call: 'phone', callback: 'phoneIn', form: 'note', bot_handoff: 'sparkle' };
+const STATUS_DOT = { available: 'success', on_call: 'live', acw: 'warning', break: 'warning', offline: 'muted' };
+const KB_BADGE = { live: 'success', shadow: 'info', review: 'accent', conflict: 'danger', expired: 'warning', retired: '', draft: '' };
+const cat = (c) => `<span class="cat" style="--c: var(--color-category-${c})">${t(`category.${c}`)}</span>`;
+const dotColor = (s) => (s === 'muted' ? 'var(--color-text-muted)' : `var(--color-status-${s})`);
+
+const state = {
+  route: '#/work',
+  conv: 'CNV-20481',
+  queueFilter: 'mine',
+  identity: 'unverified',
+  composer: 'reply',
+  theme: localStorage.getItem('proto.theme') ?? 'dark',
+  status: 'available',
+  call: null,
+  callStart: 0,
+  kbFilter: 'all',
+  kbSel: 'KB-0142',
+  kbRows: D.KB,
+  custFilter: 'all',
+  quality: D.QUALITY,
+  aiOn: true,
+};
+
+/* ---------------- Shell ---------------- */
+const NAV = [
+  ['#/work', 'inbox', 'nav.work'], ['#/customers', 'users', 'nav.customers'], ['#/lead', 'activity', 'nav.lead'],
+  ['#/kb', 'book', 'nav.knowledge'], ['#/settings', 'settings', 'nav.settings'],
+];
+
+function shell() {
+  const cur = state.route.startsWith('#/kb') ? '#/kb' : state.route;
+  return `
+  <a class="skip" href="#main">${t('app.skipToContent')}</a>
+  <div class="app">
+    <nav class="rail" aria-label="${t('nav.label')}">
+      <div class="rail-logo" aria-hidden="true">ش</div>
+      <button class="rail-i" data-act="palette" aria-keyshortcuts="Meta+K">${icon('search')}<span>${t('nav.search')}</span></button>
+      ${NAV.map(([h, i, k]) => `<a class="rail-i" href="${h}" ${cur === h ? 'aria-current="page"' : ''}>${icon(i)}<span>${t(k)}</span></a>`).join('')}
+      <div class="rail-sp"></div>
+      <button class="rail-i" data-act="theme" aria-label="${t('nav.theme')}: ${t(state.theme === 'dark' ? 'nav.themeLight' : 'nav.themeDark')}">${icon(state.theme === 'dark' ? 'sun' : 'moon')}<span>${t('nav.theme')}</span></button>
+      <button class="rail-me" data-act="status" aria-haspopup="menu" aria-label="${t('status.label')}: ${t(`status.${state.status}`)}">${D.ME.initial}<span class="dot" style="color:${dotColor(STATUS_DOT[state.status])}"></span></button>
+    </nav>
+    <main class="view" id="main" tabindex="-1">${view()}</main>
+  </div>
+  <div class="toasts" role="status" aria-live="polite"></div>
+  ${callLayer()}
+  <div class="proto"><span>${D.PROTO.ringTool}</span><button class="btn secondary sm" data-act="ring" ${state.call ? 'disabled' : ''}>${icon('phoneIn', 16)}</button></div>`;
+}
+
+function header(title, crumbs, meta = '', actions = '') {
+  return `<header class="ph">
+    <div class="ph-t">
+      ${crumbs ? `<nav class="crumb" aria-label="${t('nav.breadcrumb')}"><ol>${crumbs.map(([h, k]) => `<li><a href="${h}">${t(k)}</a></li>`).join('')}</ol></nav>` : ''}
+      <h1>${title}</h1>
+    </div>
+    <div class="ph-meta">${meta}</div><div class="ph-sp"></div>${actions}
+  </header>`;
+}
+
+function view() {
+  switch (state.route) {
+    case '#/customers': return customersView();
+    case '#/lead': return leadView();
+    case '#/kb': return kbView();
+    case '#/kb/quality': return qualityView();
+    case '#/settings': return settingsView();
+    default: return workView();
+  }
+}
+
+/* ---------------- Panels ---------------- */
+function panel(id, side, name, inner) {
+  const saved = localStorage.getItem(`proto.panel.${id}`);
+  const closed = localStorage.getItem(`proto.panel.${id}.closed`) === '1';
+  const w = saved ? `${saved}px` : `var(--size-panel-${id}-default)`;
+  return `<section class="pnl ${side}${closed ? ' closed' : ''}" id="pnl-${id}" data-panel="${id}" style="--w:${w}" aria-label="${name}">
+    ${inner}
+    <button class="grip" role="separator" aria-orientation="vertical" aria-label="${t('common.resizePanel', { name })}" tabindex="0"></button>
+  </section>`;
+}
+function toggleBtn(id, side, name) {
+  const closed = localStorage.getItem(`proto.panel.${id}.closed`) === '1';
+  return `<button class="btn ghost ibtn" data-toggle="${id}" aria-expanded="${!closed}" aria-keyshortcuts="Alt+${side === 'start' ? '[' : ']'}" title="${t(closed ? 'common.showPanel' : 'common.hidePanel', { name })}">${icon(side === 'start' ? 'panelStart' : 'panelEnd')}</button>`;
+}
+function bindPanels(root) {
+  $$('.pnl', root).forEach((p) => {
+    const id = p.dataset.panel;
+    const grip = $('.grip', p);
+    const cs = getComputedStyle(document.documentElement);
+    const min = parseInt(cs.getPropertyValue(`--size-panel-${id}-min`), 10) || 240;
+    const max = parseInt(cs.getPropertyValue(`--size-panel-${id}-max`), 10) || 480;
+    const isStart = p.classList.contains('start');
+    const set = (w) => { const c = Math.round(Math.min(max, Math.max(min, w))); p.style.setProperty('--w', `${c}px`); localStorage.setItem(`proto.panel.${id}`, c); grip.setAttribute('aria-valuenow', c); };
+    grip.setAttribute('aria-valuemin', min); grip.setAttribute('aria-valuemax', max);
+    grip.addEventListener('pointerdown', (e) => {
+      const x0 = e.clientX; const w0 = p.getBoundingClientRect().width; p.classList.add('dragging'); grip.setPointerCapture(e.pointerId);
+      const move = (ev) => set(isStart ? w0 - (ev.clientX - x0) : w0 + (ev.clientX - x0)); // RTL: start panel sits on the right
+      const up = () => { p.classList.remove('dragging'); grip.removeEventListener('pointermove', move); };
+      grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', up, { once: true });
+    });
+    grip.addEventListener('keydown', (e) => {
+      const w = p.getBoundingClientRect().width; const step = e.shiftKey ? 48 : 16;
+      if (e.key === 'ArrowLeft') { set(isStart ? w + step : w - step); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { set(isStart ? w - step : w + step); e.preventDefault(); }
+    });
+    grip.addEventListener('dblclick', () => { localStorage.removeItem(`proto.panel.${id}`); p.style.setProperty('--w', `var(--size-panel-${id}-default)`); });
+  });
+}
+function togglePanel(id) {
+  const k = `proto.panel.${id}.closed`;
+  localStorage.setItem(k, localStorage.getItem(k) === '1' ? '0' : '1');
+  render();
+}
+
+/* ---------------- Work (SCR-02) ---------------- */
+function queueRows() {
+  const f = state.queueFilter;
+  return D.QUEUE.filter((q) => (f === 'mine' ? q.mine : f === 'unassigned' ? !q.mine : true));
+}
+function workView() {
+  const q = D.QUEUE.find((x) => x.id === state.conv);
+  const counts = { mine: D.QUEUE.filter((x) => x.mine).length, unassigned: D.QUEUE.filter((x) => !x.mine).length, all: D.QUEUE.length };
+  const queue = `
+    <div class="pnl-h"><h2>${t('queue.title')}</h2><span class="badge">${fa(D.QUEUE.length)}</span></div>
+    <div class="q-filters"><div class="chips" role="group" aria-label="${t('queue.title')}">
+      ${['mine', 'unassigned', 'all'].map((k) => `<button class="chip" data-qf="${k}" aria-pressed="${state.queueFilter === k}">${t(`queue.filters.${k}`)} <span class="n num">${fa(counts[k])}</span></button>`).join('')}
+    </div></div>
+    <ul class="q-list scroll" role="listbox" aria-label="${t('queue.title')}">
+      ${queueRows().map((r) => `<li class="q-row" role="option" tabindex="${r.id === state.conv ? 0 : -1}" data-conv="${r.id}" aria-selected="${r.id === state.conv}">
+        <span class="ch" title="${t(`channel.${r.channel}`)}">${icon(CHANNEL_ICON[r.channel], 16)}</span>
+        <span class="nm">${esc(r.name)}</span>
+        <span class="tm num ${r.sla === 'breach' ? 'breach' : r.sla === 'near' ? 'near' : ''}">${t('queue.waiting', { time: t('common.minutes', { n: r.wait }) })}</span>
+        <span class="pv">${esc(r.preview)}</span>
+        <span class="tags">${cat(r.cat)}${r.pri !== 'normal' ? `<span class="badge ${r.pri === 'critical' ? 'danger' : 'warning'}">${t(`priority.${r.pri}`)}</span>` : ''}${r.sla === 'breach' ? `<span class="badge danger">${t('queue.slaBreach')}</span>` : ''}</span>
+      </li>`).join('')}
+    </ul>`;
+  return `${header(t('nav.work'), null, `<span class="badge success"><span class="dot"></span>${t(`status.${state.status}`)}</span>`, `${toggleBtn('queue', 'start', t('queue.title'))}${toggleBtn('file', 'end', t('case.title'))}`)}
+  <div class="body">
+    ${panel('queue', 'start', t('queue.title'), queue)}
+    ${q && q.id === 'CNV-20481' ? conversation(q) : `<section class="conv"><div class="empty">${icon('inbox')}<p>${t('conv.noneSelected')}</p></div></section>`}
+    ${panel('file', 'end', t('case.title'), q && q.id === 'CNV-20481' ? customerFile() : '')}
+  </div>`;
+}
+
+function conversation(q) {
+  const msgs = D.THREAD.map((m) => {
+    if (m.kind === 'sys') return `<p class="sysline">${esc(m.text)}</p>`;
+    if (m.kind === 'handoff') return `<section class="handoff" aria-label="${t('conv.handoffCard')}"><b>${icon('sparkle', 16)} ${t('conv.handoffCard')}</b><dl>
+      <dt>${t('conv.handoffWhy')}</dt><dd>${esc(m.why)}</dd><dt>${t('conv.handoffDid')}</dt><dd>${esc(m.did)}</dd><dt>${t('conv.handoffLeft')}</dt><dd>${esc(m.left)}</dd></dl></section>`;
+    if (m.kind === 'note') return `<div class="msg note"><span class="meta">${icon('lock', 16)} ${t('conv.noteLabel')} · ${esc(m.by)} · <span class="num">${m.at}</span></span><div class="bubble">${esc(m.text)}</div></div>`;
+    return `<div class="msg ${m.kind}"><div class="bubble">${esc(m.text)}</div><span class="meta num">${m.by ? `${esc(m.by)} · ` : ''}${m.at}</span></div>`;
+  }).join('');
+  const isNote = state.composer === 'note';
+  return `<section class="conv" aria-label="${esc(q.name)}">
+    <div class="cv-h">
+      <div class="who"><b>${esc(q.name)}</b><span class="muted num">${q.id} · ${t(`channel.${q.channel}`)}</span></div>
+      ${cat(q.cat)}<span class="badge danger">${t(`priority.${q.pri}`)}</span>
+      <div class="ph-sp"></div>
+      <button class="btn ghost" data-act="followup">${icon('clock', 16)}${t('conv.followUp')}</button>
+      <button class="btn ghost ibtn" data-act="convMenu" aria-haspopup="menu" aria-label="${t('common.more')}">${icon('more')}</button>
+      <button class="btn primary" data-act="resolve" aria-keyshortcuts="Meta+Enter">${icon('check', 16)}${t('conv.resolve')}</button>
+    </div>
+    <div class="thread" aria-live="polite">${msgs}</div>
+    <form class="composer${isNote ? ' is-note' : ''}" data-form="composer">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab" role="tab" data-mode="reply" aria-selected="${!isNote}">${t('conv.reply')}</button>
+        <button type="button" class="tab" role="tab" data-mode="note" aria-selected="${isNote}">${icon('lock', 16)} ${t('conv.note')}</button>
+      </div>
+      <label class="sr-only" for="cmp">${t(isNote ? 'conv.note' : 'conv.reply')}</label>
+      <textarea id="cmp" placeholder="${isNote ? t('conv.placeholderNote') : t('conv.placeholderReply', { name: q.name })}"></textarea>
+      <div class="cmp-f"><span class="hint">${isNote ? t('conv.noteLabel') : ''}</span><div class="ph-sp"></div>
+        <button type="submit" class="btn secondary">${icon('send', 16)}${t('conv.send')}</button></div>
+    </form>
+  </section>`;
+}
+
+function customerFile() {
+  const c = D.CUSTOMER;
+  const idState = state.identity;
+  const ident = idState === 'verified'
+    ? `<div class="ident"><span class="badge success">${icon('shieldCheck', 16)}${t('case.identity.otp_verified')}</span></div>`
+    : idState === 'sent'
+      ? `<form class="field" data-form="otp"><span class="hint">${t('case.otpSent', { phone: c.phone })} · ${D.PROTO.otpHint}</span>
+          <div class="otp-row"><input class="input num" id="otp" inputmode="numeric" maxlength="5" autocomplete="one-time-code" aria-label="OTP"><button class="btn secondary">${t('case.verify')}</button></div>
+          <span class="err" hidden id="otp-err">${icon('alertCircle', 16)}<span></span></span></form>`
+      : `<div class="ident"><span class="badge warning">${icon('shield', 16)}${t('case.identity.unverified')}</span><button class="btn secondary sm" data-act="sendOtp">${t('case.sendOtp')}</button></div>`;
+  return `
+  <div class="pnl-h"><h2>${t('case.title')}</h2><span class="muted num">${c.id}</span><div class="ph-sp"></div>
+    <button class="btn ghost ibtn sm" data-toggle="file" aria-label="${t('common.hidePanel', { name: t('case.title') })}">${icon('x', 16)}</button></div>
+  <div class="scroll">
+    <div class="file-sec">
+      <div class="diag" role="status"><div class="hd">${icon('alert', 16)}<span>${t('case.diagnosis.paidNotActive', { time: c.diagTime })}</span></div>
+        <div class="file-actions"><button class="btn secondary sm" data-act="escalate">${icon('arrowUpLeft', 16)}${t('case.escalate')}</button>
+        <button class="btn ghost sm" data-act="guide">${t('case.guide')}</button></div></div>
+    </div>
+    <div class="file-sec">
+      <h3>${esc(c.name)}</h3>
+      ${ident}
+      <dl class="kv"><dt>${t('case.phones')}</dt><dd class="num"><bdi dir="ltr">${c.phone}</bdi> · ${t('case.primaryPhone')}</dd>
+        <dt></dt><dd class="num"><bdi dir="ltr">${c.phone2}</bdi> · ${t('case.secondaryPhone')}</dd></dl>
+    </div>
+    <div class="file-sec"><h3>${icon('receipt', 16)}${t('case.subscription')}</h3>
+      ${idState === 'verified'
+        ? `<dl class="kv"><dt>${t('case.plan')}</dt><dd>${c.plan}</dd><dt>${t('case.until')}</dt><dd>${c.until}</dd><dt>${t('case.source')}</dt><dd>${c.source}</dd></dl>`
+        : `<p class="hint">${t('case.verifyFirst')}</p>`}
+    </div>
+    <div class="file-sec"><h3>${icon('card', 16)}${t('case.transactions')}</h3>
+      <div>${c.txns.map((x) => `<div class="txn"><span>${x.label}<br><small class="num">${x.at}</small></span><span class="num">${x.amount}<br><span class="badge success">${t(`case.txn.${x.status}`)}</span></span></div>`).join('')}</div>
+    </div>
+    <div class="file-sec"><h3>${icon('tv', 16)}${t('case.devices')}</h3><p class="sec" style="margin:0">${c.devices.join('<br>')}</p></div>
+    <div class="file-sec"><h3>${icon('ticket', 16)}${t('case.tickets')}</h3>
+      ${c.tickets.map((x) => `<div class="ident"><span class="num">${x.id} · ${esc(x.title)}</span><span class="badge success">${t(`flm.status.${x.status}`)}</span></div>`).join('')}</div>
+    <div class="file-sec"><h3>${icon('history', 16)}${t('case.history')}</h3>
+      ${c.history.map((x) => `<div class="ident"><span class="num">${x.at}</span>${cat(x.cat)}<span class="badge">${t(`outcome.${x.outcome}`)}</span></div>`).join('')}</div>
+  </div>`;
+}
+
+/* ---------------- Dialogs ---------------- */
+function dialog(id, title, body, foot, cls = '') {
+  document.getElementById(id)?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<dialog id="${id}" class="${cls}" aria-labelledby="${id}-t"><form method="dialog" data-form="${id}">
+    <div class="dlg-h"><h2 id="${id}-t">${title}</h2></div><div class="dlg-b">${body}</div><div class="dlg-f">${foot}</div></form></dialog>`);
+  const d = document.getElementById(id);
+  d.addEventListener('close', () => d.remove());
+  d.showModal();
+  return d;
+}
+function escalateDialog() {
+  const fields = `
+    <section class="diag ok" style="background:var(--color-accent-subtle)"><div class="hd" style="color:var(--color-accent-text)">${icon('link', 16)}${t('flm.similar')}</div>
+      <p><span class="num">${D.SIMILAR.id}</span> · ${D.SIMILAR.title} · <span class="num">${fa(D.SIMILAR.count)}</span></p>
+      <div><button type="button" class="btn secondary sm" data-act="linkSimilar">${t('flm.linkExisting')}</button></div></section>
+    <div class="field"><label for="dst">${t('flm.destination')}</label><select class="select" id="dst"><option>${t('category.C2')} · Payments</option></select></div>
+    <div class="field"><label for="ftx">${t('wrapup.summary')}</label><input class="input" id="ftx" value="${D.SAMPLE.flmSummary}"></div>
+    <div class="field"><span class="lbl">${t('flm.whatIsSent')}</span><p class="hint" style="margin:0">${icon('lock', 16)} ${t('flm.notSent')}</p></div>`;
+  dialog('dlg-flm', t('flm.title'), fields, `<button class="btn primary" value="send">${t('flm.submit')}</button><button class="btn ghost" value="cancel">${t('common.cancel')}</button>`);
+}
+function wrapupDialog() {
+  const outcomes = ['resolved', 'escalated', 'follow_up', 'no_answer', 'spam'];
+  const body = `
+    <div class="field"><label for="w-cat">${t('category.label')}</label><select class="select" id="w-cat"><option value="">—</option>${['C1', 'C2', 'B1', 'B3', 'B4', 'TV', 'F2', 'UNK'].map((c) => `<option value="${c}" ${c === 'C2' ? 'selected' : ''}>${t(`category.${c}`)}</option>`).join('')}</select>
+      <span class="err" hidden id="w-err">${icon('alertCircle', 16)}${t('wrapup.categoryRequired')}</span></div>
+    <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="lbl">${t('outcome.label')}</legend><div class="seg">${outcomes.map((o, i) => `<button type="button" data-out="${o}" aria-pressed="${i === 0}">${t(`outcome.${o}`)}</button>`).join('')}</div></fieldset>
+    <div class="field"><label for="w-sum">${t('wrapup.summary')}</label><input class="input" id="w-sum" maxlength="140"><span class="hint">${t('wrapup.summaryHint')}</span></div>`;
+  const d = dialog('dlg-wrap', t('wrapup.title'), body, `<button class="btn primary" value="ok">${t('wrapup.submit')}</button><button class="btn ghost" value="cancel">${t('common.cancel')}</button>`);
+  $$('[data-out]', d).forEach((b) => b.addEventListener('click', () => $$('[data-out]', d).forEach((x) => x.setAttribute('aria-pressed', x === b))));
+  $('form', d).addEventListener('submit', (e) => {
+    if (e.submitter?.value !== 'ok') return;
+    if (!$('#w-cat', d).value) { e.preventDefault(); $('#w-err', d).hidden = false; $('#w-cat', d).setAttribute('aria-invalid', 'true'); return; }
+    toast(`${t('outcome.resolved')} · CNV-20481`);
+  });
+}
+
+/* ---------------- Call (SCR-03) ---------------- */
+function callLayer() {
+  if (!state.call) return '';
+  const c = D.CALL;
+  if (state.call === 'ringing') {
+    return `<section class="ring" role="alertdialog" aria-labelledby="ring-n" aria-describedby="ring-d">
+      <div class="top"><span class="live-dot"></span>${t('call.ringing')}</div>
+      <b id="ring-n">${esc(c.name)} · <bdi dir="ltr" class="num">${c.phone}</bdi></b>
+      <dl class="kv" id="ring-d"><dt>${t('case.subscription')}</dt><dd>${c.plan}</dd><dt>${t('call.lastCall')}</dt><dd>${c.lastCall}</dd><dt>${t('call.lastTxn')}</dt><dd>${c.lastTxn}</dd></dl>
+      <div class="row"><button class="btn primary" data-act="answer">${icon('phone', 16)}${t('call.answer')}</button><button class="btn danger" data-act="decline">${icon('phoneOff', 16)}${t('call.decline')}</button></div>
+    </section>`;
+  }
+  if (state.call === 'active') {
+    return `<section class="dock" aria-label="${t('call.goToCall')}">
+      <span class="live-dot"></span><span class="who">${esc(c.name)} <bdi dir="ltr" class="num muted">${c.phone}</bdi></span>
+      <span class="tmr" id="tmr">۰:۰۰</span><div class="ph-sp"></div>
+      <button class="btn ghost" data-act="mute" aria-pressed="false">${icon('mic', 16)}${t('call.mute')}</button>
+      <button class="btn ghost" data-act="hold">${icon('pause', 16)}${t('call.hold')}</button>
+      <button class="btn ghost" data-act="transfer">${icon('forward', 16)}${t('call.transfer')}</button>
+      <button class="btn ghost" data-act="keypad">${icon('grid', 16)}${t('call.keypad')}</button>
+      <button class="btn danger" data-act="hangup">${icon('phoneOff', 16)}${t('call.hangup')}</button>
+    </section>`;
+  }
+  return `<section class="dock" aria-label="${t('call.acw')}"><span class="badge warning">${t('call.acw')}</span><span class="who">${esc(c.name)}</span><div class="ph-sp"></div>
+    <button class="btn primary" data-act="acwForm">${t('call.goToForm')}</button></section>`;
+}
+let timer = 0;
+function setCall(s) {
+  state.call = s;
+  if (s === 'active') state.callStart = Date.now();
+  if (s === 'active') state.status = 'on_call';
+  if (s === 'acw') state.status = 'acw';
+  if (!s) state.status = 'available';
+  render();
+  clearInterval(timer);
+  if (s === 'active') timer = setInterval(() => { const el = $('#tmr'); if (!el) return; const sec = Math.floor((Date.now() - state.callStart) / 1000); el.textContent = `${fa(Math.floor(sec / 60))}:${fa(sec % 60).padStart(2, '۰')}`; }, 1000);
+  if (s === 'ringing') requestAnimationFrame(() => $('[data-act="answer"]')?.focus());
+}
+function acwDialog() {
+  const body = `<div class="field"><label for="a-cat">${t('category.label')}</label><select class="select" id="a-cat">${['C1', 'C2', 'B1', 'B3', 'B4', 'TV', 'F2', 'UNK'].map((c) => `<option ${c === 'C1' ? 'selected' : ''}>${t(`category.${c}`)}</option>`).join('')}</select><span class="hint">${icon('sparkle', 16)} ${t('call.sourceAssistant')}</span></div>
+    <div class="field"><label for="a-sum">${t('wrapup.summary')}</label><input class="input" id="a-sum" value="${D.SAMPLE.acwSummary}"><span class="hint">${t('call.sourceAssistant')} · ${t('wrapup.summaryHint')}</span></div>`;
+  const d = dialog('dlg-acw', t('call.acw'), body, `<button class="btn primary" value="ok">${t('call.acwSubmit')}</button><button class="btn ghost" value="cancel">${t('common.cancel')}</button>`);
+  $('form', d).addEventListener('submit', (e) => { if (e.submitter?.value === 'ok') setCall(null); });
+}
+
+/* ---------------- Customers (SCR-05) ---------------- */
+function customersView() {
+  const f = state.custFilter;
+  const rows = D.CUSTOMERS.filter((c) => (f === 'active' ? c.sub === 'active' : f === 'inactive' ? c.sub === 'inactive' : f === 'openTicket' ? c.ticket !== '—' : true));
+  return `${header(t('customers.title'))}
+  <div class="page">
+    <div class="blk">
+      <label class="sr-only" for="cs">${t('customers.searchPlaceholder')}</label>
+      <div style="position:relative"><span style="position:absolute;inset-inline-start:12px;top:10px;color:var(--color-text-muted)">${icon('search')}</span>
+      <input id="cs" class="input" style="height:var(--size-control-lg);padding-inline-start:44px" placeholder="${t('customers.searchPlaceholder')}"></div>
+      <div class="chips">${['all', 'active', 'inactive', 'openTicket', 'blocked'].map((k) => `<button class="chip" data-cf="${k}" aria-pressed="${f === k}">${t(`customers.filters.${k}`)}</button>`).join('')}</div>
+    </div>
+    <div class="panel list-wrap">
+      ${rows.length ? `<table class="tbl"><thead><tr><th>${t('customers.cols.name')}</th><th>${t('customers.cols.phone')}</th><th>${t('customers.cols.subscription')}</th><th class="p2">${t('customers.cols.lastContact')}</th><th class="p3">${t('customers.cols.openTicket')}</th><th class="acts"><span class="sr-only">${t('customers.cols.actions')}</span></th></tr></thead>
+      <tbody>${rows.map((c) => `<tr><td class="t">${esc(c.name)}</td><td class="num"><bdi dir="ltr">${c.phone}</bdi></td><td><span class="badge ${c.sub === 'active' ? 'success' : 'warning'}">${t(`customers.filters.${c.sub}`)}</span></td><td class="p2 num muted">${c.last}</td><td class="p3 num">${c.ticket}</td>
+        <td class="acts"><button class="btn ghost sm" data-act="openFile">${t('customers.openFile')}</button></td></tr>`).join('')}</tbody></table>`
+        : `<div class="empty">${icon('users')}<p>${t('customers.empty')}</p></div>`}
+    </div>
+  </div>`;
+}
+
+/* ---------------- Lead (SCR-06) ---------------- */
+function leadView() {
+  const max = Math.max(...D.VOLUME.map((v) => Math.max(v.n, v.avg)));
+  const att = [
+    { sev: 'danger', ico: 'activity', text: t('lead.spike', { category: t('category.C2'), n: 38, x: '۲٫۷' }), act: t('lead.declareIncident'), primary: true },
+    { sev: 'warning', ico: 'clock', text: t('lead.slaItem', { n: 3 }), act: t('queue.title') },
+    { sev: 'warning', ico: 'link', text: t('lead.unlinkedItem', { n: 6, category: t('category.C2') }), act: t('flm.title') },
+    { sev: 'warning', ico: 'upload', text: t('lead.sendFailedItem', { n: 2 }), act: t('common.retry') },
+  ];
+  return `${header(t('lead.title'), null, `<span class="badge success"><span class="live-dot"></span>${t('lead.fresh', { time: '۱۰:۵۲' })}</span>`)}
+  <div class="page">
+    <section class="blk" aria-labelledby="att-h"><h2 id="att-h">${t('lead.attention')}</h2>
+      <ul class="att panel">${att.map((a) => `<li><span class="sev-${a.sev}">${icon(a.ico)}</span><p>${a.text}</p><button class="btn ${a.primary ? 'primary' : 'secondary'} sm" ${a.primary ? 'data-act="incident"' : ''}>${a.act}</button></li>`).join('')}</ul>
+    </section>
+    <nav class="strip" aria-label="${t('lead.title')}">
+      <a href="#/work"><b>${fa(14)}</b><span>${t('lead.waiting')}</span></a>
+      <a href="#/work" class="bad"><b>${t('common.minutes', { n: 9 })}</b><span>${t('lead.longestWait')}</span></a>
+      <a href="#/work"><b>${fa(4)}</b><span>${t('lead.unassigned')}</span></a>
+      <a href="#/work" class="bad"><b>${fa(3)}</b><span>${t('lead.slaBreached')}</span></a>
+    </nav>
+    <div class="two">
+      <section class="blk" aria-labelledby="ag-h"><h2 id="ag-h">${t('lead.agents')}</h2>
+        <div class="panel"><table class="tbl"><thead><tr><th>${t('lead.cols.name')}</th><th>${t('lead.cols.status')}</th><th>${t('lead.cols.open')}</th><th>${t('lead.cols.handled')}</th><th>${t('lead.cols.aht')}</th></tr></thead>
+        <tbody>${D.AGENTS.map((a) => `<tr><td class="t">${esc(a.name)}</td><td><span class="cat" style="--c:${dotColor(STATUS_DOT[a.status])}">${t(`status.${a.status}`)}</span></td><td class="num">${fa(a.open)}/${fa(3)}</td><td class="num">${fa(a.handled)}</td><td class="num">${a.aht}</td></tr>`).join('')}</tbody></table></div>
+      </section>
+      <section class="blk" aria-labelledby="vol-h"><h2 id="vol-h">${t('lead.volume')}</h2>
+        <div class="panel vol">
+          <p class="hint" style="margin:0">${t('lead.vsAverage')}</p>
+          ${D.VOLUME.map((v) => `<div class="vol-row"><span>${cat(v.cat)}</span><span class="vol-bar" role="img" aria-label="${t(`category.${v.cat}`)}: ${fa(v.n)} / ${fa(v.avg)}"><i style="--c: var(--color-category-${v.cat}); width:${(v.n / max) * 100}%"></i><s style="inset-inline-start:${(v.avg / max) * 100}%"></s></span><span class="num ${v.n >= v.avg * 2 ? 'sev-danger' : ''}" style="${v.n >= v.avg * 2 ? 'color:var(--color-status-danger);font-weight:700' : ''}">${fa(v.n)}</span></div>`).join('')}
+        </div>
+        <h2>${t('lead.flamingoHealth')}</h2>
+        <div class="panel"><dl class="kv" style="padding:var(--space-4)"><dt>${t('flm.status.pendingSend')}</dt><dd class="num" style="color:var(--color-status-warning)">${fa(2)}</dd><dt>${t('flm.status.submitted')}</dt><dd class="num">${fa(17)}</dd><dt>${t('flm.status.needsInfo')}</dt><dd class="num">${fa(1)}</dd></dl></div>
+      </section>
+    </div>
+  </div>`;
+}
+function incidentDialog() {
+  const body = `<div class="field"><label for="i-b">${t('lead.incidentBanner')}</label><input class="input" id="i-b" value="${esc(t('hc.incident', { category: t('category.C2') }))}"></div>
+    <div class="field"><label for="i-r">${t('lead.incidentBot')}</label><textarea class="textarea" id="i-r" rows="3">${D.SAMPLE.incidentBot}</textarea></div>`;
+  const d = dialog('dlg-inc', t('lead.declareIncident'), body, `<button class="btn primary" value="ok">${t('lead.incidentDeclare')}</button><button class="btn ghost" value="cancel">${t('common.cancel')}</button>`);
+  $('form', d).addEventListener('submit', (e) => { if (e.submitter?.value === 'ok') toast(t('queue.incident')); });
+}
+
+/* ---------------- Knowledge (SCR-08, SCR-09) ---------------- */
+function kbNav(active) {
+  const n = state.kbRows.filter((r) => ['review', 'conflict', 'expired'].includes(r.status)).length;
+  return panel('sectionNav', 'start', t('kb.section'), `<nav class="snav" aria-label="${t('kb.section')}"><h2>${t('kb.section')}</h2>
+    <a href="#/kb" ${active === 'kb' ? 'aria-current="page"' : ''}>${icon('book', 16)}${t('kb.title')}<span class="n num">${fa(state.kbRows.length)}</span></a>
+    <a href="#/kb" class="sub">${t('kb.needsAction')}<span class="n num">${fa(n)}</span></a>
+    <a href="#/kb/quality" ${active === 'quality' ? 'aria-current="page"' : ''}>${icon('sparkle', 16)}${t('quality.title')}</a></nav>`);
+}
+function kbView() {
+  const f = state.kbFilter;
+  const rows = state.kbRows.filter((r) => (f === 'all' ? true : f === 'needs' ? ['review', 'conflict', 'expired'].includes(r.status) : r.status === f));
+  const sel = state.kbRows.find((r) => r.id === state.kbSel) ?? rows[0];
+  const filters = [['all', t('customers.filters.all')], ['needs', t('kb.needsAction')], ['live', t('kb.status.live')], ['shadow', t('kb.status.shadow')], ['retired', t('kb.status.retired')]];
+  const list = `<div class="list-wrap">
+    ${header(t('kb.title'), [['#/kb', 'kb.section']], '', `<button class="btn secondary" data-act="import">${icon('upload', 16)}${t('kb.import')}</button><button class="btn primary" data-act="newKb">${t('kb.new')}</button>${toggleBtn('preview', 'end', t('kb.preview'))}`)}
+    <div style="padding:var(--space-3) var(--space-6)" class="chips">${filters.map(([k, l]) => `<button class="chip" data-kf="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
+    <div class="scroll">${rows.length ? `<table class="tbl"><thead><tr><th>${t('kb.cols.title')}</th><th>${t('kb.cols.status')}</th><th class="p2">${t('kb.cols.category')}</th><th class="p3">${t('kb.cols.uses')}</th><th class="p3">${t('kb.cols.resolveRate')}</th><th class="p2">${t('kb.cols.reviewed')}</th><th class="acts"><span class="sr-only">${t('kb.cols.actions')}</span></th></tr></thead>
+    <tbody>${rows.map((r) => `<tr data-kb="${r.id}" aria-selected="${sel && r.id === sel.id}" tabindex="0"><td class="t">${esc(r.title)}<br><small class="muted num">${r.id}${r.hc ? '' : ` · ${t('kb.agentOnly')}`}</small></td>
+      <td><span class="badge ${KB_BADGE[r.status]}">${t(`kb.status.${r.status}`)}</span></td><td class="p2">${cat(r.cat)}</td><td class="p3 num">${fa(r.uses)}</td><td class="p3 num">${r.rate == null ? '—' : `${fa(r.rate)}٪`}</td><td class="p2 num muted">${r.reviewed}</td>
+      <td class="acts"><button class="btn ghost ibtn sm" data-rowmenu="${r.id}" aria-haspopup="menu" aria-label="${t('common.more')}: ${esc(r.title)}">${icon('more', 16)}</button></td></tr>`).join('')}</tbody></table>`
+      : `<div class="empty">${icon('book')}<p>${t('kb.filterEmpty')}</p></div>`}</div>
+  </div>`;
+  const prev = sel ? `<div class="pnl-h"><h2>${t('kb.preview')}</h2></div><div class="scroll prev-body">
+    ${sel.status === 'review' ? `<div class="diag ok" style="background:var(--color-accent-subtle)"><div class="hd" style="color:var(--color-accent-text)">${icon('sparkle', 16)}${t('kb.learnedFrom', { n: sel.learned[0], agents: sel.learned[1] })}</div><div><button class="btn primary sm" data-act="approve">${t('kb.approve')}</button></div></div>` : ''}
+    <span class="lbl">${t('kb.previewBot')}</span>
+    <div class="bot-mock"><div class="q">${D.KB_PREVIEW.q}</div><div class="a">${D.KB_PREVIEW.a}</div><span class="src">${t('bot.source')}: <span class="num">${sel.id}</span></span></div>
+    <span class="lbl">${t('kb.variants')}</span><div class="chips" style="flex-wrap:wrap">${D.KB_PREVIEW.variants.map((v) => `<span class="badge">${v}</span>`).join('')}</div>
+    <button class="btn secondary" data-act="editKb">${icon('edit', 16)}${t('common.edit')}</button>
+  </div>` : '';
+  return `<div class="body">${kbNav('kb')}${list}${panel('preview', 'end', t('kb.preview'), prev)}</div>`;
+}
+function kbEditor(r) {
+  const body = `<div class="field"><label for="e-q">${t('kb.cols.title')}</label><input class="input" id="e-q" value="${esc(r?.title ?? '')}"></div>
+    <div class="field"><span class="lbl">${t('kb.variants')}</span>${D.KB_PREVIEW.variants.map((v, i) => `<input class="input" aria-label="${t('kb.variants')} ${fa(i + 1)}" value="${v}">`).join('')}<button type="button" class="btn ghost sm" style="justify-self:start">${t('kb.addVariant')}</button></div>
+    <div class="field"><label for="e-a">${t('kb.answer')}</label><textarea class="textarea" id="e-a" rows="5">${r ? D.KB_PREVIEW.a : ''}</textarea></div>
+    <div class="field"><label for="e-c">${t('kb.cols.category')}</label><select class="select" id="e-c">${['C1', 'C2', 'B1', 'B3', 'B4', 'TV'].map((c) => `<option ${c === r?.cat ? 'selected' : ''}>${t(`category.${c}`)}</option>`).join('')}</select></div>
+    <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="lbl">${t('kb.audience')}</legend><div class="seg"><button type="button" aria-pressed="${r?.hc !== false}">${t('kb.audienceCustomer')}</button><button type="button" aria-pressed="${r?.hc === false}">${t('kb.agentOnly')}</button></div></fieldset>
+    <div class="field"><label for="e-r">${t('kb.reviewDate')}</label><input class="input num" id="e-r" value="۱۵ اسفند ۱۴۰۵"></div>`;
+  dialog('dlg-kb', r ? t('common.edit') : t('kb.new'), body, `<button class="btn primary" value="ok">${t('common.save')}</button><button class="btn ghost" value="cancel">${t('common.cancel')}</button>`, 'drawer');
+}
+function deleteKb(id) {
+  const r = state.kbRows.find((x) => x.id === id);
+  const d = dialog('dlg-del', t('kb.delete.confirmTitle', { title: r.title }), `<p style="margin:0">${t('kb.delete.confirm')}</p>`, `<button class="btn danger" value="ok">${t('kb.delete.action')}</button><button class="btn ghost" value="cancel" autofocus>${t('common.cancel')}</button>`);
+  $('form', d).addEventListener('submit', (e) => {
+    if (e.submitter?.value !== 'ok') return;
+    const before = state.kbRows;
+    state.kbRows = before.filter((x) => x.id !== id);
+    render();
+    toast(t('kb.deleted'), t('common.undo'), () => { state.kbRows = before; render(); }, 8000);
+  });
+}
+function qualityView() {
+  const levels = ['off', 'suggest', 'bot', 'tool'];
+  return `<div class="body">${kbNav('quality')}<div class="list-wrap">
+    ${header(t('quality.title'), [['#/kb', 'kb.section']], '', `<button class="btn ${state.aiOn ? 'danger' : 'secondary'}" data-act="kill">${icon('power', 16)}${t(state.aiOn ? 'quality.killSwitch' : 'quality.killSwitchOn')}</button>`)}
+    <div class="page"><div class="panel"><table class="tbl"><thead><tr><th>${t('category.label')}</th><th>${t('quality.title')}</th><th>${t('quality.gate', { n: '' }).trim()}</th><th></th></tr></thead><tbody>
+    ${state.quality.map((q, i) => `<tr><td>${cat(q.cat)}</td><td><div class="seg" role="group" aria-label="${t(`category.${q.cat}`)}">${levels.map((l) => `<button data-lv="${i}:${l}" aria-pressed="${q.level === l}" ${l === 'tool' || !state.aiOn ? `disabled title="${t('quality.toolV4')}"` : ''}>${t(`quality.level.${l}`)}</button>`).join('')}</div></td>
+      <td class="num">${q.gate ? t('quality.gate', { n: q.gate }) : '—'}</td>
+      <td>${q.downgraded ? `<span class="badge warning">${t('quality.autoDowngraded', { level: t('quality.level.suggest'), time: q.downgraded })}</span>` : q.gate >= 45 ? `<span class="badge success">${t('quality.healthy')}</span>` : ''}</td></tr>`).join('')}
+    </tbody></table></div></div></div></div>`;
+}
+
+/* ---------------- Settings (SCR-10) ---------------- */
+function settingsView() {
+  const nav = panel('sectionNav', 'start', t('settings.title'), `<nav class="snav" aria-label="${t('settings.title')}"><h2>${t('settings.title')}</h2>
+    ${['hours', 'users', 'sla', 'macros', 'audit'].map((k) => `<a href="#/settings" ${k === 'hours' ? 'aria-current="page"' : ''}>${t(`settings.${k}`)}</a>`).join('')}</nav>`);
+  return `<div class="body">${nav}<div class="list-wrap">${header(t('settings.hours'), [['#/settings', 'settings.title']])}
+    <form class="page" data-form="hours" style="max-width:640px"><div class="panel"><table class="tbl"><thead><tr><th>${t('settings.day')}</th><th>${t('settings.open')}</th><th>${t('settings.close')}</th></tr></thead><tbody>
+    ${D.HOURS.map(([d, o, c]) => `<tr><td class="t">${d}</td>${o ? `<td><input class="input num" aria-label="${d} ${t('settings.open')}" value="${o}" style="width:100px"></td><td><input class="input num" aria-label="${d} ${t('settings.close')}" value="${c}" style="width:100px"></td>` : `<td colspan="2"><span class="badge">${t('settings.closed')}</span></td>`}</tr>`).join('')}
+    </tbody></table></div><div><button class="btn primary">${t('common.save')}</button></div></form></div></div>`;
+}
+
+/* ---------------- Palette (SCR-04) ---------------- */
+function palette() {
+  const groups = [
+    ['search.groups.customers', D.CUSTOMERS.slice(0, 3).map((c) => [icon('users', 16), esc(c.name), `<bdi dir="ltr" class="num muted">${c.phone}</bdi>`])],
+    ['search.groups.conversations', D.QUEUE.slice(0, 2).map((q) => [icon('chat', 16), esc(q.preview), `<span class="num muted">${q.id}</span>`])],
+    ['search.groups.tickets', [[icon('ticket', 16), D.SIMILAR.title, `<span class="num muted">${D.SIMILAR.id}</span>`]]],
+  ];
+  let i = 0;
+  const body = groups.map(([k, items]) => `<div class="grp" role="group" aria-label="${t(k)}"><h3>${t(k)}</h3>${items.map(([ic, a, b]) => `<div class="opt" role="option" id="po-${i}" aria-selected="${i++ === 0}">${ic}<span style="flex:1">${a}</span>${b}</div>`).join('')}</div>`).join('');
+  document.getElementById('dlg-pal')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<dialog id="dlg-pal" class="palette" aria-label="${t('nav.search')}"><div class="pi">${icon('search')}<input role="combobox" aria-expanded="true" aria-controls="pal-l" aria-activedescendant="po-0" placeholder="${t('search.placeholder')}"><span class="kbd">Esc</span></div><div id="pal-l" role="listbox">${body}</div><div class="ft"><span><span class="kbd">↑↓</span></span><span><span class="kbd">Enter</span></span><span>${t('shortcuts.open')}</span></div></dialog>`);
+  const d = document.getElementById('dlg-pal');
+  d.addEventListener('close', () => d.remove());
+  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  d.showModal();
+}
+
+/* ---------------- Menus & toasts ---------------- */
+function menu(anchor, items) {
+  document.getElementById('menu')?.remove();
+  const r = anchor.getBoundingClientRect();
+  document.body.insertAdjacentHTML('beforeend', `<div id="menu" class="menu" role="menu" style="top:${r.bottom + 4}px;left:${Math.max(8, r.left)}px">${items.map(([l, ic, fn, cls], i) => `<button role="menuitem" data-mi="${i}" class="${cls ?? ''}" tabindex="-1">${icon(ic, 16)}${l}</button>`).join('')}</div>`);
+  const m = document.getElementById('menu');
+  const btns = $$('button', m);
+  btns[0].focus();
+  const close = () => { m.remove(); document.removeEventListener('pointerdown', outside); anchor.focus(); };
+  const outside = (e) => { if (!m.contains(e.target)) close(); };
+  setTimeout(() => document.addEventListener('pointerdown', outside));
+  m.addEventListener('keydown', (e) => {
+    const idx = btns.indexOf(document.activeElement);
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowDown') btns[(idx + 1) % btns.length].focus();
+    if (e.key === 'ArrowUp') btns[(idx - 1 + btns.length) % btns.length].focus();
+  });
+  btns.forEach((b, i) => b.addEventListener('click', () => { close(); items[i][2](); }));
+}
+function toast(text, actionLabel, onAction, ms = 4000) {
+  const box = $('.toasts');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `${icon('checkCircle', 16)}<span class="sp">${text}</span>${actionLabel ? `<button class="btn ghost sm">${actionLabel}</button>` : ''}`;
+  box.append(el);
+  const tm = setTimeout(() => el.remove(), ms);
+  el.querySelector('button')?.addEventListener('click', () => { clearTimeout(tm); el.remove(); onAction(); });
+}
+
+/* ---------------- Events ---------------- */
+const ACTIONS = {
+  palette, theme: () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('proto.theme', state.theme); document.documentElement.dataset.theme = state.theme; render(); },
+  status: (el) => menu(el, ['available', 'break', 'offline'].map((s) => [t(`status.${s}`), 'activity', () => { state.status = s; render(); }])),
+  resolve: wrapupDialog, escalate: escalateDialog,
+  sendOtp: () => { state.identity = 'sent'; render(); $('#otp')?.focus(); },
+  followup: () => toast(t('conv.followUp')),
+  convMenu: (el) => menu(el, [[t('conv.transfer'), 'forward', () => {}], [t('conv.call'), 'phone', () => {}], [t('conv.kbGap'), 'book', () => toast(t('conv.kbGap'))], [t('conv.block'), 'lock', () => {}, 'danger']]),
+  linkSimilar: () => { document.getElementById('dlg-flm')?.close(); toast(`${t('flm.status.submitted')} · ${D.SIMILAR.id}`); },
+  ring: () => setCall('ringing'), answer: () => setCall('active'), decline: () => setCall(null),
+  hangup: () => setCall('acw'), acwForm: acwDialog,
+  mute: (el) => { const on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', on); el.innerHTML = `${icon(on ? 'micOff' : 'mic', 16)}${t(on ? 'call.unmute' : 'call.mute')}`; },
+  incident: incidentDialog,
+  newKb: () => kbEditor(null), editKb: () => kbEditor(state.kbRows.find((r) => r.id === state.kbSel)),
+  approve: () => { state.kbRows = state.kbRows.map((r) => (r.id === state.kbSel ? { ...r, status: 'live' } : r)); render(); toast(t('kb.status.live')); },
+  import: () => toast(t('kb.import')),
+  kill: () => { state.aiOn = !state.aiOn; state.quality = state.quality.map((q) => (state.aiOn ? q : { ...q, level: 'off' })); if (state.aiOn) state.quality = D.QUALITY; render(); },
+  openFile: () => { location.hash = '#/work'; },
+  guide: () => toast(t('case.guide')),
+};
+
+function bind() {
+  const root = $('#app');
+  bindPanels(root);
+}
+
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-act]');
+  if (a && ACTIONS[a.dataset.act] && !a.disabled) { e.preventDefault(); ACTIONS[a.dataset.act](a); return; }
+  const tg = e.target.closest('[data-toggle]'); if (tg) { togglePanel(tg.dataset.toggle); return; }
+  const qf = e.target.closest('[data-qf]'); if (qf) { state.queueFilter = qf.dataset.qf; render(); return; }
+  const cf = e.target.closest('[data-cf]'); if (cf) { state.custFilter = cf.dataset.cf; render(); return; }
+  const kf = e.target.closest('[data-kf]'); if (kf) { state.kbFilter = kf.dataset.kf; render(); return; }
+  const md = e.target.closest('[data-mode]'); if (md) { state.composer = md.dataset.mode; render(); $('#cmp')?.focus(); return; }
+  const lv = e.target.closest('[data-lv]'); if (lv) { const [i, l] = lv.dataset.lv.split(':'); state.quality = state.quality.map((q, j) => (j === +i ? { ...q, level: l } : q)); render(); return; }
+  const rm = e.target.closest('[data-rowmenu]');
+  if (rm) { e.stopPropagation(); const id = rm.dataset.rowmenu; menu(rm, [[t('common.edit'), 'edit', () => { state.kbSel = id; ACTIONS.editKb(); }], [t('kb.delete.action'), 'trash', () => deleteKb(id), 'danger']]); return; }
+  const kb = e.target.closest('[data-kb]'); if (kb) { state.kbSel = kb.dataset.kb; render(); return; }
+  const cv = e.target.closest('[data-conv]'); if (cv) { state.conv = cv.dataset.conv; state.identity = 'unverified'; render(); }
+});
+document.addEventListener('submit', (e) => {
+  const f = e.target.dataset.form;
+  if (f === 'otp') {
+    e.preventDefault();
+    const v = $('#otp').value.replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    if (v === '12345') { state.identity = 'verified'; render(); toast(t('case.identity.otp_verified')); }
+    else { const er = $('#otp-err'); er.hidden = false; er.querySelector('span').textContent = t('auth.totpInvalid'); $('#otp').setAttribute('aria-invalid', 'true'); }
+  }
+  if (f === 'composer') { e.preventDefault(); const v = $('#cmp').value.trim(); if (!v) return; D.THREAD.push(state.composer === 'note' ? { kind: 'note', text: v, by: D.ME.name, at: '۱۰:۵۳' } : { kind: 'out', text: v, by: D.ME.name, at: '۱۰:۵۳' }); render(); }
+  if (f === 'hours') { e.preventDefault(); toast(t('common.save')); }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'cmp') return;
+  const m = D.MACROS.find((x) => e.target.value.endsWith(x.key));
+  if (m) e.target.value = e.target.value.replace(m.key, m.text);
+});
+document.addEventListener('keydown', (e) => {
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette(); return; }
+  if (e.altKey && (e.code === 'BracketLeft' || e.code === 'BracketRight')) {
+    e.preventDefault();
+    const start = e.code === 'BracketLeft';
+    const p = $(`.pnl.${start ? 'start' : 'end'}`); if (p) togglePanel(p.dataset.panel); return;
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && state.route === '#/work') { e.preventDefault(); wrapupDialog(); return; }
+  if (typing || document.querySelector('dialog[open]')) return;
+  if (e.key === '/') { e.preventDefault(); palette(); }
+  if (state.route === '#/work' && (e.key === 'j' || e.key === 'k')) {
+    const rows = queueRows(); const i = rows.findIndex((r) => r.id === state.conv);
+    const n = rows[Math.max(0, Math.min(rows.length - 1, i + (e.key === 'j' ? 1 : -1)))];
+    if (n) { state.conv = n.id; render(); $(`[data-conv="${n.id}"]`)?.focus(); }
+  }
+});
+window.addEventListener('hashchange', () => { state.route = location.hash || '#/work'; render(); $('#main')?.focus(); });
+
+function render() {
+  const keep = document.activeElement?.dataset?.act;
+  $('#app').innerHTML = shell();
+  document.body.classList.toggle('has-dock', state.call === 'active' || state.call === 'acw');
+  bind();
+  const th = $('.thread'); if (th) th.scrollTop = th.scrollHeight;
+  if (keep) $(`[data-act="${keep}"]`)?.focus();
+}
+
+async function boot() {
+  document.documentElement.dataset.theme = state.theme;
+  try {
+    FA = await (await fetch('../locales/fa.json')).json();
+  } catch (err) {
+    $('#app').textContent = 'locales/fa.json'; // cannot translate without the file itself
+    throw err;
+  }
+  document.title = `${t('nav.work')} · ${t('app.name')}`;
+  state.route = location.hash || '#/work';
+  if (innerWidth < 1200) ['file', 'preview'].forEach((id) => { if (localStorage.getItem(`proto.panel.${id}.closed`) == null) localStorage.setItem(`proto.panel.${id}.closed`, '1'); });
+  render();
+}
+boot();

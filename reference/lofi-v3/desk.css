@@ -1,0 +1,202 @@
+/* لایهٔ میز کار نسخهٔ ۳٫۱ — تغییرهای P0 و P1 از PRD-v1 (benchmark/17) */
+html[data-theme="dark"]{--warn-bg:rgba(245,158,11,.12);--warn-line:rgba(245,158,11,.42);--warn-text:#fbbf24;--ok-bg:rgba(0,213,146,.10);--ok-line:rgba(0,213,146,.38);--ok-text:#34d399;--info-bg:rgba(96,165,250,.12);--info-line:rgba(96,165,250,.38);--info-text:#93c5fd;--bad-bg:rgba(251,113,133,.12);--bad-line:rgba(251,113,133,.42);--bad-text:#fda4af;--pin-bg:#171224;--ghost:#b9a6ef}
+html[data-theme="light"]{--warn-bg:#fffbeb;--warn-line:#fcd34d;--warn-text:#92400e;--ok-bg:#ecfdf5;--ok-line:#6ee7b7;--ok-text:#065f46;--info-bg:#eff6ff;--info-line:#93c5fd;--info-text:#1e40af;--bad-bg:#fef2f2;--bad-line:#fca5a5;--bad-text:#991b1b;--pin-bg:#ffffff;--ghost:#7c6aa8}
+
+/* برچسب نسخه و کلید «نمای نسخهٔ ۱» */
+.ver{display:inline-block;font-size:10px;line-height:15px;font-weight:700;color:#a78bfa;border:1px solid rgba(167,139,250,.5);border-radius:4px;padding:0 4px;vertical-align:middle;margin-inline-start:4px}
+body.v1 [data-ver="2"],body.v1 [data-ver="3"],body.v1 [data-ver="4"],body.v1 .ver{display:none!important}
+html[data-theme="light"] .ver{color:#6d28d9;border-color:#c4b5fd}
+#verDot{display:none;font-size:10px;font-weight:800;color:#0d081b;background:#a78bfa;border-radius:4px;padding:0 4px;margin-top:2px}
+body.v1 #verDot{display:inline-block}
+
+/* چیپ‌ها */
+.idc{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:18px;border-radius:999px;padding:0 8px;border:1px solid var(--warn-line);color:var(--warn-text);background:var(--warn-bg);white-space:nowrap}
+.idc.ok{border-color:var(--ok-line);color:var(--ok-text);background:var(--ok-bg)}
+.idc.na{border-color:var(--ai-line);color:var(--ai-muted);background:transparent}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.reveal{font-size:11px;text-decoration:underline;text-underline-offset:3px;color:var(--ai-muted)}
+.reveal:hover{color:var(--ai-text)}
+.src{display:inline-block;font-size:10px;line-height:15px;border-radius:4px;padding:0 5px;font-weight:700;margin-inline-start:4px;vertical-align:middle}
+.src.sys{background:rgba(148,163,184,.16);color:var(--ai-muted)}
+.src.ai{background:rgba(139,92,246,.16);color:#a78bfa}
+.src.op{background:var(--ok-bg);color:var(--ok-text)}
+.chq{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:rgba(148,163,184,.14);flex:none}
+.chq svg{width:13px;height:13px}
+.lockr{font-size:11px;color:var(--warn-text)}
+
+/* نوار ویژگی‌ها زیر هدر گفتگو */
+#propBar select{max-width:15rem}
+#catAi{font-size:12px;border:1px dashed rgba(139,92,246,.6);color:#a78bfa;border-radius:8px;padding:3px 8px;white-space:nowrap}
+#catAi:hover{background:rgba(139,92,246,.12)}
+
+/* کارت تشخیص داده‌محور بالای پرونده */
+.diag{border:1px solid var(--warn-line);background:var(--warn-bg);border-radius:12px;padding:10px 12px;line-height:1.8}
+.diag.info{border-color:var(--info-line);background:var(--info-bg)}
+.diag.bad{border-color:var(--bad-line);background:var(--bad-bg)}
+.diag h3{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;margin:0 0 2px}
+.diag .why{font-size:11px;color:var(--ai-muted);font-weight:400}
+.diag .next{font-size:12px;margin-top:4px}
+.box{border:1px solid var(--ai-line);border-radius:12px;padding:12px}
+.acct{display:block;width:100%;text-align:right;border:1px solid var(--ai-line);border-radius:10px;padding:8px 10px;margin-top:6px}
+.acct:hover{border-color:#8b5cf6}
+.step{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.7;padding:3px 0}
+.step input{margin-top:5px;accent-color:#8b5cf6}
+.step.done span{color:var(--ai-muted);text-decoration:line-through}
+
+/* وضعیت‌های فلامینگو */
+.flow6{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.flow6 span{font-size:10.5px;border:1px solid var(--ai-line);border-radius:999px;padding:1px 7px;color:var(--ai-muted)}
+.flow6 span.done{color:var(--ai-text)}
+.flow6 span.now{border-color:#7c3aed;color:#fff;background:#7c3aed;font-weight:700}
+.sendlist{font-size:11.5px;line-height:1.8;border:1px dashed var(--ai-line);border-radius:10px;padding:8px 10px}
+
+/* پیش‌نویس کم‌رنگ داخل جعبهٔ پاسخ */
+#aiRow{display:none;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px 0;font-size:11.5px;color:var(--ai-muted)}
+#aiRow.on{display:flex}
+#aiRow b{color:#a78bfa;font-weight:700}
+#aiRow .k{border:1px solid var(--ai-line);border-radius:6px;padding:1px 7px;color:var(--ai-text)}
+#aiRow .k:hover{background:var(--ai-panel-2)}
+#aiRow .warn{color:var(--warn-text)}
+#msg.ghost{min-height:88px}
+#msg.ghost::placeholder{color:var(--ghost);opacity:.85}
+#aiSlim{display:none;font-size:11.5px;color:#a78bfa;padding:0 2px 6px}
+#aiSlim.on{display:block}
+
+/* سنجاق بالای رشتهٔ گفتگو */
+.pin{position:sticky;top:-20px;z-index:2;background:var(--pin-bg);border:1px solid rgba(139,92,246,.45);border-radius:12px;padding:10px 12px;line-height:1.8;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.pin h4{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;margin:0}
+.pin .x{margin-inline-start:auto;font-size:11px;color:var(--ai-muted);text-decoration:underline;text-underline-offset:3px}
+.pin.min .body{display:none}
+.trhead{position:sticky;top:-20px;z-index:2;display:flex;align-items:center;gap:8px;font-size:12px;background:var(--pin-bg);border:1px solid var(--ai-line);border-radius:10px;padding:6px 10px}
+.tl{max-width:72%;border-radius:12px;padding:6px 10px;line-height:1.8;font-size:12.5px}
+.tl small{display:block;font-size:10.5px;color:var(--ai-muted);font-weight:700}
+.tl.c{background:var(--ai-panel);border:1px dashed var(--ai-line)}
+.tl.a{margin-right:auto;background:rgba(139,92,246,.14);border:1px dashed rgba(139,92,246,.4)}
+
+/* جمع‌بندی سه‌فیلدی (چت و تماس) */
+#wrap label{display:block;font-size:12px;font-weight:700}
+#wrap select,#wrap input{width:100%;margin-top:4px;border:1px solid var(--ai-line);border-radius:8px;padding:6px 8px;font-weight:400}
+#wrap .txo{display:flex;align-items:center;gap:8px;border:1px solid var(--ai-line);border-radius:8px;padding:6px 8px;margin-top:4px;font-weight:400;font-size:12px}
+#wrap .txo:has(input:checked){border-color:#8b5cf6;background:rgba(139,92,246,.10)}
+#wrap .txo input{width:auto;margin:0;accent-color:#8b5cf6}
+#wrap .err{color:var(--bad-text);font-size:12px}
+.prim{background:#7c3aed;color:#fff;font-weight:700;border-radius:8px;padding:8px 16px}
+.prim:hover{background:#7c3aed}
+
+/* بنرهای قفل و مالکیت */
+.own{display:flex;align-items:center;gap:8px;font-size:12px;border:1px solid var(--warn-line);background:var(--warn-bg);color:var(--warn-text);border-radius:10px;padding:6px 10px;margin-bottom:8px}
+.own.info{border-color:var(--info-line);background:var(--info-bg);color:var(--info-text)}
+.own button{margin-inline-start:auto;border:1px solid currentColor;border-radius:6px;padding:2px 10px;font-weight:700}
+#composer.off{opacity:.45;pointer-events:none}
+
+/* منوهای شناور و دیالوگ‌ها */
+.pop{position:fixed;z-index:58;min-width:250px;background:var(--ai-panel);color:var(--ai-text);border:1px solid var(--ai-line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.4);padding:6px;display:none}
+.pop.on{display:block}
+.pop h5{font-size:11px;color:var(--ai-muted);font-weight:700;margin:6px 8px 2px}
+.pop button{display:flex;align-items:center;gap:8px;width:100%;text-align:right;border-radius:8px;padding:6px 8px;font-size:12.5px}
+.pop button:hover,.pop button:focus-visible{background:var(--ai-panel-2)}
+.pop button[aria-checked="true"]::before{content:"✓";color:#a78bfa;font-weight:800}
+.pop button[aria-checked="false"]::before{content:"";width:8px}
+.pop hr{border:0;border-top:1px solid var(--ai-line);margin:6px 0}
+.pop p{font-size:11px;color:var(--ai-muted);margin:2px 8px 4px;line-height:1.7}
+dialog.dlg{border-radius:14px;padding:0;width:min(640px,92vw);background:var(--ai-panel);color:var(--ai-text);border:1px solid var(--ai-line)}
+#palette{margin-top:9vh}
+#palIn{width:100%;font-size:15px;padding:14px 16px;background:transparent;border:0;border-bottom:1px solid var(--ai-line);outline:none}
+#palRes{max-height:56vh;overflow:auto;padding:6px}
+#palRes h6{font-size:11px;color:var(--ai-muted);font-weight:700;margin:8px 10px 2px}
+#palRes button{display:flex;gap:10px;align-items:center;width:100%;text-align:right;border-radius:8px;padding:7px 10px;font-size:13px}
+#palRes button[aria-selected="true"],#palRes button:hover{background:rgba(139,92,246,.16)}
+#palRes .m{color:var(--ai-muted);font-size:11.5px;margin-inline-start:auto}
+#palRes mark{background:rgba(250,204,21,.28);color:inherit;border-radius:3px;padding:0 1px}
+kbd.k{display:inline-block;min-width:22px;text-align:center;font:11px/18px ui-monospace,monospace;border:1px solid var(--ai-line);border-bottom-width:2px;border-radius:5px;padding:0 5px}
+
+/* داک تماس: بعد از قطع فقط زمان کار بعد از تماس و «برو به فرم» */
+#dock .rec{font-size:11px;color:#fda4af;white-space:nowrap}
+#dock.acw .ctl .incall,#dock.acw .rec{display:none!important}
+#dock .acwOnly{display:none}
+#dock.acw .acwOnly{display:inline-flex}
+#dock.dial .live-dot{background:#fbbf24}
+
+/* داشبورد: «الان رسیدگی کنید» و تازگی داده */
+.now{border:1px solid var(--ai-line);border-radius:12px;overflow:hidden}
+.now li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--ai-line)}
+.now li:first-child{border-top:0}
+.now .lvl{font-size:11px;font-weight:800;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.now .lvl.bad{background:var(--bad-bg);color:var(--bad-text)}
+.now .lvl.warn{background:var(--warn-bg);color:var(--warn-text)}
+.now li button{margin-inline-start:auto;white-space:nowrap;border:1px solid var(--ai-line);border-radius:8px;padding:4px 12px;font-weight:700;font-size:12px}
+.now li button:hover{background:var(--ai-panel-2)}
+.stale{color:var(--warn-text);font-weight:700}
+.bar{height:8px;border-radius:4px;background:rgba(139,92,246,.75)}
+.bar.mute{background:rgba(148,163,184,.45)}
+.tbl{width:100%;font-size:12.5px;border:1px solid var(--ai-line);border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.tbl th{font-size:11.5px;color:var(--ai-muted);font-weight:700;text-align:right;padding:8px 10px;background:var(--ai-panel-2)}
+.tbl td{padding:8px 10px;border-top:1px solid var(--ai-line);vertical-align:middle}
+.tbl tr.hl td{background:rgba(139,92,246,.10)}
+.lnk{text-decoration:underline;text-underline-offset:3px}
+.fchip{border:1px solid var(--ai-line);border-radius:999px;padding:3px 10px;font-size:12px}
+.fchip[aria-pressed="true"]{background:var(--ai-text);color:var(--ai-panel);border-color:var(--ai-text)}
+@media (prefers-reduced-motion:reduce){.pin,.pop{transition:none}}
+
+/* ===== کامپوننت‌های پایه: یک زبان برای همهٔ صفحه‌ها =====
+   سلسله‌مراتب: در هر ناحیه فقط یک دکمهٔ اصلی (بنفش پر). بقیه ثانویه (خط‌دار) یا متنی. خطرناک = قرمز. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;font-size:12.5px;font-weight:600;white-space:nowrap;border:1px solid transparent;transition:background-color .12s,border-color .12s,color .12s}
+.btn-sm{height:28px;padding:0 10px;font-size:12px}
+.btn-lg{height:38px;padding:0 16px;font-size:13.5px}
+.btn-primary{background:#7c3aed;color:#fff}
+.btn-primary:hover{background:#6d28d9}
+.btn-secondary{border-color:var(--ai-line);color:var(--ai-text)}
+.btn-secondary:hover{background:var(--ai-panel-2);border-color:rgba(139,92,246,.5)}
+.btn-ghost{color:var(--ai-muted)}
+.btn-ghost:hover{color:var(--ai-text);background:var(--ai-panel-2)}
+.btn-danger{background:#dc2626;color:#fff}
+.btn-danger:hover{background:#b91c1c}
+.btn-success{background:#16a34a;color:#fff}
+.btn-success:hover{background:#15803d}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.btn[aria-pressed="true"]{background:var(--ai-text);color:var(--ai-panel);border-color:var(--ai-text)}
+.btn kbd{font:10.5px/1 ui-monospace,monospace;opacity:.75}
+.icon-btn{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;color:var(--ai-muted);flex:none}
+.icon-btn:hover{background:var(--ai-panel-2);color:var(--ai-text)}
+.vsep{width:1px;height:20px;background:var(--ai-line);margin:0 4px}
+/* تب: همیشه تک‌خطی؛ شمارنده کوچک کنار برچسب */
+.tabs{display:flex;align-items:stretch;gap:2px;border-bottom:1px solid var(--ai-line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs [role="tab"]{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 8px 8px;font-size:13px;color:var(--ai-muted);border-bottom:2px solid transparent;margin-bottom:-1px;flex:none}
+.tabs [role="tab"]:hover{color:var(--ai-text)}
+.tabs [role="tab"][aria-selected="true"]{color:var(--ai-text);font-weight:700;border-bottom-color:#8b5cf6}
+.count{display:inline-block;min-width:18px;padding:0 5px;border-radius:999px;font-size:10.5px;line-height:17px;text-align:center;background:var(--ai-panel-2);color:var(--ai-muted);font-weight:700}
+.count.warn{background:var(--warn-bg);color:var(--warn-text)}
+.count.ai{background:rgba(139,92,246,.18);color:#a78bfa}
+/* کنترل دوحالته (پاسخ / یادداشت) */
+.seg{display:inline-flex;border:1px solid var(--ai-line);border-radius:9px;padding:2px;gap:2px}
+.seg button{height:26px;padding:0 10px;border-radius:7px;font-size:12px;color:var(--ai-muted);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-selected="true"]{background:var(--ai-panel-2);color:var(--ai-text);font-weight:700}
+.seg kbd{font:10px/1 ui-monospace,monospace;opacity:.6}
+.card{border:1px solid var(--ai-line);border-radius:12px;padding:12px}
+.card-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.card-h h3{font-size:13px;font-weight:700}
+.card-h .aux{margin-inline-start:auto;font-size:11px;color:var(--ai-muted)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:18px;border-radius:6px;padding:0 7px;font-weight:600;white-space:nowrap}
+.badge.warn{background:var(--warn-bg);color:var(--warn-text)}
+.badge.ok{background:var(--ok-bg);color:var(--ok-text)}
+.badge.info{background:var(--info-bg);color:var(--info-text)}
+.badge.bad{background:var(--bad-bg);color:var(--bad-text)}
+.badge.mute{background:var(--ai-panel-2);color:var(--ai-muted)}
+.sel{height:30px;border:1px solid var(--ai-line);border-radius:8px;padding:0 8px;font-size:12.5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12px}
+.kv dt{color:var(--ai-muted)}
+
+/* اصلاح: سنجاق خلاصه و سرتیتر متن تماس به لبهٔ بالای ناحیهٔ اسکرول می‌چسبند */
+.pin,.trhead{top:0}
+/* در کار بعد از تماس، دسته و نتیجه فقط در فرم جمع‌بندی است */
+body.acw #resolveBtn,body.acw #propBar label,body.acw #propBar select,body.acw #catAi{display:none!important}
+/* پوستهٔ روشن صریح: مرورگرهایی که صفحهٔ روشن را خودکار تیره می‌کنند، آن را دست نزنند */
+html[data-theme="light"]{color-scheme:only light}
+html[data-theme="light"] body{background:#fff}
+/* کنتراست AA در پوستهٔ روشن (R-N06): بنفش روشن دستیار روی سفید فقط ۲٫۷ است */
+html[data-theme="light"] .ai-k,html[data-theme="light"] .tr .ag b,html[data-theme="light"] .ai-tag,html[data-theme="light"] .src.ai,html[data-theme="light"] #catAi,html[data-theme="light"] #aiRow b,html[data-theme="light"] #aiSlim,html[data-theme="light"] .count.ai,html[data-theme="light"] .pop button[aria-checked="true"]::before{color:#6d28d9}
+/* جست‌وجوی صفحهٔ مشتری‌ها: کار اصلی صفحه، تمام‌عرض بالای فیلترها */
+.cu-search{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border:1px solid var(--ai-line);border-radius:12px;background:var(--ai-panel);color:var(--ai-muted)}
+.cu-search:focus-within{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.18)}
+.cu-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:var(--ai-text);font-size:14px}

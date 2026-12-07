@@ -1,0 +1,42 @@
+/* لایهٔ دستیار AI و داک تماس — روی میز کار نسخهٔ ۳ */
+html[data-theme="dark"]{--ai-panel:#171224;--ai-panel-2:#1f1830;--ai-line:rgba(255,255,255,.09);--ai-text:#f1edf9;--ai-muted:#a49bb6}
+html[data-theme="light"]{--ai-panel:#ffffff;--ai-panel-2:#f4f2f8;--ai-line:#e4e1ea;--ai-text:#0d081b;--ai-muted:#5d566b}
+.ai-card{border:1px solid var(--ai-line);border-radius:12px;padding:12px;background:var(--ai-panel);line-height:1.8}
+.ai-card.hl{border-color:rgba(139,92,246,.55)}
+.ai-card h4{margin:0 0 6px;font-size:13px;display:flex;align-items:center;gap:6px}
+.ai-k{color:#a78bfa;font-weight:700}
+.ai-muted{color:var(--ai-muted);font-size:12px}
+.ai-btn{border:1px solid var(--ai-line);background:transparent;border-radius:8px;padding:4px 10px;font-size:12px}
+.ai-btn:hover{background:var(--ai-panel-2)}
+.ai-btn.p{background:#7c3aed;border-color:#7c3aed;color:#fff;font-weight:700}
+.ai-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tr{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto;padding-left:2px}
+.tr p{margin:0;font-size:12.5px;line-height:1.8}
+.tr b{font-size:11px;color:var(--ai-muted);font-weight:700;margin-left:4px}
+.tr .ag b{color:#a78bfa}
+.mask{background:rgba(251,113,133,.14);color:#fda4af;border-radius:4px;padding:0 4px}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fb7185;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.live-dot{animation:none}}
+/* داک تماس: پایدار در همهٔ صفحه‌ها (الگوی Zendesk call console / Aircall Workspace) */
+#dock{position:fixed;left:14px;bottom:14px;z-index:45;background:#08050f;color:#f1edf9;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none;align-items:center;gap:10px;padding:10px 12px;font-size:13px}
+#dock.on{display:flex}
+#dock .who{display:flex;flex-direction:column;line-height:1.4}
+#dock .who small{color:#a49bb6}
+#dock .t{font-variant-numeric:tabular-nums;font-weight:800;min-width:46px;text-align:center}
+#dock button{border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;border-radius:8px;padding:5px 9px;font-size:12px}
+#dock button:hover{background:rgba(255,255,255,.08)}
+#dock button[aria-pressed="true"]{background:#f1edf9;color:#0d081b}
+#dock .end{background:#dc2626;border-color:#dc2626;font-weight:700}
+#dock.min .ctl{display:none}
+/* زنگ ورودی: اعلان، نه مودال */
+#ring{position:fixed;left:14px;top:14px;z-index:46;width:320px;background:#08050f;color:#f1edf9;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none}
+#ring.on{display:block}
+#ring .acc{background:#16a34a;border:0;color:#fff;border-radius:8px;padding:7px 14px;font-weight:700}
+#ring .dec{background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit;border-radius:8px;padding:7px 14px}
+.ai-sum{border:1px dashed rgba(139,92,246,.55);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.8}
+.ai-tag{display:inline-block;font-size:11px;color:#a78bfa;background:rgba(139,92,246,.14);border-radius:6px;padding:0 6px}
+/* داک در عرض پنل کناری می‌نشیند تا کامپوزر و دکمهٔ ارسال را نپوشاند */
+#dock{width:334px;flex-wrap:wrap}
+#dock .ctl{width:100%;flex-wrap:wrap}
+body.calling #pAi,body.calling #pFile,body.calling #pEsc{padding-bottom:120px}

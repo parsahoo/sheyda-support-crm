@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>میز کار پشتیبانی شیدا — لو-فای ۳</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("sheyda-theme")||"dark";window.START_HASH=location.hash.slice(1)</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['IranYekanX', 'Vazirmatn', 'Tahoma', 'sans-serif'] },
+      colors: {
+        brand: { 50:'#f5f3ff', 100:'#ede9fe', 500:'#8b5cf6', 600:'#7c3aed', 700:'#6d28d9' },
+        ink: { DEFAULT:'#0d081b', 2:'#171224' },
+      },
+      borderRadius: { DEFAULT:'8px', lg:'12px' },
+    }
+  }
+}
+</script>
+<style>
+  body { font-feature-settings: "ss01"; }
+  .screen { display:none; } .screen.on { display:flex; }
+  .chip[aria-pressed="true"] { background:#0d081b; color:#fff; border-color:#0d081b; }
+  .tab[aria-selected="true"] { color:#0d081b; border-color:#0d081b; font-weight:700; }
+  .row[aria-current="true"] { background:#f5f3ff; }
+  .q-open { border:1px dashed #6b7280; color:#374151; }
+  :focus-visible { outline:2px solid #8b5cf6; outline-offset:2px; }
+  .tour-hole { position:relative; z-index:61; box-shadow:0 0 0 4px #8b5cf6, 0 0 0 9999px rgba(13,8,27,.72); border-radius:10px; }
+  dialog::backdrop { background:rgba(13,8,27,.55); }
+  .scroll { overflow:auto; scrollbar-width:thin; }
+</style>
+
+<style id="theme-dark">
+/* تم تیره (پیش‌فرض) روی کلاس‌های Tailwind؛ حالت روشن همان طراحی نسخهٔ ۲ است */
+html[data-theme="dark"]{--bg:#0d081b;--panel:#171224;--panel-2:#1f1830;--line:rgba(255,255,255,.09);--text:#f1edf9;--muted:#a49bb6;color-scheme:dark}
+html[data-theme="dark"] body{background:var(--bg)!important;color:var(--text)}
+html[data-theme="dark"] .bg-white,html[data-theme="dark"] dialog,html[data-theme="dark"] #flowBox{background:var(--panel)!important;color:var(--text)!important}
+html[data-theme="dark"] .bg-gray-50,html[data-theme="dark"] thead.bg-gray-50,html[data-theme="dark"] .bg-gray-200{background:var(--panel-2)!important}
+html[data-theme="dark"] .text-ink,html[data-theme="dark"] .text-gray-800{color:var(--text)!important}
+html[data-theme="dark"] .text-gray-500,html[data-theme="dark"] .text-gray-600,html[data-theme="dark"] .text-gray-700{color:var(--muted)!important}
+html[data-theme="dark"] .border-gray-100,html[data-theme="dark"] .border-gray-200,html[data-theme="dark"] .border-gray-300,html[data-theme="dark"] .border-gray-400,html[data-theme="dark"] .divide-gray-200>*+*{border-color:var(--line)!important}
+html[data-theme="dark"] .hover\:bg-gray-50:hover,html[data-theme="dark"] .hover\:bg-gray-100:hover,html[data-theme="dark"] .row:hover{background:rgba(255,255,255,.05)!important}
+html[data-theme="dark"] .row[aria-current="true"]{background:rgba(139,92,246,.16)!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:var(--bg);color:var(--text)}
+html[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+html[data-theme="dark"] .tab[aria-selected="true"]{color:var(--text);border-color:var(--text)}
+html[data-theme="dark"] .q-open{border-color:var(--muted);color:var(--muted)}
+html[data-theme="dark"] .border-ink{border-color:rgba(241,237,249,.55)!important}
+html[data-theme="dark"] .hover\:bg-ink:hover{background:var(--text)!important;color:var(--bg)!important}
+html[data-theme="dark"] button.bg-ink{background:var(--text)!important;color:var(--bg)!important}
+html[data-theme="dark"] nav.bg-ink{background:#08050f!important}
+html[data-theme="dark"] .bg-amber-50,html[data-theme="dark"] .bg-amber-50\/60{background:rgba(245,158,11,.14)!important} html[data-theme="dark"] .text-amber-900{color:#fbbf24!important} html[data-theme="dark"] .border-amber-300{border-color:rgba(245,158,11,.45)!important}
+html[data-theme="dark"] .bg-red-50{background:rgba(251,113,133,.14)!important} html[data-theme="dark"] .text-red-800,html[data-theme="dark"] .text-red-700{color:#fda4af!important} html[data-theme="dark"] .border-red-200,html[data-theme="dark"] .border-red-800{border-color:rgba(251,113,133,.45)!important}
+html[data-theme="dark"] .bg-green-50{background:rgba(0,213,146,.12)!important} html[data-theme="dark"] .text-green-800,html[data-theme="dark"] .text-green-900{color:#34d399!important} html[data-theme="dark"] .border-green-200,html[data-theme="dark"] .border-green-300{border-color:rgba(0,213,146,.4)!important}
+html[data-theme="dark"] .bg-blue-50{background:rgba(96,165,250,.14)!important} html[data-theme="dark"] .text-blue-800,html[data-theme="dark"] .text-sky-800{color:#93c5fd!important}
+html[data-theme="dark"] .bg-yellow-50{background:rgba(250,204,21,.10)!important} html[data-theme="dark"] .border-yellow-300{border-color:rgba(250,204,21,.35)!important}
+html[data-theme="dark"] .ring-ink{--tw-ring-color:#08050f!important}
+html[data-theme="dark"] .tour-hole{box-shadow:0 0 0 4px #8b5cf6,0 0 0 9999px rgba(0,0,0,.75)}
+</style>
+<link rel="stylesheet" href="ai.css">
+<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="panels.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="rail.css">
+</head>
+<body class="text-ink font-sans text-[13px] h-screen overflow-hidden flex">
+
+<!-- منوی اصلی: از rail.js (مشترک همهٔ صفحه‌ها) -->
+<nav id="rail" data-page="work"></nav>
+<script src="rail.js"></script>
+
+<!-- ============ ۱. میز کار ============ -->
+<main id="work" class="screen on flex-1 min-w-0 flex-col">
+  <header class="ph"><div class="ph-t"><nav class="crumb" aria-label="مسیر صفحه"><ol><li><a href="#work">پشتیبانی شیدا</a></li></ol></nav><div class="ph-h"><h1>میز کار</h1><span class="ph-meta">۱۵ آذر ۱۴۰۵</span></div></div><div class="ph-sp"></div></header>
+  <div class="flex flex-1 min-h-0">
+  <!-- صف -->
+  <section id="tQueue" class="w-80 shrink-0 border-l border-gray-200 flex flex-col">
+    <header class="px-4 pt-3">
+      <div class="flex items-center gap-2">
+        <h2 class="text-[14px] font-bold">صف</h2>
+        <div class="flex-1"></div>
+        <button id="newBtn" class="btn btn-secondary btn-sm" aria-haspopup="menu" aria-expanded="false">+ جدید</button>
+      </div>
+      <div class="tabs mt-2" role="tablist" aria-label="نمای صف" id="qTabs">
+        <button role="tab" aria-selected="true" data-f="mine">من <span class="count"></span></button>
+        <button role="tab" aria-selected="false" data-f="un">بی‌مالک <span class="count"></span></button>
+        <button role="tab" aria-selected="false" data-f="all">همه <span class="count"></span></button>
+        <button role="tab" aria-selected="false" data-f="closed">بسته</button>
+      </div>
+      <div class="flex items-center gap-1.5 py-2" role="group" aria-label="فیلتر سریع" id="qSub">
+        <button class="fchip" aria-pressed="false" data-sub="missed">بی‌پاسخ <span class="count"></span></button>
+        <button class="fchip" aria-pressed="false" data-sub="follow">پیگیری <span class="count"></span></button>
+        <div class="flex-1"></div>
+        <span class="text-[11px] text-gray-600">مرتب: فوری، بعد انتظار</span>
+      </div>
+    </header>
+    <ul id="queue" class="scroll flex-1" aria-label="گفتگوها"></ul>
+  </section>
+
+  <!-- گفتگو -->
+  <section class="flex-1 min-w-0 flex flex-col">
+    <header class="border-b border-gray-200">
+     <div class="h-14 px-5 flex items-center gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2"><span class="font-bold text-[15px]" id="cName">مریم احمدی</span><span id="idChip"></span></div>
+        <div class="text-gray-600 text-[12px]" id="cSub">چت · ۰۹۱۲ ●●● ۶۷۸۹ · منتظر ۱۲ دقیقه</div>
+      </div>
+      <div class="flex-1"></div>
+      <button id="callCust" class="icon-btn" title="تماس با مشتری (ثبت در همین پرونده)" aria-label="تماس با مشتری">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
+      <button class="icon-btn" title="تعویق تا…" aria-label="تعویق">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></button>
+      <button id="spamBtn" class="icon-btn" title="مزاحم / مسدود کردن شماره" aria-label="مزاحم و مسدود">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg></button>
+      <button id="suspectBtn" class="icon-btn" title="گزارش احتمال حادثه به مسئول تیم" aria-label="گزارش احتمال حادثه">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></svg></button>
+      <span class="vsep" aria-hidden="true"></span>
+      <button id="resolveBtn" class="btn btn-secondary" aria-controls="wrap"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>حل شد</button>
+     </div>
+     <div id="propBar" class="h-10 px-5 flex items-center gap-2 border-t border-gray-100 text-[12px]">
+      <label class="text-gray-600" for="cat">دسته</label>
+      <select id="cat" class="sel">
+        <option value="">انتخاب کنید (اجباری)</option>
+        <option value="C2">C2 · پرداخت موفق، اشتراک فعال نشد</option>
+        <option value="TV">A3/C4 · تلویزیون و پخش</option>
+        <option value="B4">B4 · اشتراک رایگان اپراتور اینترنت</option>
+        <option value="B3">B3 · کد تخفیف و هدیه</option>
+        <option value="C1">C1 · ورود و OTP</option>
+        <option value="B1">B1 · محتوا و اکران</option>
+        <option value="F2">F2 · مزاحم</option>
+      </select>
+      <button id="catAi" class="hidden" data-ver="2" title="دستهٔ پیشنهادی دستیار از روی متن مشتری"></button>
+      <div class="flex-1"></div>
+      <span id="propMeta" class="text-gray-600"></span>
+     </div>
+    </header>
+    <div id="resolveErr" class="hidden bg-red-50 text-red-800 px-5 py-2 border-b border-red-200" role="alert">
+      اول دستهٔ گفتگو را انتخاب کنید. بدون دسته، گزارش‌ها و ارجاع درست کار نمی‌کنند.</div>
+    <div id="resolvedOk" class="hidden bg-green-50 text-green-800 px-5 py-2 border-b border-green-200" role="status"></div>
+
+    <div id="thread" class="scroll flex-1 px-6 py-5 space-y-3 bg-gray-50"></div>
+
+    <!-- composer -->
+    <div id="composerArea" class="border-t border-gray-200 p-3">
+      <div id="ownBar"></div>
+      <div class="flex items-center gap-2 mb-2">
+        <div class="seg" role="tablist" aria-label="نوع پیام">
+          <button role="tab" aria-selected="true" data-mode="reply">پاسخ به مشتری <kbd>R</kbd></button>
+          <button role="tab" aria-selected="false" data-mode="note">یادداشت داخلی <kbd>N</kbd></button>
+        </div>
+        <div class="flex-1"></div>
+        <div id="aiSlim" data-ver="3" aria-live="polite"></div>
+      </div>
+      <div id="composer" class="rounded-lg border border-gray-300 focus-within:border-ink">
+        <div id="aiRow" data-ver="3" aria-live="polite"></div>
+        <textarea id="msg" rows="2" class="w-full resize-none p-3 rounded-lg outline-none bg-transparent" placeholder="پاسخ را بنویسید… # پاسخ آماده"></textarea>
+        <div class="flex items-center gap-1 px-2 pb-2" id="cTools">
+          <button class="btn btn-ghost btn-sm" id="macroBtn"># پاسخ آماده</button>
+          <button class="btn btn-ghost btn-sm">پیوست</button>
+          <button class="btn btn-ghost btn-sm" id="noFaq" title="این سؤال در پایگاه دانش جواب ندارد؛ به فهرست شکاف‌ها برود">جوابش در دانش نیست</button>
+          <div class="flex-1"></div>
+          <button id="sendBtn" class="btn btn-primary">ارسال <kbd>⌘↵</kbd></button>
+        </div>
+      </div>
+      <div id="macros" class="hidden mt-2 border border-gray-200 rounded-lg divide-y">
+        <button class="mac block w-full text-right px-3 py-2 hover:bg-gray-50" data-t="{نام} عزیز، تراکنش شما با کد پیگیری بررسی شد و اشتراک تا {پایان} فعال است.">C2 · تأیید فعال‌سازی</button>
+        <button class="mac block w-full text-right px-3 py-2 hover:bg-gray-50" data-t="{نام} عزیز، لطفاً مدل تلویزیون و نسخهٔ اپ را از بخش تنظیمات برای ما بفرستید.">TV · درخواست اطلاعات دستگاه</button>
+        <button class="mac block w-full text-right px-3 py-2 hover:bg-gray-50" data-t="{نام} عزیز، اشتراک رایگان اینترنت شما بررسی و به تیم فنی ارجاع شد. نتیجه را پیامک می‌کنیم.">B4 · ارجاع ISP</button>
+      </div>
+    </div>
+    <div id="wrap" class="hidden border-t border-gray-200 p-3" role="region" aria-label="جمع‌بندی گفتگو"></div>
+  </section>
+
+  <!-- پنل راست (در RTL سمت چپ) -->
+  <aside id="tPanel" class="w-[360px] shrink-0 border-r border-gray-200 flex flex-col">
+    <div class="tabs px-3 pt-1" role="tablist" aria-label="پنل مشتری" id="pTabs">
+      <button class="ptab" role="tab" aria-selected="true" data-p="file">پرونده</button>
+      <button class="ptab" role="tab" aria-selected="false" data-p="esc" title="ارجاع به فلامینگو · ۱ تیکت باز">فلامینگو <span id="escBadge" class="count warn">۱</span></button>
+    </div>
+
+    <div id="pFile" class="scroll flex-1 p-4 space-y-4">
+      <div id="fOut"></div>
+      <div id="fDiag"></div>
+      <div id="fAcct"></div>
+      <section id="fHead">
+        <div class="flex items-start justify-between">
+          <div><div class="font-bold" id="pName">مریم احمدی</div><div class="text-gray-600 text-[12px]" id="pMeta">مشتری از ۱۴۰۲ · ۳ دستگاه</div></div>
+          <button class="text-[12px] underline underline-offset-4" id="fullFile">پروندهٔ کامل</button>
+        </div>
+        <ul class="mt-2 space-y-1" id="pPhones"></ul>
+      </section>
+      <section id="fSub" class="border border-gray-200 rounded-lg p-3"></section>
+      <!-- ابزارها؛ ترتیب با دسته عوض می‌شود -->
+      <div id="tools" class="space-y-4"></div>
+      <section id="fDev"></section>
+      <section id="fPlay" data-ver="2"></section>
+
+      <details class="border border-gray-200 rounded-lg">
+        <summary class="p-3 font-bold cursor-pointer" id="histSum">تاریخچهٔ یکپارچه</summary>
+        <ol class="px-3 pb-3 space-y-2 text-[12px]" id="hist"></ol>
+      </details>
+
+      <section>
+        <h3 class="font-bold mb-1">برچسب‌ها و یادداشت</h3>
+        <div class="flex gap-1.5 flex-wrap"><span class="border border-gray-300 rounded-full px-2 py-0.5">لانچ بامداد خمار ۲</span><button class="border border-dashed border-gray-400 rounded-full px-2 py-0.5">+ برچسب</button></div>
+      </section>
+    </div>
+
+    <div id="pEsc" class="scroll flex-1 p-4 space-y-4 hidden">
+      <div id="syncErr" class="hidden bg-red-50 border border-red-200 text-red-800 rounded-lg p-3" role="alert">
+        <b>ارسال به فلامینگو ناموفق بود.</b> اتصال قطع شد؛ چیزی گم نشده و در صف ارسال مانده است.
+        <button id="retry" class="btn btn-secondary btn-sm mt-2">تلاش دوباره</button></div>
+
+      <section class="border border-gray-200 rounded-lg p-3">
+        <div class="flex justify-between"><b>تیکت باز در ۷ روز اخیر</b><span class="text-[12px] bg-blue-50 text-blue-800 rounded px-2">در حال بررسی</span></div>
+        <p class="text-[12px] mt-1">FLM-1042 · مالی · «تراکنش موفق، اشتراک فعال نشد» · ۲ روز پیش</p>
+        <p class="text-[12px] text-gray-700 mt-1">ارجاع جدید به همین تیکت اضافه می‌شود؛ تیکت تکراری ساخته نمی‌شود.</p>
+        <div class="flow6" aria-label="وضعیت در فلامینگو"><span class="done">در صف ارسال</span><span class="done">ثبت شد</span><span class="now" aria-current="step">در حال بررسی</span><span>اطلاعات لازم است</span><span>منتشر شد</span><span>رد شد (با دلیل)</span></div>
+        <p class="text-[11.5px] text-gray-600 mt-1">مشتری در «درخواست‌های من» می‌بیند: <b>در حال بررسی</b></p>
+        <div class="mt-3 border-t border-gray-200 pt-2" data-ver="2"><b class="text-[12px]">یادداشت‌های دوطرفه</b><span class="ver">ن۲</span>
+          <p class="text-[12px] mt-1"><span class="text-gray-600">تیم مالی · دیروز ۱۸:۲۰</span><br>پرداخت در بانک تأیید شد؛ منتظر اصلاح وضعیت در بک‌اند هستیم.</p>
+          <div class="flex gap-2 mt-2"><input id="flmNote" class="flex-1 border border-gray-300 rounded px-2 py-1 text-[12px]" placeholder="پاسخ به تیم مالی…"><button id="flmNoteBtn" class="btn btn-secondary btn-sm">ارسال</button></div></div>
+      </section>
+
+      <form id="escForm" class="space-y-3" novalidate>
+        <div><label class="block font-bold mb-1">مقصد</label>
+          <select id="dest" class="w-full border border-gray-300 rounded px-2 py-1.5"><option>مالی و بک‌اند · فوری</option><option>فنی پخش</option><option>بک‌اند · تشخیص ISP</option><option>محتوا</option></select>
+          <p class="text-[11px] text-gray-600 mt-1" id="destHint">پیشنهاد خودکار بر اساس دستهٔ C2</p></div>
+        <div id="reqFields" class="space-y-3"></div>
+        <div><label class="block font-bold mb-1" for="escNote">شرح برای تیم</label>
+          <textarea id="escNote" rows="3" class="w-full border border-gray-300 rounded p-2">پرداخت موفق است ولی اشتراک فعال نشده.</textarea></div>
+        <div class="sendlist" id="sendList"><b>چه چیزی به فلامینگو می‌رود</b><br>شناسهٔ پوشیدهٔ مشتری <span class="num" id="sendId">CU-●●●۴۸۲۱</span> · دسته · فیلدهای فنی بالا · شرح شما.<br><span class="text-gray-600">نام، شماره، صدا و متن خام گفتگو فرستاده نمی‌شود.</span></div>
+        <p id="escErr" class="hidden text-red-800" role="alert"></p>
+        <div class="flex items-center gap-2">
+          <button class="btn btn-primary">ارجاع به فلامینگو</button>
+          <label class="text-[12px] text-gray-600 flex items-center gap-1"><input type="checkbox" id="simFail"> شبیه‌سازی خطا</label>
+        </div>
+        <p id="escOk" class="hidden text-green-800" role="status"></p>
+      </form>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<!-- ============ ۳. داشبورد مسئول تیم ============ -->
+<main id="lead" class="screen flex-1 min-w-0 flex-col scroll">
+  <header class="ph">
+    <div class="ph-t"><nav class="crumb" aria-label="مسیر صفحه"><ol><li><a href="#work">پشتیبانی شیدا</a></li></ol></nav><div class="ph-h"><h1>تیم زنده</h1><span class="ph-meta" id="fresh" aria-live="polite">به‌روز: همین الان</span></div></div>
+    <div class="flex-1"></div>
+    <span id="incState" class="hidden text-[12px] bg-red-50 text-red-800 rounded px-2 py-1">● حادثهٔ فعال: C2</span>
+    <button id="incBtn" class="btn btn-secondary">اعلام حادثه</button>
+  </header>
+
+  <div class="p-6 space-y-6">
+    <section id="actNow" aria-label="الان رسیدگی کنید"></section>
+
+    <section aria-label="صف زنده" class="grid grid-cols-4 border border-gray-200 rounded-lg divide-x divide-x-reverse divide-gray-200">
+      <div class="p-4"><div class="text-gray-600">در صف</div><div class="text-2xl font-bold">۷</div><div class="text-[12px] text-gray-600">۵ چت · ۲ تماس</div></div>
+      <div class="p-4"><div class="text-gray-600">طولانی‌ترین انتظار</div><div class="text-2xl font-bold text-red-700">۱۴ دقیقه</div><div class="text-[12px] text-red-800">نقض SLA (هدف ۵ دقیقه)</div></div>
+      <div class="p-4"><div class="text-gray-600">بی‌مالک</div><div class="text-2xl font-bold">۳</div><div class="text-[12px] text-gray-600">قدیمی‌ترین: ۹ دقیقه</div></div>
+      <div class="p-4"><div class="text-gray-600">SLA اولین پاسخ امروز</div><div class="text-2xl font-bold">۸۲٪</div><div class="text-[12px] text-amber-900">زیر هدف ۹۰٪</div></div>
+    </section>
+
+    <div class="grid grid-cols-5 gap-6">
+      <section class="col-span-3">
+        <h2 class="font-bold mb-2">اپراتورها</h2>
+        <table class="tbl">
+          <thead><tr><th class="text-right p-2">نام</th><th class="text-right p-2">وضعیت</th><th class="text-right p-2">کار فعلی</th><th class="text-right p-2">مدت</th><th class="p-2"></th></tr></thead>
+          <tbody>
+            <tr><td class="p-2">مینا</td><td class="p-2"><span class="text-green-800">● در دسترس</span></td><td class="p-2">۲ چت از ۳</td><td class="p-2">۲۴ دقیقه</td><td class="p-2"><button class="btn btn-ghost btn-sm" onclick="toast('۲ چت مینا به نیلوفر رفت؛ هر دو اعلان گرفتند')">جابه‌جایی کار</button></td></tr>
+            <tr><td class="p-2">حامد</td><td class="p-2"><span class="text-blue-800">● در تماس</span></td><td class="p-2">C2 · رضا کریمی</td><td class="p-2">۲:۳۴</td><td class="p-2"><span class="q-open rounded px-1.5 text-[11px]">گوش دادن زنده: بعداً؟</span></td></tr>
+            <tr><td class="p-2">نیلوفر</td><td class="p-2"><span class="text-sky-800">● کار بعد از تماس</span></td><td class="p-2">فرم ارجاع</td><td class="p-2">۱:۱۰</td><td class="p-2"></td></tr>
+            <tr><td class="p-2">کامران</td><td class="p-2"><span class="text-gray-600">○ آفلاین</span></td><td class="p-2">۴ کار به بی‌مالک برگشت</td><td class="p-2">۱۵ دقیقه</td><td class="p-2"></td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="font-bold mt-6 mb-2">دلایل تماس، ساعت گذشته</h2>
+        <table class="tbl">
+          <thead><tr><th class="text-right p-2">دسته</th><th class="text-right p-2">ساعت گذشته</th><th class="text-right p-2">میانگین</th><th class="text-right p-2">تغییر</th></tr></thead>
+          <tbody>
+            <tr class="bg-amber-50/60"><td class="p-2">C2 پرداخت و فعال‌سازی</td><td class="p-2">۱۸</td><td class="p-2">۸</td><td class="p-2 text-amber-900 font-bold">▲ ۲٫۳ برابر</td></tr>
+            <tr><td class="p-2">TV و پخش</td><td class="p-2">۹</td><td class="p-2">۷</td><td class="p-2">▲ ۱٫۳</td></tr>
+            <tr><td class="p-2">B4 اینترنت رایگان</td><td class="p-2">۴</td><td class="p-2">۵</td><td class="p-2">▼ ۰٫۸</td></tr>
+            <tr><td class="p-2">مزاحم (فیلترشده)</td><td class="p-2">۶</td><td class="p-2">۷</td><td class="p-2 text-gray-600">به اپراتور نرسید</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="col-span-2 space-y-6">
+        <div class="box" data-ver="2"><b>شاخص‌های هفتگی و شاخص‌های دستیار</b><span class="ver">ن۲</span>
+          <p class="text-[12px] text-gray-600 mt-1">این‌ها به صفحهٔ «گزارش‌ها» رفتند تا داشبورد زنده فقط کار همین لحظه را نشان دهد.</p>
+          <button class="lnk text-[12px] mt-1" data-go="reports">باز کردن گزارش‌ها</button></div>
+
+        <div class="card">
+          <div class="flex justify-between items-center"><h2 class="font-bold">هماهنگی فلامینگو</h2><span class="badge bad">۲ رویداد ناموفق</span></div>
+          <p class="text-[12px] mt-1">آخرین ارسال موفق: ۳ دقیقه پیش · مغایرت شبانه: ۰</p>
+          <button class="btn btn-secondary btn-sm mt-2" onclick="this.previousElementSibling.textContent='همه ارسال شد · مغایرت شبانه: ۰';this.parentElement.querySelector('span').className='badge ok';this.parentElement.querySelector('span').textContent='✓ سالم';this.remove()">تلاش دوباره</button>
+        </div>
+
+        <div>
+          <h2 class="font-bold mb-2">شکاف‌های دانش <span class="text-gray-600 font-normal">(علامت «FAQ ندارد»)</span></h2>
+          <ul class="border border-gray-200 rounded-lg divide-y divide-gray-200 text-[12px]" id="gaps">
+            <li class="p-2 flex justify-between"><span>اینترنت مخابرات FTTH رایگان نشد</span><span class="text-gray-600">۱۴ بار</span></li>
+            <li class="p-2 flex justify-between"><span>کد خطای PB-204 روی تلویزیون</span><span class="text-gray-600">۹ بار</span></li>
+          </ul>
+        </div>
+        <p class="text-[12px] q-open inline-block rounded px-2 py-1">تحویل شیفت: صفحهٔ جدا ندارد؛ با آفلاین شدن، کارها به بی‌مالک برمی‌گردند (پیشنهاد، منتظر تأیید)</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ============ ۴. تنظیمات حداقلی ============ -->
+<main id="settings" class="screen flex-1 min-w-0 flex-col scroll">
+  <header class="ph"><div class="ph-t"><nav class="crumb" aria-label="مسیر صفحه"><ol><li><a href="#work">پشتیبانی شیدا</a></li></ol></nav><div class="ph-h"><h1>تنظیمات</h1></div></div></header>
+  <div class="p-6 max-w-2xl space-y-8">
+    <section><h2 class="font-bold mb-2">ساعت کاری</h2>
+      <div class="grid grid-cols-3 gap-3 items-center">
+        <span>شنبه تا چهارشنبه</span><input class="border border-gray-300 rounded px-2 py-1.5" value="۹:۰۰"><input class="border border-gray-300 rounded px-2 py-1.5" value="۲۱:۰۰">
+        <span>پنجشنبه</span><input class="border border-gray-300 rounded px-2 py-1.5" value="۹:۰۰"><input class="border border-gray-300 rounded px-2 py-1.5" value="۱۴:۰۰">
+        <span>جمعه و تعطیلات رسمی</span><span class="col-span-2 text-gray-600">بسته · خارج از ساعت: فرم و پیگیری</span>
+      </div></section>
+    <section><h2 class="font-bold mb-2">SLA</h2>
+      <table class="tbl"><thead><tr><th class="text-right p-2">اولویت</th><th class="text-right p-2">اولین پاسخ</th><th class="text-right p-2">حل</th></tr></thead>
+        <tbody><tr><td class="p-2">فوری (C2 خودکار)</td><td class="p-2">۵ دقیقه</td><td class="p-2">۲ ساعت کاری</td></tr><tr><td class="p-2">عادی</td><td class="p-2">۱۵ دقیقه</td><td class="p-2">۲۴ ساعت کاری</td></tr></tbody></table>
+      <p class="text-[12px] text-gray-600 mt-2">سقف چت هم‌زمان: ۳ (بین ۲ تا ۴) · حین تماس: صفر · یادآوری بعد از ۲۴ ساعت، بستن بعد از ۴۸ ساعت؛ با تیکت باز فلامینگو هرگز بسته نمی‌شود.</p></section>
+    <section><h2 class="font-bold mb-2">نقش‌ها و دسترسی</h2>
+      <table class="tbl"><thead><tr><th>نقش</th><th>کار اصلی</th><th>اقدام روی حساب مشتری</th></tr></thead><tbody>
+        <tr><td>اپراتور</td><td>صف، پرونده، ارجاع، جمع‌بندی</td><td>فقط بعد از تأیید هویت مشتری</td></tr>
+        <tr><td>مسئول تیم</td><td>داشبورد زنده، حادثه، جابه‌جایی کار، گزارش‌ها</td><td>مثل اپراتور، به‌اضافهٔ دیدن لاگ</td></tr>
+        <tr><td>مالک دانش</td><td>پایگاه دانش، دسته‌های حساس، سطح اتوماسیون دستیار</td><td>ندارد</td></tr>
+        <tr><td>مدیر سیستم</td><td>کانال‌ها، نقش‌ها، اتصال فلامینگو، مدت نگهداری ضبط</td><td>ندارد</td></tr></tbody></table></section>
+    <section><h2 class="font-bold">لاگ حسابرسی</h2><p class="text-[12px] text-gray-600 mt-1 mb-2">غیرقابل ویرایش. هر اقدام روی حساب و هر بار دیدن شمارهٔ کامل اینجا ثبت می‌شود.</p>
+      <table class="tbl"><thead><tr><th>زمان</th><th>کاربر</th><th>اقدام</th><th>مشتری</th></tr></thead><tbody id="auditRows"></tbody></table></section>
+    <section data-ver="3"><h2 class="font-bold">دستیار و خودکارسازی<span class="ver">ن۳</span></h2><p class="text-[12px] text-gray-600 mt-1">سطح اتوماسیون هر دسته و کلید خاموش فوری کنار پایگاه دانش است.</p>
+      <a class="lnk text-[12px]" href="knowledge.html#autonomy">باز کردن تنظیمات دستیار</a></section>
+    <button type="button" class="btn btn-primary" onclick="toast('تنظیمات ذخیره شد و در لاگ حسابرسی ثبت شد')">ذخیره</button>
+  </div>
+</main>
+
+<!-- ============ مشتری‌ها و گزارش‌ها (pages.js) ============ -->
+<main id="customers" class="screen flex-1 min-w-0 flex-col scroll" aria-label="مشتری‌ها"></main>
+<main id="reports" class="screen flex-1 min-w-0 flex-col scroll" aria-label="گزارش‌ها"></main>
+
+<!-- مودال فعال‌سازی دستی -->
+<dialog id="actDlg" class="dlg" style="width:min(440px,92vw)" aria-label="فعال‌سازی دستی اشتراک">
+  <form method="dialog" class="p-5 space-y-4" id="actForm">
+    <h2 class="font-bold text-[15px]">فعال‌سازی دستی اشتراک</h2>
+    <p class="text-[12px] text-gray-700">این کار روی حساب مشتری اثر دارد و در لاگ حسابرسی ثبت می‌شود.</p>
+    <div><b>۱. تأیید هویت با OTP</b>
+      <div class="flex gap-2 mt-2"><button type="button" id="sendOtp" class="btn btn-secondary">ارسال کد به ۰۹۱۲ ۳۴۵ ۶۷۸۹</button>
+        <input id="otp" inputmode="numeric" maxlength="5" class="border border-gray-300 rounded px-2 w-28 text-center tracking-widest" placeholder="کد ۵ رقمی" disabled></div>
+      <p id="otpMsg" class="text-[12px] mt-1 text-gray-600">کد را از مشتری بپرسید. برای دیدن حالت خطا ۰۰۰۰۰ را وارد کنید.</p></div>
+    <div><label class="font-bold" for="reason">۲. دلیل (اجباری)</label>
+      <select id="reason" class="w-full border border-gray-300 rounded px-2 py-1.5 mt-1"><option value="">انتخاب کنید</option><option>تراکنش موفق، فعال‌سازی ناموفق (C2)</option><option>خطای تشخیص ISP (B4)</option><option>کد معتبر، اعمال نشد (B3)</option></select></div>
+    <div class="flex gap-2 justify-end">
+      <button value="cancel" class="btn btn-ghost">انصراف</button>
+      <button id="actConfirm" value="ok" class="btn btn-primary" disabled>فعال کن و در لاگ ثبت کن</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- مودال اعلام حادثه -->
+<dialog id="incDlg" class="dlg" style="width:min(480px,92vw)" aria-label="اعلام حادثه">
+  <form method="dialog" class="p-5 space-y-3">
+    <h2 class="font-bold text-[15px]">اعلام حادثه</h2>
+    <p class="text-[12px] text-gray-700">فقط مسئول تیم و مدیر سیستم. با اعلام حادثه این اتفاق‌ها می‌افتد:</p>
+    <label class="block"><span class="font-bold">موضوع</span><select class="w-full border border-gray-300 rounded px-2 py-1.5 mt-1"><option>C2 · پرداخت موفق، اشتراک فعال نشد</option></select></label>
+    <label class="block"><span class="font-bold">پیام بنر و پاسخ خودکار</span><textarea rows="3" class="w-full border border-gray-300 rounded p-2 mt-1">مشکل فعال شدن اشتراک بعد از پرداخت را می‌دانیم و در حال رفع آن هستیم. نیازی به تماس نیست؛ بعد از رفع، پیامک می‌گیرید.</textarea></label>
+    <ul class="text-[12px] space-y-1">
+      <li><label><input type="checkbox" checked> بنر در مرکز راهنما و پاسخ آمادهٔ ربات</label></li>
+      <li><label><input type="checkbox" checked> ساخت «مشکل مشترک» FLM-1100 در فلامینگو و وصل کردن تیکت‌های جدید C2 به آن</label></li>
+      <li><label><input type="checkbox" checked> پیام به همهٔ مشتری‌های وصل‌شده وقتی مشکل مشترک حل شد</label></li>
+    </ul>
+    <div class="flex gap-2 justify-end pt-2"><button value="cancel" class="btn btn-ghost">انصراف</button>
+      <button value="ok" class="btn btn-primary">اعلام حادثه</button></div>
+  </form>
+</dialog>
+
+<!-- جست‌وجوی سراسری (R-O20) -->
+<dialog id="palette" class="dlg" aria-label="جست‌وجوی سراسری">
+  <input id="palIn" placeholder="شماره به هر شکل، نام، کد پیگیری، FLM-…، متن گفتگو" autocomplete="off" aria-controls="palRes" aria-label="جست‌وجو">
+  <div id="palRes" role="listbox" aria-label="نتیجه‌ها"></div>
+  <div class="px-4 py-2 border-t border-gray-200 text-[11px] text-gray-600 flex gap-3"><span><kbd class="k">↑↓</kbd> حرکت</span><span><kbd class="k">↵</kbd> باز کردن</span><span><kbd class="k">Esc</kbd> بستن</span></div>
+</dialog>
+<!-- میانبرها (R-N07) -->
+<dialog id="keysDlg" class="dlg" style="width:min(460px,92vw)" aria-labelledby="keysH">
+  <form method="dialog" class="p-5"><h2 id="keysH" class="font-bold text-[15px] mb-3">میانبرهای صفحه‌کلید</h2>
+    <table class="tbl" id="keysTbl"></table>
+    <div class="flex justify-end mt-4"><button class="btn btn-secondary" value="ok">بستن</button></div></form>
+</dialog>
+<!-- تأیید هویت (R-O18) -->
+<dialog id="idDlg" class="dlg" style="width:min(430px,92vw)" aria-labelledby="idH">
+  <form method="dialog" class="p-5 space-y-3">
+    <h2 id="idH" class="font-bold text-[15px]">تأیید هویت مشتری</h2>
+    <p class="text-[12px] text-gray-600">تا تأیید، اقدام روی حساب (فعال‌سازی، اعمال کد، خروج از دستگاه‌ها) بسته است. شناسایی با شمارهٔ تماس، تأیید هویت نیست.</p>
+    <div class="flex gap-2"><button type="button" id="idSend" class="btn btn-secondary"></button>
+      <input id="idOtp" inputmode="numeric" maxlength="5" class="border border-gray-300 rounded px-2 w-28 text-center tracking-widest" placeholder="کد ۵ رقمی" disabled aria-label="کد یک‌بارمصرف"></div>
+    <p id="idMsg" class="text-[12px] text-gray-600">کد را از مشتری بپرسید. برای حالت خطا ۰۰۰۰۰ را وارد کنید.</p>
+    <div class="flex justify-end"><button value="cancel" class="btn btn-ghost">بستن</button></div>
+  </form>
+</dialog>
+<!-- «+ جدید» (R-T13) -->
+<dialog id="newDlg" class="dlg" style="width:min(440px,92vw)" aria-labelledby="newTitle">
+  <form method="dialog" class="p-5 space-y-3" id="newForm">
+    <h2 id="newTitle" class="font-bold text-[15px]">تماس خروجی</h2>
+    <label class="block text-[12px] font-bold">شماره یا نام مشتری<input id="newWho" class="w-full mt-1 border border-gray-300 rounded px-2 py-1.5 font-normal" autocomplete="off"></label>
+    <p id="newHint" class="text-[12px] text-gray-600"></p>
+    <label id="newMsgWrap" class="hidden block text-[12px] font-bold">پیام<textarea id="newMsg" rows="3" class="w-full mt-1 border border-gray-300 rounded p-2 font-normal"></textarea></label>
+    <div class="flex justify-end gap-2"><button value="cancel" class="btn btn-ghost">انصراف</button><button value="ok" class="btn btn-primary" id="newOk">تماس بگیر</button></div>
+  </form>
+</dialog>
+<div id="newMenu" class="pop" role="menu" aria-label="کار جدید"></div>
+<div id="statusMenu" class="pop" role="menu" aria-label="وضعیت من"></div>
+<div id="demoMenu" class="pop" role="menu" aria-label="سناریوهای دمو"></div>
+
+<!-- تور کیو هلپ -->
+<div id="tour" class="hidden fixed inset-0 z-[60]" aria-live="polite">
+  <div id="tourTip" class="absolute z-[62] bg-brand-600 text-white rounded-lg p-4 w-72 shadow-lg">
+    <p id="tourText" class="leading-6"></p>
+    <div class="flex items-center mt-3"><span id="tourStep" class="text-white/85 text-[12px]"></span><div class="flex-1"></div>
+      <button id="tourEnd" class="text-[12px] underline ml-3">بستن</button>
+      <button id="tourNext" class="bg-white text-brand-700 font-bold rounded px-3 py-1">بعدی</button></div>
+  </div>
+</div>
+
+<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-ink text-white rounded-lg px-4 py-2.5 z-[70]" role="status"></div>
+
+<script>
+const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const toast = t => { const e=$('#toast'); e.textContent=t; e.classList.remove('hidden'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.add('hidden'),2600); };
+
+// ---------- ناوبری ----------
+function go(id){ $$('.screen').forEach(s=>s.classList.toggle('on', s.id===id)); if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);
+  $$('.nav').forEach(b=>{ const on=b.dataset.go===id; b.classList.toggle('on', on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); }); }
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+
+// ---------- داده نمونه ----------
+const convs = [
+  {id:1,name:'مریم احمدی',cat:'C2',ch:'چت',urgent:true,wait:'۱۲ دقیقه',text:'پول کم شد ولی اشتراک فعال نشد',phone:'۰۹۱۲ ۳۴۵ ۶۷۸۹',f:['mine','all'],
+   msgs:[['c','سلام، ۲۸۹ هزار تومان از حسابم کم شد ولی اشتراکم فعال نشده.'],['c','کد پیگیری: ۸۴۲۱۹۳']]},
+  {id:2,name:'رضا کریمی',cat:'C2',ch:'تماس بی‌پاسخ',urgent:true,wait:'۸ دقیقه',text:'تماس از دست رفته · رها شده در صف',phone:'۰۹۱۲ ۹۸۷ ۶۵۴۳',f:['mine','all','missed'],
+   msgs:[['s','تماس ورودی ۰۲:۱۰ در صف ماند و مشتری قطع کرد. دلیل: رها شده در صف']]},
+  {id:3,name:'علی محمدی',cat:'TV',ch:'چت · از QR تلویزیون',urgent:false,wait:'۵ دقیقه',text:'صفحه سیاه روی تلویزیون، صدا هست',phone:'۰۹۱۹ ۲۲۲ ۴۴۵۵',f:['mine','all'],
+   msgs:[['s','ورود از QR · Android TV · Mi Box S · اپ ۳٫۴٫۱ · خطای PB-204'],['c','قسمت جدید رو می‌زنم صفحه سیاه می‌شه ولی صدا میاد']]},
+  {id:4,name:'سارا رحیمی',cat:'B4',ch:'چت',urgent:false,wait:'۴ دقیقه',text:'اینترنت مخابرات دارم، رایگان نیست',phone:'۰۹۱۳ ۷۷۷ ۱۲۱۲',f:['mine','all','un'],
+   msgs:[['c','من اینترنت مخابرات دارم، گفتن شیدا رایگانه ولی ازم پول می‌خواد']]},
+  {id:5,name:'نگار موسوی',cat:'B3',ch:'چت',urgent:false,wait:'۲ دقیقه',text:'کد هدیه اعمال نشد',phone:'۰۹۳۶ ۴۰۰ ۹۸۹۸',f:['mine','all','un'],
+   msgs:[['c','کد هدیه رو وارد کردم، نوشت نامعتبر']]},
+  {id:6,name:'حسین رضایی',cat:'C2',ch:'پیگیری',urgent:false,wait:'سررسید امروز ۱۴:۰۰',text:'منتظر جواب مالی در FLM-1031',phone:'۰۹۱۲ ۰۰۰ ۳۳۴۴',f:['mine','all','follow'],
+   msgs:[['n','قول داده شد تا امروز ۱۴:۰۰ نتیجه بازگشت وجه اطلاع داده شود.']]},
+];
+const catLabel = {C2:'C2 پرداخت',TV:'TV و پخش',B4:'B4 اینترنت رایگان',B3:'B3 کد',C1:'C1 ورود'};
+let cur = convs[0], filter='mine', mode='reply';
+
+function renderQueue(){
+  const list = convs.filter(c=>c.f.includes(filter));
+  const q=$('#queue');
+  if(!list.length){ q.innerHTML=`<li class="p-8 text-center text-gray-600"><b class="block text-ink mb-1">اینجا خالی است</b>کاری در این نما نیست. «بی‌مالک» را ببینید.</li>`; return; }
+  q.innerHTML = list.map(c=>`<li><button class="row w-full text-right px-4 py-3 border-b border-gray-100 hover:bg-gray-50" aria-current="${c===cur}" data-id="${c.id}">
+    <div class="flex justify-between gap-2"><b>${c.name}</b><span class="text-[12px] ${c.urgent?'text-red-800 font-bold':'text-gray-600'}">${c.wait}</span></div>
+    <div class="text-gray-700 truncate mt-0.5">${c.text}</div>
+    <div class="flex gap-1.5 mt-1.5 text-[11px]">${c.urgent?'<span class="bg-red-50 text-red-800 rounded px-1.5">فوری</span>':''}
+      <span class="border border-gray-300 rounded px-1.5">${catLabel[c.cat]}</span><span class="text-gray-600">${c.ch}</span></div></button></li>`).join('');
+  $$('#queue [data-id]').forEach(b=>b.onclick=()=>open(convs.find(c=>c.id==b.dataset.id)));
+}
+$$('.chip').forEach(b=>b.onclick=()=>{ $$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); filter=b.dataset.f; renderQueue(); });
+
+function renderThread(){
+  $('#thread').innerHTML = cur.msgs.map(([who,t])=> who==='c'
+    ? `<div class="max-w-[70%] bg-white border border-gray-200 rounded-lg px-3 py-2">${t}</div>`
+    : who==='a' ? `<div class="max-w-[70%] mr-auto bg-ink text-white rounded-lg px-3 py-2">${t}</div>`
+    : who==='n' ? `<div class="max-w-[70%] mr-auto bg-yellow-50 border border-yellow-300 rounded-lg px-3 py-2"><span class="text-[11px] font-bold block">یادداشت داخلی · مشتری نمی‌بیند</span>${t}</div>`
+    : `<div class="text-center text-[12px] text-gray-600">${t}</div>`).join('');
+}
+
+// ابزارها بر اساس دسته
+const toolCards = {
+  C2:`<section class="border border-gray-200 rounded-lg p-3"><div class="flex justify-between"><h3 class="font-bold">تراکنش‌ها</h3><span class="text-[11px] text-gray-600">مرتب برای C2</span></div>
+      <table class="w-full text-[12px] mt-2"><tr class="text-gray-600"><td>کد پیگیری</td><td>مبلغ</td><td>وضعیت</td></tr>
+      <tr><td>۸۴۲۱۹۳</td><td>۲۸۹٬۰۰۰</td><td><span class="text-amber-900">⚠ درگاه موفق، فعال نشد</span></td></tr>
+      <tr><td>۶۱۰۲۲۸</td><td>۲۸۹٬۰۰۰</td><td class="text-green-800">✓ موفق</td></tr></table>
+      <button class="act mt-3 w-full border border-ink rounded py-1.5 font-bold">فعال‌سازی دستی…</button></section>`,
+  TV:`<section class="border border-gray-200 rounded-lg p-3"><h3 class="font-bold">دستگاه و پخش</h3>
+      <dl class="grid grid-cols-2 gap-y-1 mt-2 text-[12px]"><dt class="text-gray-600">دستگاه</dt><dd>Android TV · Mi Box S</dd><dt class="text-gray-600">نسخهٔ اپ</dt><dd>۳٫۴٫۱ <span class="text-amber-900">(قدیمی)</span></dd>
+      <dt class="text-gray-600">کد خطا</dt><dd>PB-204 · <a class="underline" href="#">مقاله</a></dd><dt class="text-gray-600">شبکه</dt><dd>وای‌فای · بدون VPN</dd></dl>
+      <button class="mt-3 w-full border border-ink rounded py-1.5 font-bold">خروج از همهٔ دستگاه‌ها…</button></section>`,
+  B4:`<section class="border border-gray-200 rounded-lg p-3"><h3 class="font-bold">اشتراک رایگان اینترنت</h3>
+      <dl class="grid grid-cols-2 gap-y-1 mt-2 text-[12px]"><dt class="text-gray-600">ISP تشخیص‌داده</dt><dd>نامشخص</dd><dt class="text-gray-600">ادعای مشتری</dt><dd>مخابرات FTTH</dd>
+      <dt class="text-gray-600">واجد شرایط</dt><dd class="text-green-800">✓ بله (۳ ماه)</dd></dl>
+      <p class="text-[12px] text-amber-900 mt-2">احتمال خطای تشخیص ISP → ارجاع به بک‌اند</p>
+      <button class="act mt-3 w-full border border-ink rounded py-1.5 font-bold">فعال‌سازی دستی…</button></section>`,
+  B3:`<section class="border border-gray-200 rounded-lg p-3"><h3 class="font-bold">بررسی کد</h3>
+      <div class="flex gap-2 mt-2"><input class="flex-1 border border-gray-300 rounded px-2 py-1" value="GIFT-7Q2K"><button class="border border-ink rounded px-3 font-bold" onclick="this.parentElement.nextElementSibling.classList.remove('hidden')">بررسی</button></div>
+      <p class="hidden text-[12px] mt-2 text-amber-900">⚠ معتبر ولی اعمال نشده · قابل فعال‌سازی دستی</p></section>`,
+};
+const order = {C2:['C2','TV','B4'],TV:['TV','C2'],B4:['B4','C2'],B3:['B3','C2']};
+const reqByCat = {
+  C2:[['کد پیگیری تراکنش','۸۴۲۱۹۳'],['مبلغ (تومان)','۲۸۹٬۰۰۰']],
+  TV:[['مدل دستگاه',''],['نسخهٔ اپ','۳٫۴٫۱']],
+  B4:[['ISP ادعایی مشتری','مخابرات FTTH']],
+  B3:[['کد','GIFT-7Q2K']],
+};
+const destByCat = {C2:0,TV:1,B4:2,B3:2};
+
+function renderPanel(){
+  const c = $('#cat').value || cur.cat;
+  $('#pName').textContent = cur.name;
+  $('#tools').innerHTML = (order[c]||['C2']).map(k=>toolCards[k]).join('');
+  $$('#tools .act').forEach(b=>b.onclick=openAct);
+  $('#dest').selectedIndex = destByCat[c] ?? 0;
+  $('#destHint').textContent = `پیشنهاد خودکار بر اساس دستهٔ ${catLabel[c]||c}`;
+  $('#reqFields').innerHTML = (reqByCat[c]||[]).map(([l,v],i)=>`<div><label class="block font-bold mb-1" for="rq${i}">${l} <span class="text-red-800">*</span></label>
+    <input id="rq${i}" class="req w-full border border-gray-300 rounded px-2 py-1.5" value="${v}"></div>`).join('');
+}
+
+function open(c){
+  cur=c; $('#cName').textContent=c.name; $('#cSub').textContent=`${c.ch} · ${c.phone} · ${c.wait}`;
+  $('#cat').value=''; $('#resolveErr').classList.add('hidden'); $('#resolvedOk').classList.add('hidden');
+  renderQueue(); renderThread(); renderPanel(); $('#escOk').classList.add('hidden'); $('#escErr').classList.add('hidden');
+}
+$('#cat').onchange=()=>{ $('#resolveErr').classList.add('hidden'); renderPanel(); };
+
+$('#resolveBtn').onclick=()=>{
+  if(!$('#cat').value){ $('#resolveErr').classList.remove('hidden'); $('#cat').focus(); return; }
+  $('#resolvedOk').textContent=`حل شد و با دستهٔ ${catLabel[$('#cat').value]||$('#cat').value} بسته شد. نظرسنجی ۳ سؤالی برای مشتری رفت.`;
+  $('#resolvedOk').classList.remove('hidden');
+};
+$('#spamBtn').onclick=()=>toast('شماره مسدود شد و گفتگو با دستهٔ F2 بسته شد. در گزارش «فیلترشده» شمرده می‌شود.');
+$('#suspectBtn').onclick=()=>toast('به مسئول تیم گزارش شد: احتمال حادثه در C2');
+$('#noFaq').onclick=()=>{ toast('به فهرست «شکاف‌های دانش» اضافه شد'); };
+
+// composer
+$$('[data-mode]').forEach(b=>b.onclick=()=>{ mode=b.dataset.mode; $$('[data-mode]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  $('#composer').classList.toggle('bg-yellow-50',mode==='note'); $('#msg').placeholder = mode==='note'?'یادداشت داخلی؛ مشتری نمی‌بیند':'پاسخ را بنویسید… ⌘K فرمان‌ها · # پاسخ آماده'; });
+$('#macroBtn').onclick=()=>$('#macros').classList.toggle('hidden');
+$$('.mac').forEach(b=>b.onclick=()=>{ $('#msg').value=b.dataset.t.replace('{نام}',cur.name.split(' ')[0]).replace('{پایان}','۱۵ اسفند ۱۴۰۵'); $('#macros').classList.add('hidden'); $('#msg').focus(); });
+$('#msg').addEventListener('input',e=>{ if(e.target.value.endsWith('#')) $('#macros').classList.remove('hidden'); });
+$('#sendBtn').onclick=()=>{ const t=$('#msg').value.trim(); if(!t) return; cur.msgs.push([mode==='note'?'n':'a',t]); $('#msg').value=''; renderThread(); };
+
+// تب‌های پنل
+$$('.ptab').forEach(b=>b.onclick=()=>{ $$('.ptab').forEach(x=>x.setAttribute('aria-selected',x===b));
+  $('#pFile').classList.toggle('hidden',b.dataset.p!=='file'); $('#pEsc').classList.toggle('hidden',b.dataset.p!=='esc'); });
+
+// ارجاع
+$('#escForm').onsubmit=e=>{ e.preventDefault();
+  const empty=$$('.req').filter(i=>!i.value.trim());
+  if(empty.length){ $('#escErr').textContent=`«${empty[0].previousElementSibling.textContent.replace('*','').trim()}» برای این دسته اجباری است.`; $('#escErr').classList.remove('hidden'); empty[0].focus(); return; }
+  $('#escErr').classList.add('hidden');
+  if($('#simFail').checked){ $('#syncErr').classList.remove('hidden'); return; }
+  $('#escOk').textContent='به تیکت باز FLM-1042 اضافه شد. وضعیت اینجا و در «درخواست‌های من» به‌روز می‌شود.'; $('#escOk').classList.remove('hidden');
+};
+$('#retry').onclick=()=>{ $('#syncErr').classList.add('hidden'); $('#simFail').checked=false; $('#escOk').textContent='ارسال دوباره موفق بود. FLM-1042 به‌روز شد.'; $('#escOk').classList.remove('hidden'); };
+
+// فعال‌سازی دستی
+function openAct(){ $('#otp').value=''; $('#otp').disabled=true; $('#reason').value=''; $('#actConfirm').disabled=true; $('#otpMsg').className='text-[12px] mt-1 text-gray-600'; $('#actDlg').showModal(); }
+let otpOk=false;
+const checkAct=()=>{ $('#actConfirm').disabled=!(otpOk && $('#reason').value); };
+$('#sendOtp').onclick=()=>{ $('#otp').disabled=false; $('#otp').focus(); $('#otpMsg').textContent='کد ارسال شد. ۲:۰۰ تا انقضا.'; };
+$('#otp').oninput=e=>{ const v=e.target.value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); otpOk=false;
+  if(v.length===5){ if(v==='00000'){ $('#otpMsg').textContent='کد اشتباه است. یک بار دیگر از مشتری بپرسید یا کد جدید بفرستید.'; $('#otpMsg').className='text-[12px] mt-1 text-red-800'; }
+  else { otpOk=true; $('#otpMsg').textContent='✓ هویت تأیید شد'; $('#otpMsg').className='text-[12px] mt-1 text-green-800'; } }
+  checkAct(); };
+$('#reason').onchange=checkAct;
+$('#actDlg').addEventListener('close',()=>{ if($('#actDlg').returnValue==='ok'){ $('#subState').className='text-[12px] bg-green-50 text-green-800 rounded px-2 py-0.5'; $('#subState').textContent='✓ فعال'; $('#subEnd').textContent='۱۵ اسفند ۱۴۰۵'; toast('اشتراک فعال شد و در لاگ حسابرسی ثبت شد'); } });
+
+
+// حادثه
+function openInc(){ $('#incDlg').showModal(); }
+$('#incBtn').onclick=openInc;
+$('#incDlg').addEventListener('close',()=>{ if($('#incDlg').returnValue==='ok'){ $('#incState').classList.remove('hidden'); localStorage.setItem('sheyda-incident','C2');
+  $('#incBtn').textContent='بستن حادثه'; $('#incBtn').onclick=()=>{ $('#incState').classList.add('hidden'); localStorage.removeItem('sheyda-incident'); $('#incBtn').textContent='اعلام حادثه'; $('#incBtn').onclick=openInc; toast('مشکل مشترک FLM-1100 حل شد و به ۴۷ مشتری وصل‌شده پیامک رفت'); };
+  toast('حادثه اعلام شد · بنر مرکز راهنما فعال · تیکت‌های جدید C2 به مشکل مشترک FLM-1100 وصل می‌شوند'); } });
+
+
+// تور کیو هلپ (۳ قدم)
+const steps=[
+  ['#tQueue','صف شما: کارهای «فوری» مثل پرداخت ناموفق همیشه بالا هستند. چیپ‌ها نما را عوض می‌کنند.'],
+  ['#tPanel','پرونده و ابزارها: اشتراک، تراکنش و دکمه‌های اقدام اینجاست. ترتیب ابزارها با دستهٔ گفتگو عوض می‌شود. ارجاع به فلامینگو در تب دوم است.'],
+  ['#resolveBtn','بستن: «حل شد» فقط بعد از انتخاب دسته کار می‌کند تا گزارش‌ها درست بمانند.'],
+];
+let si=0;
+function showStep(){ $$('.tour-hole').forEach(e=>e.classList.remove('tour-hole'));
+  const [sel,txt]=steps[si]; const el=$(sel); if(el.dataset.pnl && window.Panels) Panels.toggle(el.dataset.pnl,true); el.classList.add('tour-hole');
+  const r=el.getBoundingClientRect(), tip=$('#tourTip');
+  $('#tourText').textContent=txt; $('#tourStep').textContent=`${fa(si+1)} از ${fa(steps.length)}`; $('#tourNext').textContent= si===steps.length-1?'تمام':'بعدی';
+  const left = r.left > 320 ? r.left-300 : Math.min(r.right+12, innerWidth-300);
+  tip.style.left=left+'px'; tip.style.top=Math.max(16,Math.min(r.top+20, innerHeight-180))+'px'; }
+function endTour(){ $('#tour').classList.add('hidden'); $$('.tour-hole').forEach(e=>e.classList.remove('tour-hole')); }
+$('#tourBtn').onclick=()=>{ go('work'); si=0; $('#tour').classList.remove('hidden'); showStep(); };
+$('#tourNext').onclick=()=>{ if(si<steps.length-1){ si++; showStep(); } else endTour(); };
+$('#tourEnd').onclick=endTour;
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') endTour(); });
+
+// وضعیت من
+const states=[['در دسترس','bg-green-500'],['استراحت','bg-amber-500'],['آفلاین','bg-gray-400']]; let st=0;
+$('#statusBtn').onclick=()=>{ st=(st+1)%3; $('#statusTxt').textContent=states[st][0]; $('#statusBtn').setAttribute('aria-label','وضعیت من: '+states[st][0]);
+  $('#statusBtn span span').className=`absolute -bottom-0.5 -left-0.5 w-3 h-3 rounded-full ring-2 ring-ink ${states[st][1]}`;
+  if(st===2) toast('آفلاین شدید؛ کارهای باز به «بی‌مالک» برگشتند. پیگیری‌ها مال شما می‌مانند.'); };
+
+const syncTheme=()=>{ $('#themeTxt').textContent = document.documentElement.dataset.theme==='dark' ? 'روشن' : 'تیره'; };
+$('#themeBtn').onclick=()=>{ const t=document.documentElement.dataset.theme==='dark'?'light':'dark'; document.documentElement.dataset.theme=t; localStorage.setItem('sheyda-theme',t); syncTheme(); };
+syncTheme();
+go('work'); open(convs[0]);
+</script>
+<script src="data.js"></script>
+<script src="desk.js"></script>
+<script src="ai.js"></script>
+<script src="call.js"></script>
+<script src="pages.js"></script>
+<script src="panels.js"></script>
+<script>
+Panels.add({ el: "#tQueue", key: "ws-queue", side: "start", label: "صف گفتگوها", def: 320, min: 240, max: 440, autoBelow: 1024, toggleIn: "#work > .ph" });
+const screenOf = h => { const el = document.getElementById(h); return el && el.classList.contains('screen') ? h : null; };
+addEventListener('hashchange', () => { const h = screenOf(location.hash.slice(1)); if (h) window.go(h); });
+document.addEventListener('click', e => { const a = e.target.closest('.crumb a[href^="#"]'); if (!a) return; e.preventDefault(); const h = screenOf(a.getAttribute('href').slice(1)); if (h) window.go(h); });
+{ const h = screenOf(window.START_HASH); if (h && h !== "work") window.go(h);
+  if (window.START_HASH === "search") document.getElementById("searchBtn").click();
+  if (window.START_HASH === "tour") document.getElementById("tourBtn").click(); }
+Panels.add({ el: "#tPanel", key: "ws-file", side: "end", label: "پروندهٔ مشتری", def: 360, min: 280, max: 520, autoBelow: 1280, toggleIn: "#work > .ph" });
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+// SYNTHETIC data for the visual prototype only. Not product content, not real customers.
+// Prototype-only control labels (D-32: never in the product, so not in locales/fa.json).
+export const PROTO = {
+  ringTool: 'پروتوتایپ · زنگ آزمایشی',
+  otpHint: 'کد آزمایشی: ۱۲۳۴۵',
+};
+
+export const ME = { name: 'سارا رحیمی', initial: 'س', status: 'available' };
+
+export const QUEUE = [
+  { id: 'CNV-20481', name: 'نگار احمدی', channel: 'bot_handoff', cat: 'C2', pri: 'critical', wait: 4, sla: 'breach', preview: 'پول کم شد ولی اشتراکم فعال نشد', mine: true },
+  { id: 'CNV-20479', name: 'رضا کریمی', channel: 'chat', cat: 'C1', pri: 'urgent', wait: 3, sla: 'near', preview: 'کد ورود برام نمیاد', mine: true },
+  { id: 'CNV-20476', name: 'مهسا نوری', channel: 'call', cat: 'TV', pri: 'normal', wait: 9, preview: 'روی تلویزیون سامسونگ تصویر قطع میشه', mine: true },
+  { id: 'CNV-20472', name: '۰۹۱۲•••۴۸۲۱', channel: 'callback', cat: 'B4', pri: 'normal', wait: 12, preview: 'درخواست تماس برگشتی · اینترنت رایگان', mine: false },
+  { id: 'CNV-20470', name: 'علی موسوی', channel: 'chat', cat: 'B3', pri: 'normal', wait: 6, preview: 'کد هدیه‌ام می‌گه منقضی شده', mine: false },
+  { id: 'CNV-20466', name: 'زهرا صادقی', channel: 'form', cat: 'B1', pri: 'normal', wait: 14, preview: 'فیلم «...» زیرنویس نداره', mine: false },
+  { id: 'CNV-20463', name: 'حامد شریفی', channel: 'chat', cat: 'UNK', pri: 'normal', wait: 2, preview: 'سلام وقت بخیر', mine: false },
+  { id: 'CNV-20460', name: 'پریا جعفری', channel: 'bot_handoff', cat: 'C2', pri: 'urgent', wait: 5, preview: 'دو بار پول کم شده', mine: false },
+];
+
+export const THREAD = [
+  { kind: 'sys', text: 'گفتگو از ربات به صف آمد · ۱۰:۴۲' },
+  { kind: 'handoff', why: 'پرداخت موفق ولی اشتراک فعال نشده', did: 'کد پیگیری را گرفت · پرداخت را در درگاه پیدا کرد', left: 'بررسی و فعال‌سازی اشتراک' },
+  { kind: 'in', text: 'سلام. ساعت ۱۰ پرداخت کردم، پول از حسابم کم شد ولی هنوز اشتراکم فعال نشده.', at: '۱۰:۳۹' },
+  { kind: 'in', text: 'کد پیگیری: ۸۴۷۲۱۰۳۹۵۶۲۱', at: '۱۰:۴۰' },
+  { kind: 'note', text: 'تراکنش در درگاه موفق است. سرویس اشتراک پاسخ نداده بود. ارجاع C2 لازم است.', by: 'سارا رحیمی', at: '۱۰:۴۴' },
+  { kind: 'out', text: 'سلام نگار جان، پرداخت شما را پیدا کردم و موفق است. الان پیگیری می‌کنم.', by: 'سارا رحیمی', at: '۱۰:۴۵' },
+];
+
+export const CUSTOMER = {
+  id: 'CUS-118204', name: 'نگار احمدی', phone: '۰۹۱۲•••۷۳۰۴', phone2: '۰۹۳۵•••۱۱۸۰',
+  plan: 'یک‌ماهه', until: '—', source: 'درگاه بانک',
+  diagTime: '۱۰:۰۲',
+  txns: [
+    { label: 'خرید اشتراک یک‌ماهه', amount: '۲۴۹٬۰۰۰ تومان', at: 'امروز ۱۰:۰۲', status: 'success' },
+    { label: 'خرید اشتراک یک‌ماهه', amount: '۲۴۹٬۰۰۰ تومان', at: '۱۲ مهر', status: 'success' },
+  ],
+  devices: ['تلویزیون سامسونگ · Tizen', 'اندروید · نسخهٔ ۵.۸'],
+  tickets: [{ id: 'FLM-1018', title: 'زیرنویس فیلم', status: 'fixed' }],
+  history: [{ at: '۱۲ مهر', cat: 'B1', outcome: 'resolved' }],
+};
+
+export const SIMILAR = { id: 'FLM-1031', title: 'پرداخت موفق · اشتراک فعال نشد · درگاه بانک', count: 14 };
+
+export const MACROS = [
+  { key: '#پرداخت-موفق', text: 'پرداخت شما موفق ثبت شده و اشتراک تا چند دقیقهٔ دیگر فعال می‌شود.' },
+  { key: '#ارجاع-فنی', text: 'موضوع را به تیم فنی ارجاع دادم. نتیجه را پیامک می‌کنیم.' },
+  { key: '#کد-پیگیری', text: 'لطفاً کد پیگیری ۱۲ رقمی پرداخت را بفرستید.' },
+];
+
+export const CALL = { name: 'مهدی رستمی', phone: '۰۹۱۹•••۲۲۰۶', plan: 'سه‌ماهه · فعال تا ۲۰ بهمن', lastCall: '۳ روز پیش · C1 · حل شد', lastTxn: 'موفق · ۲۸ آبان' };
+
+export const CUSTOMERS = [
+  { name: 'نگار احمدی', phone: '۰۹۱۲•••۷۳۰۴', sub: 'inactive', last: 'امروز ۱۰:۳۹', ticket: '—' },
+  { name: 'مهدی رستمی', phone: '۰۹۱۹•••۲۲۰۶', sub: 'active', last: '۳ روز پیش', ticket: '—' },
+  { name: 'رضا کریمی', phone: '۰۹۱۰•••۵۵۱۲', sub: 'active', last: 'امروز ۱۰:۵۱', ticket: '—' },
+  { name: 'زهرا صادقی', phone: '۰۹۳۶•••۸۰۴۱', sub: 'active', last: 'دیروز', ticket: 'FLM-1027' },
+  { name: 'علی موسوی', phone: '۰۹۱۷•••۹۹۰۳', sub: 'inactive', last: 'امروز ۰۹:۵۸', ticket: '—' },
+  { name: 'پریا جعفری', phone: '۰۹۰۱•••۳۳۷۵', sub: 'active', last: 'امروز ۱۰:۴۸', ticket: 'FLM-1031' },
+];
+
+export const AGENTS = [
+  { name: 'سارا رحیمی', status: 'available', open: 3, handled: 21, aht: '۶:۱۰' },
+  { name: 'امید فرهادی', status: 'on_call', open: 2, handled: 18, aht: '۷:۴۲' },
+  { name: 'نازنین کاظمی', status: 'acw', open: 1, handled: 24, aht: '۵:۳۵' },
+  { name: 'کیان مرادی', status: 'break', open: 0, handled: 15, aht: '۸:۰۱' },
+  { name: 'الهام یزدانی', status: 'available', open: 3, handled: 19, aht: '۶:۵۰' },
+];
+
+export const VOLUME = [
+  { cat: 'C2', n: 38, avg: 14 }, { cat: 'C1', n: 22, avg: 19 }, { cat: 'TV', n: 11, avg: 12 },
+  { cat: 'B4', n: 9, avg: 8 }, { cat: 'B3', n: 6, avg: 7 }, { cat: 'B1', n: 4, avg: 5 }, { cat: 'UNK', n: 3, avg: 4 },
+];
+
+export const KB = [
+  { id: 'KB-0142', title: 'پول کم شد ولی اشتراک فعال نشد', status: 'live', cat: 'C2', uses: 412, rate: 81, reviewed: '۲ آذر', hc: true },
+  { id: 'KB-0167', title: 'کد ورود پیامک نمی‌شود', status: 'live', cat: 'C1', uses: 288, rate: 74, reviewed: '۲۸ آبان', hc: true },
+  { id: 'KB-0201', title: 'اینترنت رایگان روی ایرانسل', status: 'review', cat: 'B4', uses: 0, rate: null, reviewed: '—', hc: true, learned: [6, 3] },
+  { id: 'KB-0198', title: 'تصویر روی تلویزیون قطع و وصل می‌شود', status: 'shadow', cat: 'TV', uses: 7, rate: 86, reviewed: '۵ آذر', hc: false },
+  { id: 'KB-0155', title: 'کد هدیه منقضی شده', status: 'conflict', cat: 'B3', uses: 54, rate: 52, reviewed: '۱ مهر', hc: true },
+  { id: 'KB-0120', title: 'تغییر شمارهٔ حساب', status: 'expired', cat: 'C1', uses: 31, rate: 68, reviewed: '۱۰ شهریور', hc: false },
+  { id: 'KB-0099', title: 'زیرنویس فیلم‌ها', status: 'live', cat: 'B1', uses: 96, rate: 77, reviewed: '۲۰ آبان', hc: true },
+  { id: 'KB-0088', title: 'خرید دوباره بعد از خطای درگاه', status: 'retired', cat: 'C2', uses: 20, rate: 35, reviewed: '۱۴ آبان', hc: false },
+];
+
+export const KB_PREVIEW = {
+  q: 'پول از حسابم کم شده ولی اشتراک فعال نیست',
+  a: 'اگر پرداخت موفق بوده، اشتراک معمولاً تا ۱۵ دقیقه فعال می‌شود. بعد از آن، کد پیگیری ۱۲ رقمی را بفرستید تا پشتیبان بررسی کند.',
+  variants: ['پرداخت کردم فعال نشد', 'پول کم شد اشتراک نیومد', 'خرید کردم ولی هنوز رایگانم'],
+};
+
+export const QUALITY = [
+  { cat: 'C1', level: 'bot', gate: 47 }, { cat: 'C2', level: 'suggest', gate: 41, downgraded: '۴ آذر' },
+  { cat: 'B1', level: 'bot', gate: 46 }, { cat: 'B3', level: 'suggest', gate: 38 },
+  { cat: 'B4', level: 'suggest', gate: 44 }, { cat: 'TV', level: 'suggest', gate: 39 },
+  { cat: 'F2', level: 'off', gate: 0 }, { cat: 'UNK', level: 'off', gate: 0 },
+];
+
+export const HOURS = [
+  ['شنبه', '۰۹:۰۰', '۲۱:۰۰'], ['یکشنبه', '۰۹:۰۰', '۲۱:۰۰'], ['دوشنبه', '۰۹:۰۰', '۲۱:۰۰'],
+  ['سه‌شنبه', '۰۹:۰۰', '۲۱:۰۰'], ['چهارشنبه', '۰۹:۰۰', '۲۱:۰۰'], ['پنج‌شنبه', '۰۹:۰۰', '۱۴:۰۰'], ['جمعه', null, null],
+];
+
+// Help center (public) content
+export const HC_TOP = [
+  { icon: 'card', id: 'KB-0142', title: 'پول کم شد ولی اشتراک فعال نشد' },
+  { icon: 'key', id: 'KB-0167', title: 'کد ورود پیامک نمی‌شود' },
+  { icon: 'wifi', id: 'KB-0201', title: 'اینترنت رایگان فعال نیست' },
+  { icon: 'gift', id: 'KB-0155', title: 'کد هدیه کار نمی‌کند' },
+];
+export const HC_TOPICS = [
+  { cat: 'C2', icon: 'card', items: ['پرداخت موفق، اشتراک فعال نشد', 'دو بار پول کم شده', 'لغو تمدید خودکار'] },
+  { cat: 'C1', icon: 'key', items: ['کد ورود نمی‌آید', 'تغییر شمارهٔ حساب', 'خروج از دستگاه‌های دیگر'] },
+  { cat: 'TV', icon: 'tv', items: ['نصب روی تلویزیون سامسونگ و ال‌جی', 'تصویر قطع و وصل می‌شود', 'ورود با کد روی تلویزیون'] },
+  { cat: 'B4', icon: 'wifi', items: ['اینترنت رایگان روی کدام اپراتورها', 'چرا ترافیک حساب شد؟'] },
+  { cat: 'B3', icon: 'gift', items: ['کد هدیه منقضی شده', 'کجا کد تخفیف را وارد کنم؟'] },
+  { cat: 'B1', icon: 'film', items: ['زیرنویس و دوبله', 'فیلمی که دنبالش هستم نیست'] },
+];
+export const HC_ANSWER = {
+  title: 'پول کم شد ولی اشتراک فعال نشد',
+  steps: [
+    'تا ۱۵ دقیقه صبر کنید؛ بیشتر پرداخت‌ها در این مدت خودکار فعال می‌شوند.',
+    'از برنامه خارج شوید و دوباره وارد شوید.',
+    'اگر هنوز فعال نشده، کد پیگیری ۱۲ رقمی پیامک بانک را آماده کنید و با پشتیبانی گفتگو کنید.',
+  ],
+  note: 'اگر پرداخت ناموفق بوده، مبلغ تا ۷۲ ساعت خودکار به حساب شما برمی‌گردد.',
+  related: ['دو بار پول کم شده', 'لغو تمدید خودکار', 'کد ورود نمی‌آید'],
+};
+
+// Prefilled form values (assistant drafts in the real product).
+export const SAMPLE = {
+  flmSummary: 'پرداخت موفق ۱۰:۰۲ · اشتراک فعال نشد · درگاه بانک',
+  acwSummary: 'کد ورود روی تلویزیون نمی‌آمد؛ با خروج و ورود دوباره حل شد.',
+  incidentBot: 'پرداخت‌ها ثبت شده‌اند و اشتراک‌ها تا ساعتی دیگر خودکار فعال می‌شوند.',
+};

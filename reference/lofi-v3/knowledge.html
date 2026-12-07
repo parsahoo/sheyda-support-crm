@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پایگاه دانش — داشبورد پشتیبانی شیدا</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d081b;--panel:#171224;--panel-2:#1f1830;--line:rgba(255,255,255,.09);--text:#f1edf9;--muted:#a49bb6;--hover:rgba(255,255,255,.04);--rail:#08050f;
+  --ok-bg:rgba(0,213,146,.10);--ok-text:#34d399;--warn-bg:rgba(245,158,11,.12);--warn-line:rgba(245,158,11,.42);--warn-text:#fbbf24;--bad-bg:rgba(251,113,133,.12);--bad-line:rgba(251,113,133,.45);--bad-text:#fda4af;--info-bg:rgba(96,165,250,.12);--info-text:#93c5fd;--ai-bg:rgba(139,92,246,.15);--ai-line:rgba(139,92,246,.45);--ai-text:#c4b5fd}
+:root[data-theme="light"]{color-scheme:only light;--brand-2:#6d28d9;--bg:#f6f5f9;--panel:#fff;--panel-2:#f1eff6;--line:#e4e1ea;--text:#0d081b;--muted:#5d566b;--hover:#f6f4fa;--rail:#0d081b;
+  --ok-bg:#ecfdf5;--ok-text:#047857;--warn-bg:#fffbeb;--warn-line:#fcd34d;--warn-text:#92400e;--bad-bg:#fef2f2;--bad-line:#fca5a5;--bad-text:#b91c1c;--info-bg:#eff6ff;--info-text:#1e40af;--ai-bg:#f3effe;--ai-line:#c4b5fd;--ai-text:#6d28d9}
+:root{--brand:#8b5cf6;--brand-2:#a78bfa;--ok:#00d592;--bad:#fb7185;--r:12px}
+*{box-sizing:border-box}html,body{margin:0;height:100%}[hidden]{display:none!important}
+body{font-family:IranYekanX,Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--text);font-size:13px;display:flex;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+.muted{color:var(--muted)}.small{font-size:12px}.num{font-variant-numeric:tabular-nums}.sp{flex:1}
+/* ریل و ناوبری */
+.nav{width:220px;padding:18px 10px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:1px;flex:none}
+.nav h2{font-size:12px;font-weight:700;color:var(--muted);margin:6px 10px 8px;letter-spacing:0}
+.nav a{display:flex;align-items:center;gap:4px;padding:8px 10px;border-radius:8px;color:var(--text);text-decoration:none}
+.nav a:hover{background:var(--hover)}.nav a.on{background:var(--panel-2);font-weight:700}
+.nav .sub{padding-right:22px;font-size:12.5px}.nav .sub.on{background:none;color:var(--brand-2)}
+.demo{border-top:1px solid var(--line);padding:12px 8px 0;display:flex;align-items:center;gap:8px;font-size:12px}
+/* اجزای مشترک (هم‌نام با میز کار) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;font-size:12.5px;font-weight:600;white-space:nowrap;border:1px solid transparent;text-decoration:none;transition:background-color .12s,border-color .12s,color .12s}
+.btn-sm{height:28px;padding:0 10px;font-size:12px}
+.btn-primary{background:#7c3aed;color:#fff}.btn-primary:hover{background:#6d28d9}
+.btn-secondary{border-color:var(--line);color:var(--text)}.btn-secondary:hover{background:var(--panel-2);border-color:rgba(139,92,246,.5)}
+.btn-ghost{color:var(--muted)}.btn-ghost:hover{color:var(--text);background:var(--panel-2)}
+.btn-danger{background:#dc2626;color:#fff}.btn-danger:hover{background:#b91c1c}
+.btn.tone-bad{color:var(--bad-text)}.btn.tone-bad:hover{border-color:var(--bad-line);background:var(--bad-bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.icon-btn{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;color:var(--muted);flex:none}.icon-btn:hover{background:var(--panel-2);color:var(--text)}
+.link{color:var(--brand-2);text-decoration:underline;text-underline-offset:4px}
+.input,.select{height:32px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:0 10px;outline:0}
+.input:focus,.select:focus{border-color:var(--brand-2)}.select:disabled{opacity:.5;cursor:not-allowed}
+.tabs{display:flex;align-items:stretch;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs [role="tab"]{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 8px 8px;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;flex:none}
+.tabs [role="tab"]:hover{color:var(--text)}
+.tabs [role="tab"][aria-selected="true"]{color:var(--text);font-weight:700;border-bottom-color:var(--brand)}
+.count{display:inline-block;min-width:18px;padding:0 5px;border-radius:999px;font-size:10.5px;line-height:17px;text-align:center;background:var(--panel-2);color:var(--muted);font-weight:700}
+.count.warn{background:var(--warn-bg);color:var(--warn-text)}.count.ai{background:var(--ai-bg);color:var(--ai-text)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;padding:2px;gap:2px}
+.seg button{height:24px;padding:0 10px;border-radius:7px;font-size:12px;color:var(--muted)}
+.seg button[aria-selected="true"]{background:var(--panel-2);color:var(--text);font-weight:700}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:0 7px;line-height:20px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.b-live{color:var(--ok-text);background:var(--ok-bg)}.b-review{color:var(--warn-text);background:var(--warn-bg)}
+.b-conflict{color:var(--bad-text);background:var(--bad-bg)}.b-expired,.b-draft,.b-retired{color:var(--muted);background:var(--panel-2)}
+.b-shadow,.b-ai{color:var(--ai-text);background:var(--ai-bg)}.b-op{color:var(--info-text);background:var(--info-bg)}
+.b-sens{color:var(--warn-text);border:1px solid var(--warn-line);line-height:18px}
+.ver{display:inline-block;font-size:10px;line-height:15px;font-weight:700;color:#a78bfa;border:1px solid rgba(167,139,250,.5);border-radius:4px;padding:0 4px;vertical-align:middle;margin-inline-start:4px}
+body.v1 [data-ver="2"],body.v1 [data-ver="3"],body.v1 [data-ver="4"],body.v1 .ver{display:none!important}
+:root[data-theme="light"] .ver{color:#6d28d9;border-color:#c4b5fd}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.pill.bad{color:var(--bad-text);border-color:var(--bad-line)}.pill.bad::before{background:var(--bad)}
+.alert{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.8}
+.alert.bad{border-color:var(--bad-line);background:var(--bad-bg)}.alert.warn{border-color:var(--warn-line);background:var(--warn-bg)}
+.alert .ico{font-size:16px;flex:none}.alert .grow{flex:1;min-width:0}
+/* چیدمان */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.view{flex:1;min-height:0;display:flex;flex-direction:column}
+.body{flex:1;display:flex;min-height:0}
+.list{flex:1;min-width:0;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+/* جدول با عرض ستون وسط سازگار می‌شود: اول «آخرین استفاده» و «حل شد»، بعد «استفاده» پنهان می‌شود */
+.list{container-type:inline-size;container-name:kblist}
+@container kblist (max-width:820px){body:not(.v1) #kbT col:is(:nth-child(4),:nth-child(6)){width:0!important}body:not(.v1) #kbT :is(th,td):is(:nth-child(4),:nth-child(6)):not([colspan]){padding:0!important;border-inline:0;overflow:hidden;visibility:hidden;font-size:0}}
+@container kblist (max-width:600px){body:not(.v1) #kbT col:nth-child(3){width:0!important}body:not(.v1) #kbT :is(th,td):nth-child(3):not([colspan]){padding:0!important;overflow:hidden;visibility:hidden;font-size:0}}
+@container kblist (max-width:560px){#pipe{flex-wrap:wrap}}
+.list>*{flex-shrink:0}
+/* یادگیری خودکار */
+.learn{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.learn-h{display:flex;align-items:center;gap:8px}
+.learn-h .ico{width:28px;height:28px;border-radius:8px;background:var(--ai-bg);color:var(--ai-text);display:grid;place-items:center;flex:none}
+.learn p{margin:6px 0 10px;color:var(--muted);font-size:12px}
+.pipe{display:flex;align-items:stretch;gap:6px}
+.stage{flex:1;min-width:0;text-align:right;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--bg);display:flex;flex-direction:column;gap:1px}
+.stage:hover{border-color:var(--ai-line)}
+.stage[aria-pressed="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.stage span{white-space:nowrap}.stage b{font-size:16px;margin-left:3px}
+.stage small{color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage.gate{border-color:var(--warn-line);background:var(--warn-bg)}
+.pipe .arr{align-self:center;color:var(--muted);flex:none}
+.pipe .sep{width:1px;background:var(--line);margin:0 6px;flex:none}
+.toolbar{display:flex;gap:8px}.toolbar .input{flex:1;min-width:0}.toolbar .select{width:172px}
+/* جدول */
+.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tbl th{font-size:11.5px;font-weight:600;color:var(--muted);text-align:right;padding:9px 12px;white-space:nowrap;background:var(--panel-2);border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl td.bad{color:var(--bad-text);font-weight:700}.tbl td.warn{color:var(--warn-text);font-weight:700}
+#kbT tr.topic td{cursor:pointer}#kbT tr.qa,#kbT tr.add{cursor:pointer}
+#kbT tr.topic:hover td,#kbT tr.qa:hover td,#kbT tr.add:hover td{background:var(--hover)}
+#kbT tr.qa td:first-child,#kbT tr.add td{padding-right:36px}
+#kbT tr.add td{color:var(--muted)}
+.chev{display:inline-block;width:16px;color:var(--muted);transition:transform .15s}.open .chev{transform:rotate(-90deg)}
+.ai-mark{color:var(--brand-2);margin-left:6px}
+.empty{text-align:center;padding:28px!important;color:var(--muted);white-space:normal!important}
+/* پیش‌نمایش */
+.prev{width:360px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--panel);flex:none}
+.prev .tabs{padding:0 14px}
+.frame{flex:1;overflow:hidden;position:relative;background:var(--bg)}
+.frame iframe{--s:.36;border:0;width:1000px;height:calc(100% / var(--s));transform:scale(var(--s));transform-origin:top right;position:absolute;top:0;right:0}
+.ask{flex:1;flex-direction:column;padding:14px;gap:10px;overflow:auto;display:flex}
+.ask form{display:flex;gap:6px}.ask .input{flex:1;background:var(--bg)}
+.bubble{background:var(--panel-2);border-radius:10px;padding:10px 12px;line-height:1.8}
+/* کشو و پنجره */
+.scrim{position:fixed;inset:0;background:rgba(5,3,10,.6);display:none;z-index:50}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:540px;max-width:100vw;background:var(--panel);border-right:1px solid var(--line);z-index:51;display:none;flex-direction:column}
+.drawer.on,.scrim.on{display:flex}
+.drawer header{display:flex;align-items:center;gap:8px;padding:0 14px 0 18px;height:56px;border-bottom:1px solid var(--line);flex:none}
+.drawer .in{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.drawer footer{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+label.f{display:flex;flex-direction:column;gap:5px;font-weight:700}
+label.f input,label.f select,label.f textarea{font-weight:400;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;outline:0}
+label.f input:focus,label.f select:focus,label.f textarea:focus{border-color:var(--brand-2)}
+label.f textarea{min-height:110px;resize:vertical;line-height:1.8}
+.vars{display:flex;flex-wrap:wrap;gap:6px}.vars span{border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px;line-height:1.8;display:flex;flex-direction:column;gap:4px}
+.box.ai{border-color:var(--ai-line)}.box.bad{border-color:var(--bad-line);background:var(--bad-bg)}
+.box .note{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.radio{display:flex;gap:14px;font-weight:400}
+.stats4{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stats4 div{padding:8px 10px;border-inline-start:1px solid var(--line)}.stats4 div:first-child{border-inline-start:0}
+.stats4 span{display:block;color:var(--muted);font-size:11.5px}.stats4 b{font-size:15px}
+.stats4 b.bad{color:var(--bad-text)}.stats4 b.warn{color:var(--warn-text)}
+.flow{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0 2px}
+.flow span{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
+.flow span::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}
+.flow .done{color:var(--ok-text)}.flow .done::before{background:currentColor}
+.flow .cur{color:var(--text);font-weight:700}.flow .cur::before{background:var(--brand);border-color:var(--brand)}
+.flow i{font-style:normal;color:var(--muted)}
+.prog{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.prog-h{display:flex;justify-content:space-between;font-size:12px}.prog-h b.ok{color:var(--ok-text)}
+.bar{height:6px;border-radius:3px;background:var(--panel-2);overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);border-radius:3px}
+.bar.ok i{background:var(--ok)}
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:52}.modal.on{display:grid}
+.modal .card{width:620px;max-width:94vw;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.steps{display:flex;gap:8px;margin:10px 0 16px}.steps span{flex:1;height:4px;border-radius:2px;background:var(--panel-2)}.steps span.on{background:var(--brand)}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:30px;text-align:center}
+.map{width:100%}.map td,.map th{padding:8px;text-align:right}
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat div{border:1px solid var(--line);border-radius:10px;padding:10px}.stat b{display:block;font-size:20px}
+ol.rules{margin:0;padding-right:18px;line-height:2}
+dialog.dlg{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);padding:20px;width:460px;max-width:94vw}
+dialog.dlg::backdrop{background:rgba(5,3,10,.6)}
+dialog.dlg h3{margin:0 0 8px;font-size:15px}dialog.dlg p{margin:0;line-height:1.9;color:var(--muted)}
+.dlg-f{display:flex;gap:8px;margin-top:16px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 16px;border-radius:10px;z-index:60;max-width:80vw;display:flex;align-items:center;gap:16px}.toast[hidden]{display:none}
+.toast-act{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* کارهای ردیف: منوی ⋯ */
+#kbT td.act{width:48px;padding:0 6px;text-align:center}
+#kbT td.act .icon-btn{opacity:.55;border:0;background:none;cursor:pointer;font-size:18px;line-height:1}
+#kbT tr:hover td.act .icon-btn,#kbT tr:focus-within td.act .icon-btn,#kbT td.act .icon-btn[aria-expanded=true]{opacity:1}
+#kbT td.act .icon-btn[aria-expanded=true]{background:var(--panel-2);color:var(--text)}
+.menu{position:fixed;z-index:70;min-width:188px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;box-shadow:0 14px 36px rgba(0,0,0,.32)}
+.menu[hidden]{display:none}
+.menu [role=menuitem]{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:none;color:var(--text);font:inherit;text-align:right;cursor:pointer}
+.menu [role=menuitem][hidden]{display:none}
+.menu [role=menuitem]:hover,.menu [role=menuitem]:focus-visible{background:var(--hover);outline:0}
+.menu [role=menuitem] i{font-style:normal;width:16px;text-align:center;color:var(--muted)}
+.menu [role=menuitem] kbd{margin-inline-start:auto;font-family:inherit;font-size:11px;line-height:1;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 5px}
+.menu .danger,.menu .danger i{color:var(--bad-text)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.drawer footer .push{margin-inline-start:auto}
+/* کیفیت دستیار */
+.auto{flex:1;overflow:auto;padding:18px 20px}
+.auto-in{max-width:1060px;display:flex;flex-direction:column;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.kpi .l{color:var(--muted);font-size:12px}.kpi .v{font-size:22px;font-weight:800;line-height:1.3}.kpi .v.bad{color:var(--bad-text)}
+.kpi .c{font-size:11.5px;color:var(--muted);line-height:1.7}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}.card-h h3{margin:0;font-size:14px}
+.card-h .aux{margin-inline-start:auto;color:var(--muted);font-size:12px}
+.lvl{width:100%}
+.foot{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.9}
+</style>
+<link rel="stylesheet" href="panels.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="rail.css">
+</head>
+<body>
+<nav id="rail" data-page="kb"></nav>
+<script src="rail.js"></script>
+
+<aside class="nav" aria-label="دانش">
+  <h2>دانش</h2>
+  <a href="#kb" data-nav="kb">پایگاه دانش</a>
+  <a href="#kb" class="sub" data-nav="kb-site">مرکز راهنمای شیدا</a>
+  <a href="#kb-op" class="sub" data-nav="kb-op">فقط اپراتور (داخلی)</a>
+  <a href="#autonomy" data-nav="auto" data-ver="3">کیفیت دستیار <span class="ver">ن۳</span></a>
+  <div class="sp"></div>
+</aside>
+
+<div class="main">
+  <!-- پایگاه دانش -->
+  <section class="view" id="vKb" aria-label="پایگاه دانش">
+    <div class="head ph">
+      <div class="ph-t"><nav class="crumb" aria-label="مسیر صفحه"><ol><li><a href="workspace.html#work">پشتیبانی شیدا</a></li><li><a href="#kb">دانش</a></li></ol></nav><div class="ph-h"><h1>پایگاه دانش</h1><span class="pill">مرکز راهنما آنلاین است</span></div></div>
+      <div class="ph-sp"></div>
+      <a class="btn btn-ghost" href="help-center.html" target="_blank">مشاهدهٔ سایت ↗</a>
+      <button class="btn btn-secondary" id="importBtn">وارد کردن فایل</button>
+      <button class="btn btn-primary" id="newBtn">+ پرسش و پاسخ جدید</button>
+    </div>
+    <div class="body">
+      <section class="list">
+        <div class="alert bad" id="offNote" hidden><span class="ico">⏻</span><div class="grow"><b>دستیار خاموش است.</b> ربات جواب نمی‌دهد و چیزی به ربات نمی‌رسد؛ یادگیری در حالت آزمایشی ادامه دارد.</div><a class="btn btn-secondary btn-sm" href="#autonomy">کیفیت دستیار</a></div>
+        <div class="learn" data-ver="3">
+          <div class="learn-h"><span class="ico" aria-hidden="true">✦</span><b>یادگیری خودکار دستیار</b><span class="ver">ن۳</span><div class="sp"></div>
+            <button class="btn btn-ghost btn-sm" id="rulesBtn">قواعد یادگیری</button><a class="btn btn-ghost btn-sm" href="#autonomy">کیفیت دستیار ←</a></div>
+          <p>از گفتگوهای حل‌شده یاد می‌گیرد و خودش مرحله‌به‌مرحله منتشر می‌کند. فقط دستهٔ حساس، تناقض و منقضی به شما می‌رسد.</p>
+          <div class="pipe" id="pipe"></div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="نمای پرسش و پاسخ‌ها" id="tabs"></div>
+        <div class="toolbar">
+          <input class="input" id="q" type="search" placeholder="جست‌وجو در پرسش‌ها و پاسخ‌ها…" aria-label="جست‌وجو در پرسش‌ها و پاسخ‌ها">
+          <select class="select" id="st" aria-label="فیلتر وضعیت"></select>
+        </div>
+        <table class="tbl" id="kbT" aria-label="پرسش و پاسخ‌ها">
+          <colgroup><col><col style="width:124px"><col data-m style="width:96px"><col data-m style="width:64px"><col data-m style="width:84px"><col data-m style="width:96px"><col style="width:48px"></colgroup>
+          <thead><tr><th>مجموعه / پرسش</th><th>وضعیت</th>
+            <th data-m title="چند بار ربات یا اپراتور این جواب را فرستاد">استفاده ۳۰ روزه</th>
+            <th data-m title="سهم استفاده‌هایی که مشتری «حل شد» زد">حل شد</th>
+            <th data-m title="سهم «هنوز مشکل دارم»؛ بالای ۴۰٪ خودکار غیرفعال می‌شود">هنوز مشکل</th>
+            <th data-m>آخرین استفاده</th><th><span class="sr-only">کارها</span></th></tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </section>
+      <aside class="prev" aria-label="پیش‌نمایش">
+        <div class="tabs" role="tablist" aria-label="پیش‌نمایش">
+          <button role="tab" aria-selected="true" data-p="site">پیش‌نمایش مرکز راهنما</button>
+          <button role="tab" aria-selected="false" data-p="ask" data-ver="3">از دستیار بپرس <span class="ver">ن۳</span></button>
+        </div>
+        <div class="frame" id="pSite"><iframe src="help-center.html" title="پیش‌نمایش مرکز راهنما" tabindex="-1"></iframe></div>
+        <div class="ask" id="pAsk" hidden>
+          <p class="muted" style="margin:0">قبل از انتشار امتحان کن. دستیار فقط از پرسش و پاسخ‌های «منتشر» جواب می‌دهد؛ «آزمایشی» فقط به اپراتور پیشنهاد می‌شود.</p>
+          <form id="askForm"><input class="input" id="askIn" placeholder="مثلاً کد ورود نمیاد" aria-label="سؤال آزمایشی"><button class="btn btn-primary">بپرس</button></form>
+          <div id="askOut"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- کیفیت دستیار (R-K10) -->
+  <section class="view" id="vAuto" aria-label="کیفیت دستیار" hidden>
+    <div class="head ph">
+      <div class="ph-t"><nav class="crumb" aria-label="مسیر صفحه"><ol><li><a href="workspace.html#work">پشتیبانی شیدا</a></li><li><a href="#kb">دانش</a></li></ol></nav><div class="ph-h"><h1>کیفیت دستیار</h1><span class="pill" id="aiPill">دستیار روشن است</span><span class="ver">ن۳</span></div></div>
+      <div class="ph-sp"></div>
+      <button class="btn btn-secondary tone-bad" id="killBtn">⏻ خاموش کردن فوری</button>
+    </div>
+    <div class="auto"><div class="auto-in" id="autoIn"></div></div>
+  </section>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<!-- ویرایشگر -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <header><b id="dTitle">پرسش و پاسخ</b><span id="dBadges"></span><div class="sp"></div><button class="icon-btn" data-close aria-label="بستن">✕</button></header>
+  <div class="in" id="dIn"></div>
+  <footer id="dFoot"></footer>
+</div>
+<!-- قواعد -->
+<div class="drawer" id="rules" role="dialog" aria-modal="true" aria-label="قواعد یادگیری">
+  <header><b>قواعد یادگیری خودکار دستیار</b><div class="sp"></div><button class="icon-btn" data-close aria-label="بستن">✕</button></header>
+  <div class="in">
+    <div class="grid2">
+      <label class="f">حداقل تکرار یک جواب<input value="۳"></label>
+      <label class="f">از حداقل چند اپراتور<input value="۲"></label>
+      <label class="f">خروج از حالت آزمایشی: حداقل استفاده<input value="۱۰"></label>
+      <label class="f">خروج از حالت آزمایشی: بدون ویرایش<input value="۹۰٪"></label>
+      <label class="f">غیرفعال شدن اگر «هنوز مشکل دارم» بیشتر از<input value="۴۰٪"></label>
+      <label class="f">انقضای جواب یادگرفته (روز)<input value="۹۰"></label>
+    </div>
+    <label class="f">دسته‌های حساس (همیشه با تأیید انسان)<input value="پرداخت و بازگشت وجه، قیمت و تخفیف، حقوقی، حادثهٔ فعال"></label>
+    <ol class="rules">
+      <li>فقط از گفتگوی حل‌شده یاد می‌گیرد: «حل شد» مشتری، یا تا ۷ روز تماس دوباره نیامده.</li>
+      <li>نام، شماره، کد پیگیری و مبلغ پیش از ذخیره حذف می‌شود.</li>
+      <li>جواب به پرسش عمومی و چند شکل پرسش تبدیل می‌شود.</li>
+      <li>کار روی حساب (فعال‌سازی، بازگشت وجه) جواب متنی نمی‌شود؛ فقط ابزار با تأیید هویت.</li>
+      <li>یادداشت داخلی هرگز به مشتری نمی‌رسد.</li>
+      <li>شبیه موجود ← فقط شکل پرسش اضافه می‌شود؛ متناقض ← «تناقض».</li>
+      <li>یادگرفتهٔ تازه اول «آزمایشی» است: فقط به اپراتور پیشنهاد می‌شود. بعد از ۱۰ استفاده با ۹۰٪ بدون ویرایش، خودکار به ربات می‌رسد.</li>
+      <li>دستیار فقط از منتشرشده جواب می‌دهد، منبع دارد و زیر حد اطمینان به پشتیبان تحویل می‌دهد.</li>
+      <li>اگر «هنوز مشکل دارم» از حد بگذرد، جواب خودکار کنار می‌رود.</li>
+      <li>هر تغییر نسخه و منبع دارد و برگشت‌پذیر است.</li>
+    </ol>
+  </div>
+  <footer><button class="btn btn-primary" id="rulesSave">ذخیره</button><button class="btn btn-ghost" data-close>انصراف</button></footer>
+</div>
+<!-- وارد کردن -->
+<div class="modal" id="imp" role="dialog" aria-modal="true" aria-label="وارد کردن پرسش و پاسخ"><div class="card">
+  <b style="font-size:16px">وارد کردن پرسش و پاسخ</b><div class="steps"><span class="on"></span><span></span><span></span></div>
+  <div id="impBody"></div>
+  <div style="display:flex;gap:8px;margin-top:16px" id="impFoot"></div>
+</div></div>
+<!-- کلید خاموش -->
+<dialog class="dlg" id="killDlg" aria-labelledby="killT">
+  <form method="dialog">
+    <h3 id="killT">دستیار همین الان در همهٔ کانال‌ها خاموش شود؟</h3>
+    <p>ربات جواب نمی‌دهد، پیشنهادی به اپراتور نمی‌رسد و هیچ اقدامی با ابزار انجام نمی‌شود. گفتگوهای باز با ربات همراه خلاصه به صف اپراتور می‌روند. یادگیری در حالت آزمایشی ادامه دارد و سطح هر دسته حفظ می‌شود.</p>
+    <div class="dlg-f"><button class="btn btn-danger" value="ok">خاموش کن</button><button class="btn btn-ghost" value="cancel">انصراف</button></div>
+  </form>
+</dialog>
+<!-- منوی کارهای ردیف -->
+<div class="menu" id="rowMenu" role="menu" aria-label="کارهای پرسش و پاسخ" hidden>
+  <button role="menuitem" data-a="edit"><i aria-hidden="true">✎</i>ویرایش<kbd>Enter</kbd></button>
+  <button role="menuitem" data-a="link"><i aria-hidden="true">⧉</i>کپی لینک مقاله</button>
+  <hr>
+  <button role="menuitem" data-a="del" class="danger"><i aria-hidden="true">🗑</i>حذف<kbd>Del</kbd></button>
+</div>
+<!-- تأیید حذف -->
+<dialog class="dlg" id="delDlg" aria-labelledby="delT">
+  <form method="dialog">
+    <h3 id="delT">این پرسش و پاسخ حذف شود؟</h3>
+    <p id="delP"></p>
+    <div class="dlg-f"><button class="btn btn-danger" value="ok">حذف</button><button class="btn btn-ghost" value="cancel" autofocus>انصراف</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="data.js"></script>
+<script>
+const KB = window.SHEYDA_KB;
+const V1 = localStorage.getItem('sheyda-ver') === '1';
+document.body.classList.toggle('v1', V1);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const toast = (t, act) => {
+  const e = $('#toast'); e.replaceChildren(document.createTextNode(t));
+  if (act) { const b = document.createElement('button'); b.className = 'toast-act'; b.textContent = act.label; b.onclick = () => { e.hidden = true; act.fn(); }; e.append(b); }
+  e.hidden = false; clearTimeout(e._t); e._t = setTimeout(() => { e.hidden = true; }, act ? 7000 : 2800);
+};
+const badge = ([t, c]) => `<span class="badge ${c}">${t}</span>`;
+const pct = v => v == null ? '—' : fa(v) + '٪';
+const tone = v => v == null ? '' : v >= 40 ? 'bad' : v >= 25 ? 'warn' : '';
+const aiOff = () => localStorage.getItem('sheyda-ai-off') === '1';
+
+// ---------- داده: وضعیت‌ها، ارتقای مرحله‌ای (R-K09) و عملکرد (R-K11) ----------
+const SENSITIVE = { pay: 'پرداخت' };
+const STATUS = { live: ['منتشر', 'b-live'], shadow: ['آزمایشی', 'b-shadow'], review: ['منتظر تأیید', 'b-review'], conflict: ['تناقض', 'b-conflict'], expired: ['منقضی', 'b-expired'], retired: ['غیرفعال‌شدهٔ خودکار', 'b-retired'], draft: ['پیش‌نویس', 'b-draft'] };
+const ACT = new Set(['review', 'conflict', 'expired']);
+const topicOf = id => KB.topics.find(t => t.id === id);
+KB.topics.forEach(t => {
+  t.qa = t.qa.map((x, i) => {
+    const y = { ...x, id: t.id + i, topic: t.id, aud: x.aud || 'customer' };
+    if (y.src !== 'ai' || y.status !== 'review') return y;
+    if (SENSITIVE[t.id]) return { ...y, learned: String(y.learned || '').split(' · ')[0], why: `دستهٔ حساس (${SENSITIVE[t.id]}): جواب یادگرفته فقط با تأیید انسان منتشر می‌شود.` };
+    return { ...y, status: 'shadow', learned: 'از ۴ گفتگوی ۲ اپراتور', shadow: { uses: 7, clean: 6 } };
+  });
+});
+topicOf('pay').qa.push({ id: 'op1', topic: 'pay', q: 'پرداخت موفق، اشتراک فعال نشده (رویهٔ داخلی)', a: 'کد پیگیری را در ابزار تراکنش بزن. اگر درگاه موفق است، بعد از OTP فعال‌سازی دستی کن و دلیل را ثبت کن.', src: 'manual', status: 'live', aud: 'operator' });
+topicOf('play').qa.push(
+  { id: 'aiSub', topic: 'play', aud: 'customer', src: 'ai', status: 'shadow', q: 'زیرنویس فارسی روی تلویزیون نمایش داده نمی‌شه', a: 'وسط پخش روی «زیرنویس» بزن و «فارسی» رو انتخاب کن. اگر گزینه‌اش نبود، اپ شیدا رو به آخرین نسخه به‌روز کن.', learned: 'از ۵ گفتگوی ۳ اپراتور', shadow: { uses: 4, clean: 4 } },
+  { id: 'aiQ', topic: 'play', aud: 'customer', src: 'ai', status: 'retired', q: 'چرا کیفیت تصویر وسط پخش پایین میاد؟', a: 'کیفیت روی «خودکار» با سرعت اینترنت تنظیم می‌شه. برای کیفیت ثابت، از تنظیمات پخش «بالا» رو انتخاب کن.', learned: 'از ۶ گفتگوی ۳ اپراتور', retired: '۳ روز پیش', perf: { uses: 23, solved: 39, stuck: 47, last: '۳ روز پیش' } });
+topicOf('account').qa.push({ id: 'aiOut', topic: 'account', aud: 'customer', src: 'ai', status: 'live', q: 'چطور از همهٔ دستگاه‌ها خارج بشم؟', a: 'از «حساب من ← دستگاه‌ها» روی «خروج از همه» بزن. بعد از آن روی هر دستگاه باید دوباره وارد بشی.', learned: 'از ۵ گفتگوی ۳ اپراتور', promoted: { uses: 12, clean: 11, when: '۳ روز پیش' }, perf: { uses: 19, solved: 84, stuck: 7, last: 'امروز' } });
+const EXAMPLE = { 'کد ورود به دستم نمی‌رسه': '«کد ۵ دقیقه‌ست نیومده» ← گفتگوی #۴۱۲۸ (مینا)' };
+const PERF = {
+  'کد ورود به دستم نمی‌رسه': { uses: 186, solved: 81, stuck: 6, last: 'امروز' },
+  'چطور پروفایل‌ها رو مدیریت کنم؟': { uses: 64, solved: 77, stuck: 9, last: 'دیروز' },
+  'چطور خطای پخش در مرورگر تلویزیون رو برطرف کنم؟': { uses: 58, solved: 52, stuck: 36, last: 'امروز' },
+  'چطور خطای پخش در وبسایت رو برطرف کنم؟': { uses: 97, solved: 61, stuck: 24, last: 'امروز' }
+};
+const LAST = ['امروز', 'دیروز', '۲ روز پیش', '۳ روز پیش', '۴ روز پیش', '۲ هفته پیش'];
+const rank = s => { const i = LAST.indexOf(s); return i < 0 ? 99 : i; };
+const hash = s => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
+function perf(x) {
+  if (x.perf) return x.perf;
+  if (PERF[x.q]) return PERF[x.q];
+  if (x.status === 'shadow') return { uses: x.shadow.uses, solved: null, stuck: null, last: x.shadow.uses ? 'امروز' : '—' };
+  if (x.status !== 'live') return null;
+  const h = hash(x.q);
+  if (x.aud === 'operator') return { uses: 12 + h % 30, solved: null, stuck: null, last: LAST[h % 2] };
+  return { uses: 24 + h % 230, solved: 66 + (h >>> 5) % 24, stuck: 3 + (h >>> 11) % 12, last: LAST[(h >>> 17) % 5] };
+}
+function aggregate(qa) {
+  const ps = qa.map(perf).filter(Boolean); if (!ps.length) return null;
+  const cs = ps.filter(p => p.solved != null), n = cs.reduce((s, p) => s + p.uses, 0);
+  const w = k => n ? Math.round(cs.reduce((s, p) => s + p[k] * p.uses, 0) / n) : null;
+  return { uses: ps.reduce((s, p) => s + p.uses, 0), solved: w('solved'), stuck: w('stuck'), last: ps.map(p => p.last).sort((a, b) => rank(a) - rank(b))[0] };
+}
+const visible = x => !V1 || (x.src !== 'ai' && x.status !== 'shadow' && x.status !== 'retired');
+const all = () => KB.topics.flatMap(t => t.qa.filter(visible));
+const findQa = id => all().find(x => x.id === id);
+
+// ---------- فهرست ----------
+const VIEWS = [
+  { k: 'all', l: 'همه', f: () => true },
+  { k: 'act', l: 'نیاز به اقدام', f: x => ACT.has(x.status), tone: 'warn' },
+  { k: 'ai', l: 'یادگرفتهٔ دستیار', f: x => x.src === 'ai', tone: 'ai', ver: 3 },
+  { k: 'op', l: 'فقط اپراتور', f: x => x.aud === 'operator' }
+].filter(v => !(V1 && v.ver));
+let view = 'all', st = '';
+const open = new Set(['pay', 'play']);
+if (V1) $$('[data-m]').forEach(e => e.remove());
+const COLS = V1 ? 3 : 7;
+$('#st').innerHTML = [['', 'همهٔ وضعیت‌ها'], ...Object.entries(STATUS).filter(([k]) => !V1 || !['shadow', 'retired', 'conflict'].includes(k)).map(([k, v]) => [k, v[0]])]
+  .map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
+
+const statusBadge = x => x.status === 'shadow'
+  ? `<span class="badge b-shadow" title="فقط به اپراتور پیشنهاد می‌شود">آزمایشی · ${fa(Math.min(x.shadow.uses, 10))} از ۱۰</span>` : badge(STATUS[x.status]);
+const metricCells = p => V1 ? '' : p
+  ? `<td class="num">${fa(p.uses)}</td><td class="num">${pct(p.solved)}</td><td class="num ${tone(p.stuck)}">${pct(p.stuck)}</td><td>${p.last}</td>`
+  : '<td class="muted">—</td>'.repeat(4);
+const row = x => `<tr class="qa" data-id="${x.id}" tabindex="0"><td title="${esc(x.q)}">${x.aud === 'operator' ? badge(['فقط اپراتور', 'b-op']) + ' ' : ''}${x.src === 'ai' && !V1 ? '<span class="ai-mark" title="یادگرفتهٔ دستیار">✦</span>' : ''}${esc(x.q)}</td><td>${statusBadge(x)}</td>${metricCells(perf(x))}<td class="act"><button class="icon-btn more" aria-haspopup="menu" aria-expanded="false" aria-label="کارهای «${esc(x.q)}»" title="ویرایش، حذف و…">⋯</button></td></tr>`;
+
+function renderPipe() {
+  if (V1) return;
+  const ai = all().filter(x => x.src === 'ai'), n = s => ai.filter(x => x.status === s).length;
+  const need = all().filter(x => ACT.has(x.status)).length;
+  const stages = [['shadow', 'در حالت آزمایشی', 'فقط پیشنهاد به اپراتور'], ['live', 'فعال در ربات', '≥۱۰ استفاده با ۹۰٪ بدون ویرایش'], ['retired', 'غیرفعال‌شدهٔ خودکار', '«هنوز مشکل دارم» بالای ۴۰٪']];
+  $('#pipe').innerHTML = stages.map(([k, l, s], i) => `${i ? '<span class="arr" aria-hidden="true">←</span>' : ''}<button class="stage" data-s="${k}" aria-pressed="${view === 'ai' && st === k}"><span><b>${fa(n(k))}</b>${l}</span><small>${s}</small></button>`).join('')
+    + `<span class="sep" aria-hidden="true"></span><button class="stage gate" data-s="act" aria-pressed="${view === 'act' && !st}"><span><b>${fa(need)}</b>نیاز به اقدام شما</span><small>حساس، تناقض یا منقضی</small></button>`;
+  $$('#pipe .stage').forEach(b => b.onclick = () => { if (b.dataset.s === 'act') { view = 'act'; st = ''; } else { view = 'ai'; st = b.dataset.s; } render(); });
+}
+function renderTabs() {
+  $('#tabs').innerHTML = VIEWS.map(v => { const c = all().filter(v.f).length;
+    return `<button role="tab" aria-selected="${v.k === view}" data-k="${v.k}">${v.l}<span class="count ${c && v.tone ? v.tone : ''}">${fa(c)}</span>${v.ver ? `<span class="ver">ن${fa(v.ver)}</span>` : ''}</button>`; }).join('');
+  $$('#tabs [role=tab]').forEach(b => b.onclick = () => { view = b.dataset.k; st = ''; history.replaceState(null, '', view === 'op' ? '#kb-op' : '#kb'); render(); });
+}
+function render() {
+  renderPipe(); renderTabs(); syncNav(false);
+  $('#offNote').hidden = V1 || !aiOff();
+  $('#st').value = st;
+  const vf = VIEWS.find(v => v.k === view).f, term = $('#q').value.trim();
+  const ok = x => vf(x) && (!st || x.status === st) && (!term || (x.q + x.a).includes(term));
+  const filtered = view !== 'all' || st || term;
+  let h = '';
+  KB.topics.forEach(t => {
+    const qa = t.qa.filter(visible), items = qa.filter(ok);
+    if (filtered && !items.length) return;
+    const isOpen = open.has(t.id) || filtered, need = qa.filter(x => ACT.has(x.status)).length;
+    h += `<tr class="topic${isOpen ? ' open' : ''}" data-t="${t.id}" tabindex="0" aria-expanded="${!!isOpen}"><td><span class="chev" aria-hidden="true">‹</span><b>${t.title}</b> <span class="muted">${fa(qa.length)}</span></td><td>${need ? badge([`${fa(need)} نیاز به اقدام`, 'b-review']) : badge(['منتشر', 'b-live'])}</td>${metricCells(aggregate(qa))}<td></td></tr>`;
+    if (!isOpen) return;
+    items.forEach(x => { h += row(x); });
+    if (!filtered) h += `<tr class="add" data-new="${t.id}" tabindex="0"><td colspan="${COLS}">+ پرسش و پاسخ جدید در «${t.title}»</td></tr>`;
+  });
+  $('#tb').innerHTML = h || `<tr><td colspan="${COLS}" class="empty">موردی با این فیلتر نیست. <button class="link" id="clr">پاک کردن فیلترها</button></td></tr>`;
+  $$('#tb tr.topic').forEach(r => r.onclick = () => { open.has(r.dataset.t) ? open.delete(r.dataset.t) : open.add(r.dataset.t); render(); });
+  $$('#tb tr.qa').forEach(r => r.onclick = e => { const m = e.target.closest('.more'); if (m) { openMenu(m, findQa(r.dataset.id)); return; } edit(findQa(r.dataset.id)); });
+  $$('#tb tr.add').forEach(r => r.onclick = () => edit(null, r.dataset.new));
+  const clr = $('#clr'); if (clr) clr.onclick = () => { view = 'all'; st = ''; $('#q').value = ''; render(); };
+}
+$('#q').oninput = render;
+$('#st').onchange = e => { st = e.target.value; render(); };
+$('#tb').addEventListener('keydown', e => {
+  if (e.target.closest('.more')) return;
+  const r = e.target.closest('tr[tabindex]'); if (!r) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); r.click(); }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && r.classList.contains('qa')) { e.preventDefault(); askDelete(findQa(r.dataset.id)); }
+});
+
+// ---------- ویرایش و حذف ردیف: منوی ⋯، تأیید حذف و بازگرداندن ----------
+const menu = $('#rowMenu');
+let menuFor = null, menuBtn = null;
+const menuItems = () => $$('#rowMenu [role=menuitem]').filter(b => !b.hidden);
+function closeMenu(refocus) {
+  if (menu.hidden) return;
+  menu.hidden = true;
+  if (menuBtn) { menuBtn.setAttribute('aria-expanded', 'false'); if (refocus) menuBtn.focus(); }
+  menuFor = null; menuBtn = null;
+}
+function openMenu(btn, x) {
+  if (menuBtn === btn) { closeMenu(true); return; }
+  closeMenu(false);
+  menuFor = x; menuBtn = btn; btn.setAttribute('aria-expanded', 'true');
+  menu.querySelector('[data-a=link]').hidden = !(x.status === 'live' && x.aud === 'customer');
+  menu.hidden = false;
+  const r = btn.getBoundingClientRect(), h = menu.offsetHeight;
+  menu.style.top = (r.bottom + 4 + h > innerHeight ? r.top - h - 4 : r.bottom + 4) + 'px';
+  menu.style.left = Math.max(8, r.left) + 'px';
+  menuItems()[0].focus();
+}
+menu.addEventListener('click', e => {
+  const b = e.target.closest('[role=menuitem]'); if (!b) return;
+  const x = menuFor; closeMenu(false);
+  if (b.dataset.a === 'edit') edit(x);
+  if (b.dataset.a === 'del') askDelete(x);
+  if (b.dataset.a === 'link') {
+    const url = `${location.origin}/help-center.html#${x.id}`;
+    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+    toast('لینک مقاله کپی شد');
+  }
+});
+menu.addEventListener('keydown', e => {
+  const items = menuItems(), i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+  else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+  else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+  else if (e.key === 'Tab') closeMenu(false);
+});
+document.addEventListener('pointerdown', e => { if (!menu.hidden && !menu.contains(e.target) && !(menuBtn && menuBtn.contains(e.target))) closeMenu(false); });
+document.addEventListener('scroll', () => closeMenu(false), { capture: true, passive: true });
+addEventListener('resize', () => closeMenu(false));
+
+const delNote = x => {
+  const p = perf(x), used = p && p.uses ? `در ۳۰ روز گذشته ${fa(p.uses)} بار استفاده شده. ` : '';
+  if (x.status === 'shadow') return 'دستیار دیگر این جواب را به اپراتورها پیشنهاد نمی‌دهد و شمارش حالت آزمایشی پاک می‌شود. ';
+  if (x.status === 'live' && x.aud === 'customer') return used + 'از مرکز راهنما برداشته می‌شود و دستیار دیگر با آن جواب نمی‌دهد. اگر فقط موقتاً نباید دیده شود، به‌جای حذف «برداشتن از انتشار» را بزنید. ';
+  if (x.status === 'live') return used + 'از راهنمای داخلی اپراتورها برداشته می‌شود. ';
+  return '';
+};
+function askDelete(x) {
+  if (!x) return;
+  $('#delT').textContent = `«${x.q.length > 48 ? x.q.slice(0, 48) + '…' : x.q}» حذف شود؟`;
+  $('#delP').textContent = delNote(x) + 'حذف در لاگ حسابرسی ثبت می‌شود و تا چند ثانیه می‌توانید برگردانید.';
+  const d = $('#delDlg');
+  d.returnValue = '';
+  d.onclose = () => { if (d.returnValue === 'ok') removeQa(x); };
+  d.showModal();
+}
+function removeQa(x) {
+  const t = KB.topics.find(tp => tp.qa.some(y => y.id === x.id)); if (!t) return;
+  const i = t.qa.findIndex(y => y.id === x.id), item = t.qa[i];
+  t.qa = t.qa.filter(y => y.id !== x.id);
+  closeAll(); render();
+  toast('حذف شد', { label: 'بازگرداندن', fn: () => { t.qa = [...t.qa.slice(0, i), item, ...t.qa.slice(i)]; open.add(t.id); render(); toast('برگردانده شد'); } });
+}
+
+// ---------- کشو و پنجره ----------
+function closeAll() { $$('.drawer,.scrim,.modal').forEach(e => e.classList.remove('on')); }
+$('#scrim').onclick = closeAll;
+document.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeAll(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+const prog = (label, val, max, txt, done) => `<div class="prog"><div class="prog-h"><span>${label}</span><b class="${done ? 'ok' : ''}">${txt}</b></div><div class="bar ${done ? 'ok' : ''}" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${val}"><i style="width:${Math.min(100, Math.round(val / max * 100))}%"></i></div></div>`;
+function aiBox(x) {
+  if (x.src !== 'ai' || V1) return '';
+  let s = `<div class="box ai"><div><b>✦ یادگرفته از گفتگوها</b> <span class="muted">${esc(x.learned || '')} · اطلاعات شخصی حذف شد</span></div>`;
+  if (EXAMPLE[x.q]) s += `<div class="muted">نمونه: ${EXAMPLE[x.q]}</div>`;
+  if (x.status === 'shadow') {
+    const { uses, clean } = x.shadow, rate = uses ? Math.round(clean / uses * 100) : 0;
+    s += `<div class="flow"><span class="done">یاد گرفت</span><i>←</i><span class="cur">آزمایشی · اکنون</span><i>←</i><span>فعال در ربات</span></div>
+      ${prog('پیشنهاد به اپراتور', Math.min(uses, 10), 10, `${fa(uses)} از ۱۰`, uses >= 10)}
+      ${prog('فرستاده‌شده بدون ویرایش', rate, 100, uses ? `${fa(rate)}٪ · حد ۹۰٪` : 'هنوز استفاده نشده', rate >= 90)}
+      <div class="muted small">وقتی هر دو شرط برقرار شود، خودکار در ربات فعال می‌شود؛ تأیید شما لازم نیست. ویرایش شما نسخهٔ تازه می‌سازد و شمارش از صفر شروع می‌شود.</div>`;
+  }
+  if (x.promoted) { const { uses, clean, when } = x.promoted;
+    s += `<div class="flow"><span class="done">یاد گرفت</span><i>←</i><span class="done">آزمایشی</span><i>←</i><span class="cur">فعال در ربات · ${when}</span></div>
+      <div class="muted small">در حالت آزمایشی ${fa(uses)} بار به اپراتور پیشنهاد شد و ${fa(clean)} بار بدون ویرایش فرستاده شد (${fa(Math.round(clean / uses * 100))}٪)؛ خودکار در ربات فعال شد.</div>`; }
+  if (x.why) s += `<div class="note"><b>چرا منتظر تأیید شماست؟</b> ${x.why}</div>`;
+  return s + '</div>';
+}
+function perfStrip(x) {
+  const p = perf(x); if (!p || V1 || x.status === 'shadow') return '';
+  return `<div class="stats4"><div><span>استفاده ۳۰ روزه</span><b>${fa(p.uses)}</b></div><div><span>حل شد</span><b>${pct(p.solved)}</b></div><div><span>هنوز مشکل دارم</span><b class="${tone(p.stuck)}">${pct(p.stuck)}</b></div><div><span>آخرین استفاده</span><b>${p.last}</b></div></div>`
+    + (x.status === 'live' && p.solved != null ? '<div class="muted small" style="margin-top:-8px">اگر «هنوز مشکل دارم» از ۴۰٪ بگذرد، این جواب خودکار کنار می‌رود.</div>' : '');
+}
+function edit(x, topicId) {
+  const isNew = !x;
+  x = x || { id: 'n' + Date.now(), topic: topicId || 'intro', q: '', a: '', src: 'manual', status: 'draft', aud: 'customer' };
+  $('#dTitle').textContent = isNew ? 'پرسش و پاسخ جدید' : 'ویرایش پرسش و پاسخ';
+  $('#dBadges').innerHTML = isNew ? '' : statusBadge(x);
+  const opts = KB.topics.map(t => `<option value="${t.id}" ${t.id === x.topic ? 'selected' : ''}>${t.title}</option>`).join('');
+  let top = aiBox(x);
+  if (x.status === 'retired') top += `<div class="box bad"><b>چرا خودکار غیرفعال شد؟</b><div>«هنوز مشکل دارم» ${pct(x.perf.stuck)} در ${fa(x.perf.uses)} استفاده؛ بالاتر از حد ۴۰٪ · ${x.retired}</div><div class="muted small">ربات دیگر این را جواب نمی‌دهد و سؤال به اپراتور می‌رسد. جواب تازهٔ اپراتورها دوباره از حالت آزمایشی می‌گذرد.</div></div>`;
+  if (x.status === 'conflict') top += `<div class="box bad"><b>تناقض با جواب منتشرشده</b><div class="grid2" style="margin-top:4px"><div><span class="muted">جواب فعلی (منتشر)</span><div>با اینترنت مخابرات، ایرانسل و مبین‌نت تماشا رایگان است.</div></div><div><span class="muted">جواب تازهٔ اپراتورها</span><div>${esc(x.a)}</div></div></div></div>`;
+  $('#dIn').innerHTML = top + perfStrip(x) + `
+    <label class="f">پرسش اصلی<input id="eQ" value="${esc(x.q)}" placeholder="مثلاً کد ورود به دستم نمی‌رسه"></label>
+    <div><b>شکل‌های دیگر پرسش</b> <span class="muted">(دستیار با همهٔ این‌ها همین جواب را می‌دهد)</span>
+      <div class="vars" style="margin-top:6px">${isNew ? '' : '<span>پیامک کد نمیاد</span><span>otp نمیرسه</span>'}<button class="btn btn-secondary btn-sm">+ افزودن</button></div></div>
+    <label class="f">پاسخ کامل<textarea id="eA">${esc(x.a)}</textarea></label>
+    <div class="grid2">
+      <label class="f">موضوع<select id="eT">${opts}</select></label>
+      <label class="f">مالک<select><option>تیم پشتیبانی</option><option>تیم مالی</option><option>تیم فنی</option></select></label>
+    </div>
+    <div><b>مخاطب</b><div class="radio" style="margin-top:6px"><label><input type="radio" name="aud" value="customer" ${x.aud === 'customer' ? 'checked' : ''}> مشتری</label><label><input type="radio" name="aud" value="operator" ${x.aud === 'operator' ? 'checked' : ''}> فقط اپراتور (داخلی)</label></div></div>
+    <div><b>کجا استفاده شود</b><div class="radio" style="margin-top:6px"><label data-ver="3"><input type="checkbox" checked> دستیار چت</label><label><input type="checkbox" checked> مرکز راهنما</label><label data-ver="3"><input type="checkbox" checked> پیشنهاد به اپراتور</label></div></div>
+    <div class="grid2"><label class="f">تاریخ بازبینی<input value="۱۶ اسفند ۱۴۰۵"></label><label class="f">انقضا<input value="${x.src === 'ai' ? '۹۰ روز بعد از انتشار' : 'ندارد'}"></label></div>
+    ${isNew ? '' : `<details class="box"><summary><b>تاریخچهٔ نسخه‌ها</b></summary><div class="muted">نسخهٔ ۲ · ۱۴ آذر · ${x.src === 'ai' ? 'دستیار' : 'تیم پشتیبانی'}<br>نسخهٔ ۱ · ۲ مهر · وارد شده از فایل FAQ <button class="link">برگرد به این نسخه</button></div></details>`}`;
+  const save = (status, msg, extra = {}) => () => {
+    const q = $('#eQ').value.trim(), a = $('#eA').value.trim();
+    if (!q || !a) { toast('پرسش و پاسخ هر دو لازم‌اند'); return; }
+    const aud = $('input[name=aud]:checked').value, topic = $('#eT').value;
+    KB.topics.forEach(t => { t.qa = t.qa.filter(y => y.id !== x.id); });
+    topicOf(topic).qa.push({ ...x, q, a, aud, topic, status, ...extra });
+    open.add(topic); closeAll(); render(); toast(msg);
+  };
+  const remove = msg => () => { KB.topics.forEach(t => { t.qa = t.qa.filter(y => y.id !== x.id); }); closeAll(); render(); toast(msg); };
+  const foot = $('#dFoot'); foot.innerHTML = '';
+  const b = (t, cls, fn) => { const e = document.createElement('button'); e.className = 'btn ' + cls; e.textContent = t; e.onclick = fn; foot.append(e); };
+  const restart = { shadow: { uses: 0, clean: 0 }, perf: null, why: null, promoted: null };
+  if (x.status === 'review') { b('تأیید و انتشار', 'btn-primary', save('live', 'منتشر شد؛ دستیار از الان همین را جواب می‌دهد', { why: null })); b('رد کن', 'btn-secondary', remove('رد شد؛ دستیار این را یاد نمی‌گیرد')); }
+  else if (x.status === 'conflict') { b('جواب تازه را جایگزین کن', 'btn-primary', save('live', 'جایگزین شد؛ نسخهٔ قبلی در تاریخچه ماند')); b('رد کن', 'btn-secondary', remove('رد شد؛ جواب منتشرشده دست نخورد')); }
+  else if (x.status === 'shadow') { b('ذخیرهٔ ویرایش', 'btn-primary', save('shadow', 'نسخهٔ تازه ذخیره شد و در حالت آزمایشی از صفر شمرده می‌شود', restart)); b('خارج کردن از حالت آزمایشی', 'btn-ghost tone-bad', save('draft', 'از حالت آزمایشی خارج شد و پیش‌نویس ماند', { shadow: null })); }
+  else if (x.status === 'retired') { b('ویرایش و شروع دوباره در حالت آزمایشی', 'btn-primary', save('shadow', 'به حالت آزمایشی برگشت؛ اول به اپراتورها پیشنهاد می‌شود', restart)); }
+  else if (x.status === 'live') { b('ذخیره و انتشار', 'btn-primary', save('live', 'ذخیره و منتشر شد')); b('برداشتن از انتشار', 'btn-ghost', save('draft', 'از انتشار برداشته شد؛ ربات دیگر این را جواب نمی‌دهد')); }
+  else { b('انتشار', 'btn-primary', save('live', 'منتشر شد')); b('ذخیرهٔ پیش‌نویس', 'btn-secondary', save('draft', 'پیش‌نویس ذخیره شد')); }
+  if (!isNew && !['review', 'conflict'].includes(x.status)) b('حذف', 'btn-ghost tone-bad push', () => askDelete(x));
+  $('#scrim').classList.add('on'); $('#drawer').classList.add('on'); $('#eQ').focus();
+}
+$('#newBtn').onclick = () => edit(null);
+$('#rulesBtn').onclick = () => { $('#scrim').classList.add('on'); $('#rules').classList.add('on'); };
+$('#rulesSave').onclick = () => { closeAll(); toast('قواعد ذخیره شد و در لاگ حسابرسی ثبت شد'); };
+
+// وارد کردن فایل در ۳ قدم (R-K12)
+function impStep(n) {
+  $$('.steps span').forEach((s, i) => s.classList.toggle('on', i < n));
+  const body = $('#impBody'), foot = $('#impFoot'); foot.innerHTML = '';
+  const btn = (t, cls, fn) => { const e = document.createElement('button'); e.className = 'btn ' + cls; e.textContent = t; e.onclick = fn; foot.append(e); };
+  if (n === 1) { body.innerHTML = `<div class="drop"><b>فایل اکسل یا CSV را اینجا بکشید</b><div class="muted" style="margin-top:6px">ستون‌های لازم: پرسش، پاسخ · اختیاری: موضوع، مخاطب</div><button class="btn btn-secondary" style="margin-top:12px" id="pick">انتخاب فایل</button></div>`;
+    $('#pick').onclick = () => impStep(2); btn('انصراف', 'btn-ghost', closeAll); }
+  if (n === 2) { body.innerHTML = `<p style="margin:0 0 10px"><b>faq-sheyda.xlsx</b> <span class="muted">· ۳۰۷ ردیف</span></p>
+    <table class="map"><tr><th>ستون فایل</th><th>به</th></tr><tr><td>question</td><td><select class="select"><option>پرسش</option></select></td></tr><tr><td>answer</td><td><select class="select"><option>پاسخ</option></select></td></tr><tr><td>tag</td><td><select class="select"><option>موضوع (تطبیق خودکار با ۷ موضوع)</option></select></td></tr></table>`;
+    btn('بررسی فایل', 'btn-primary', () => impStep(3)); btn('قبلی', 'btn-ghost', () => impStep(1)); }
+  if (n === 3) { body.innerHTML = `<div class="stat"><div><b>۲۷۵</b>پرسش و پاسخ یکتا</div><div><b>۳۲</b>تکراری ← شکل دیگرِ پرسش موجود</div><div><b>۲۴</b>لینک قدیمی sheyda.com پاک می‌شود</div><div><b>۱۱</b>«به‌زودی» یا ارجاع به تلفن ← منتظر تأیید</div></div><p class="muted">هیچ چیزی بدون این پیش‌نمایش منتشر نمی‌شود.</p>`;
+    btn('وارد کن', 'btn-primary', () => { closeAll(); toast('۲۶۴ مورد منتشر و ۱۱ مورد به «منتظر تأیید» رفت'); }); btn('قبلی', 'btn-ghost', () => impStep(2)); }
+}
+$('#importBtn').onclick = () => { $('#scrim').classList.add('on'); $('#imp').classList.add('on'); impStep(1); };
+
+// پیش‌نمایش و تست دستیار (R-K13)
+$$('.prev [role=tab]').forEach(b => b.onclick = () => {
+  $$('.prev [role=tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+  $('#pSite').hidden = b.dataset.p !== 'site'; $('#pAsk').hidden = b.dataset.p !== 'ask'; });
+$('#askForm').onsubmit = e => { e.preventDefault(); const v = $('#askIn').value.trim(); if (!v) return;
+  if (aiOff()) { $('#askOut').innerHTML = '<div class="bubble">دستیار خاموش است؛ مشتری مستقیم به پشتیبان وصل می‌شود.</div>'; return; }
+  const w = v.replace(/[؟?،,.]/g, ' ').split(/\s+/).filter(k => k.length > 1);
+  const hit = all().filter(x => x.status === 'live' && x.aud === 'customer').map(x => ({ x, s: w.filter(k => x.q.includes(k)).length * 2 + w.filter(k => x.a.includes(k)).length })).sort((a, b) => b.s - a.s)[0];
+  $('#askOut').innerHTML = hit && hit.s ? `<div class="bubble">${esc(hit.x.a)}</div><div class="muted" style="margin-top:6px">منبع: ${esc(hit.x.q)} · اطمینان ${hit.s > 1 ? 'بالا' : 'متوسط'}</div>`
+    : '<div class="bubble">جواب این را نمی‌دانم؛ مشتری به پشتیبان وصل می‌شود.</div><div class="muted" style="margin-top:6px">بعد از جواب اپراتور، دستیار این را یاد می‌گیرد و اول در حالت آزمایشی امتحانش می‌کند.</div>'; };
+
+// ---------- کیفیت دستیار: سطح اتوماسیون هر دسته و کلید خاموش (R-K10) ----------
+const LEVELS = [['off', 'خاموش'], ['suggest', 'پیشنهاد به اپراتور'], ['bot', 'جواب ربات'], ['tool', 'اقدام با ابزار']];
+const lvlName = k => LEVELS.find(l => l[0] === k)[1];
+const CATS = [
+  { id: 'C1', t: 'C1 ورود و کد', lvl: 'bot', tool: 'ارسال کد صوتی', conv: 412, hand: 22, stuck: 6 },
+  { id: 'B1', t: 'B1 محتوا و اکران', lvl: 'bot', conv: 205, hand: 25, stuck: 5 },
+  { id: 'B4', t: 'B4 اینترنت رایگان', lvl: 'bot', conv: 188, hand: 41, stuck: 19, note: ['۱ تناقض باز در پایگاه دانش', 'b-review'] },
+  { id: 'TV', t: 'TV پخش', lvl: 'suggest', auto: 'bot', tool: 'تشخیص نسخهٔ اپ', conv: 301, hand: 52, stuck: 44 },
+  { id: 'B3', t: 'B3 کد هدیه', sens: true, lvl: 'tool', tool: 'بررسی کد هدیه', conv: 97, hand: 33, stuck: 8 },
+  { id: 'C2', t: 'C2 پرداخت', sens: true, lvl: 'tool', tool: 'بررسی تراکنش و فعال‌سازی', conv: 520, hand: 35, stuck: 12, note: ['بازگشت وجه همیشه با اپراتور', 'b-draft'] },
+  { id: 'F2', t: 'F2 مزاحم', lvl: 'off', note: ['فیلتر مزاحم جداست', 'b-draft'] }
+];
+const catState = c => c.lvl === 'off' ? badge(c.note || ['دستیار وارد نمی‌شود', 'b-draft'])
+  : c.auto ? badge([`↓ برگشت خودکار از «${lvlName(c.auto)}» · ۲ روز پیش`, 'b-conflict'])
+  : c.watch ? badge(['دستی بالا رفت · زیر نظر', 'b-review'])
+  : c.note ? badge(c.note) : badge(['سالم', 'b-live']);
+function renderAuto() {
+  const off = aiOff(), act = CATS.filter(c => c.conv), n = act.reduce((s, c) => s + c.conv, 0);
+  const w = k => Math.round(act.reduce((s, c) => s + c[k] * c.conv, 0) / n);
+  const worst = act.slice().sort((a, b) => b.stuck - a.stuck)[0], tv = CATS.find(c => c.id === 'TV');
+  $('#aiPill').textContent = off ? 'دستیار خاموش است' : 'دستیار روشن است';
+  $('#aiPill').classList.toggle('bad', off); $('#killBtn').hidden = off;
+  const opt = c => LEVELS.map(([k, l]) => { const noTool = k === 'tool' && !c.tool;
+    return `<option value="${k}" ${c.lvl === k ? 'selected' : ''} ${noTool ? 'disabled' : ''}>${l}${noTool ? ' (ابزاری ندارد)' : k === 'tool' ? ' · با تأیید هویت' : ''}</option>`; }).join('');
+  $('#autoIn').innerHTML = `
+    ${off ? `<div class="alert bad" role="status"><span class="ico">⏻</span><div class="grow"><b>دستیار در همهٔ کانال‌ها خاموش است.</b> ربات جواب نمی‌دهد، پیشنهادی به اپراتور نمی‌رسد و اقدامی با ابزار انجام نمی‌شود. یادگیری در حالت آزمایشی ادامه دارد. در لاگ حسابرسی ثبت شد.</div><button class="btn btn-primary" id="onBtn">روشن کردن دوباره</button></div>` : ''}
+    ${tv.auto ? `<div class="alert warn"><span class="ico">↓</span><div class="grow"><b>دستیار «${tv.t}» را خودش یک سطح پایین آورد.</b> «هنوز مشکل دارم» در ۷ روز ${pct(tv.stuck)} شد (حد ۴۰٪)؛ از الان فقط به اپراتور پیشنهاد می‌دهد. جواب «چرا کیفیت تصویر وسط پخش پایین میاد؟» هم خودکار غیرفعال شد.</div><button class="btn btn-secondary btn-sm" id="seeTv">دیدن جواب‌های پخش</button></div>` : ''}
+    <div class="kpis">
+      <div class="kpi"><span class="l">حل بدون اپراتور</span><span><span class="badge b-draft">مبنا هنوز ثبت نشده</span></span><span class="c">کم است: دو هفته دادهٔ پیش از دستیار برای هر دسته. تا آن موقع درصد ساختگی نشان نمی‌دهیم.</span></div>
+      <div class="kpi"><span class="l">تحویل به اپراتور</span><span class="v">${pct(w('hand'))}</span><span class="c">دلیل: درخواست مشتری ۴۱٪ · اطمینان کم ۳۳٪ · اقدام روی حساب ۲۶٪</span></div>
+      <div class="kpi"><span class="l">«هنوز مشکل دارم»</span><span class="v">${pct(w('stuck'))}</span><span class="c">بیشترین: ${worst.t} ${pct(worst.stuck)}</span></div>
+      <div class="kpi"><span class="l">پیش‌نویس بدون ویرایش</span><span class="v">۵۸٪</span><span class="c">با ویرایش ۲۹٪ · «کمک نکرد» ۱۳٪</span></div>
+    </div>
+    <section class="card"><div class="card-h"><h3>سطح اتوماسیون هر دسته</h3><span class="aux">۷ روز گذشته · ${fa(n)} گفتگو با دستیار</span></div>
+      <table class="tbl"><colgroup><col style="width:180px"><col style="width:236px"><col style="width:104px"><col style="width:112px"><col style="width:120px"><col></colgroup>
+        <thead><tr><th>دسته</th><th>سطح</th><th>گفتگو با دستیار</th><th>تحویل به اپراتور</th><th>«هنوز مشکل دارم»</th><th>وضعیت</th></tr></thead>
+        <tbody>${CATS.map(c => `<tr><td title="${c.tool ? 'ابزار: ' + c.tool : 'ابزاری ندارد'}">${c.t}${c.sens ? ' <span class="badge b-sens" title="جواب یادگرفته فقط با تأیید انسان">حساس</span>' : ''}</td>
+          <td><select class="select lvl" data-c="${c.id}" aria-label="سطح اتوماسیون ${c.t}" ${off ? 'disabled title="اول دستیار را روشن کنید"' : ''}>${opt(c)}</select></td>
+          <td class="num">${c.conv ? fa(c.conv) : '—'}</td><td class="num">${pct(c.hand)}</td><td class="num ${tone(c.stuck)}">${pct(c.stuck)}</td><td>${catState(c)}</td></tr>`).join('')}</tbody></table>
+      <p class="foot">سطح‌ها مرحله‌ای‌اند و هر سطح کارهای سطح پایین‌تر را هم دارد. اقدام روی حساب همیشه بعد از تأیید هویت است. اگر «هنوز مشکل دارم» یک دسته در ۷ روز از ۴۰٪ بگذرد، دستیار خودش آن دسته را یک سطح پایین می‌آورد و اینجا خبر می‌دهد. هر تغییر در لاگ حسابرسی ثبت می‌شود.</p>
+    </section>`;
+  $$('#autoIn select[data-c]').forEach(s => s.onchange = () => {
+    const c = CATS.find(x => x.id === s.dataset.c), wasAuto = !!c.auto;
+    Object.assign(c, { lvl: s.value, auto: null, watch: wasAuto && s.value !== 'off' && s.value !== 'suggest' });
+    toast(`سطح «${c.t}»: ${lvlName(c.lvl)} · ذخیره شد${c.watch ? '؛ اگر دوباره از ۴۰٪ بگذرد، خودکار پایین می‌آید' : ''}`); renderAuto(); });
+  const on = $('#onBtn'); if (on) on.onclick = () => { localStorage.removeItem('sheyda-ai-off'); renderAuto(); toast('دستیار با همان سطح‌های قبلی روشن شد'); };
+  const see = $('#seeTv'); if (see) see.onclick = () => { view = 'all'; st = ''; $('#q').value = ''; open.add('play'); go('kb'); };
+}
+$('#killBtn').onclick = () => $('#killDlg').showModal();
+$('#killDlg').addEventListener('close', () => { if ($('#killDlg').returnValue !== 'ok') return;
+  localStorage.setItem('sheyda-ai-off', '1'); renderAuto(); toast('دستیار در همهٔ کانال‌ها خاموش شد'); });
+
+// ---------- مسیر: پایگاه دانش یا کیفیت دستیار ----------
+function syncNav(auto) {
+  $$('.nav a[data-nav]').forEach(a => a.classList.toggle('on', auto ? a.dataset.nav === 'auto' : a.dataset.nav === 'kb' || a.dataset.nav === (view === 'op' ? 'kb-op' : 'kb-site')));
+}
+function route() {
+  const auto = location.hash === '#autonomy' && !V1;
+  if (location.hash === '#kb-op') { view = 'op'; st = ''; }
+  $('#vKb').hidden = auto; $('#vAuto').hidden = !auto;
+  if (auto) { renderAuto(); syncNav(true); } else render();
+}
+function go(k) {
+  if (k === 'kb-op') { view = 'op'; st = ''; } else if (k !== 'auto' && view === 'op') view = 'all';
+  history.replaceState(null, '', k === 'auto' ? '#autonomy' : view === 'op' ? '#kb-op' : '#kb'); route();
+}
+$$('.nav a[data-nav]').forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.nav); });
+window.addEventListener('hashchange', route);
+
+// نسخه و حالت روشن و تیره
+const savedTheme = localStorage.getItem('sheyda-theme'); if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+route();
+</script>
+<script src="panels.js"></script>
+<script>
+Panels.add({ el: "aside.nav", key: "kb-nav", side: "start", label: "منوی دانش", def: 220, min: 180, max: 320, autoBelow: 1100, toggleIn: ".view > .head" });
+Panels.add({ el: "aside.prev", key: "kb-prev", side: "end", label: "پیش‌نمایش", def: 360, min: 280, max: 560, autoBelow: 1280, toggleIn: "#vKb > .head" });
+// پیش‌نمایش مرکز راهنما با عرض ستون بزرگ و کوچک می‌شود (نمای دسکتاپ ۱۰۰۰ پیکسلی، متناسب با عرض)
+(() => { const fr = document.querySelector("#pSite"), ifr = fr && fr.querySelector("iframe"); if (!ifr) return;
+  const fit = () => { const w = fr.clientWidth; if (w) ifr.style.setProperty("--s", (w / 1000).toFixed(4)); };
+  new ResizeObserver(fit).observe(fr); fit(); })();
+</script>
+</body>
+</html>

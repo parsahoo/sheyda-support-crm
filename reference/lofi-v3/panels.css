@@ -1,0 +1,35 @@
+/* ستون‌های کناری قابل تنظیم: تغییر عرض با کشیدن، باز و بسته، ذخیره در مرورگر */
+html[data-theme="dark"]{--pnl-bg:#171224;--pnl-line:rgba(255,255,255,.14);--pnl-text:#f1edf9;--pnl-muted:#a49bb6;--pnl-accent:#8b5cf6}
+html[data-theme="light"]{--pnl-bg:#fff;--pnl-line:#dcd8e4;--pnl-text:#0d081b;--pnl-muted:#5d566b;--pnl-accent:#6d28d9}
+
+.pnl{flex:none!important;min-width:0}
+.pnl.pnl-off{display:none!important}
+body.pnl-dragging{cursor:col-resize!important;user-select:none}
+body.pnl-dragging iframe{pointer-events:none}
+
+.pnl-grip{flex:none;position:relative;z-index:30;width:9px;margin-inline:-4px;cursor:col-resize;touch-action:none;outline:0}
+.pnl-grip::after{content:"";position:absolute;inset-block:0;inset-inline-start:4px;width:1px;background:transparent;transition:background .12s,width .12s,inset-inline-start .12s}
+.pnl-grip:hover::after,.pnl-grip:focus-visible::after,.pnl-grip.on::after{background:var(--pnl-accent);width:3px;inset-inline-start:3px}
+.pnl-grip.off{display:none}
+.pnl-grip.off::after{display:none}
+
+/* دکمهٔ نمایش و بستن ستون در نوار بالا */
+.pnl-hbtn{display:inline-grid;place-items:center;width:32px;height:32px;flex:none;border:0;border-radius:8px;background:none;color:var(--pnl-muted);cursor:pointer;padding:0}
+.pnl-hbtn:hover{background:rgba(128,120,150,.14);color:var(--pnl-text)}
+.pnl-hbtn:focus-visible{outline:2px solid var(--pnl-accent);outline-offset:1px}
+.pnl-hbtn .pane{fill:currentColor;opacity:0}
+.pnl-hbtn[aria-pressed="true"] .pane{opacity:.45}
+/* دکمهٔ بستن روی لبه (فقط وقتی ستون باز است) */
+.pnl-tog{position:absolute;top:50%;inset-inline-start:50%;transform:translate(50%,-50%);width:22px;height:44px;display:grid;place-items:center;border:1px solid var(--pnl-line);border-radius:999px;background:var(--pnl-bg);color:var(--pnl-muted);cursor:pointer;opacity:0;transition:opacity .12s,color .12s,border-color .12s;box-shadow:0 2px 8px rgba(0,0,0,.18);padding:0}
+.pnl-tog svg{width:12px;height:12px}
+.pnl-grip:hover .pnl-tog,.pnl-grip:focus-within .pnl-tog,.pnl-tog:focus-visible{opacity:1}
+.pnl-tog:hover,.pnl-tog:focus-visible{color:var(--pnl-text);border-color:var(--pnl-accent);outline:0}
+.pnl-tog:focus-visible{box-shadow:0 0 0 3px rgba(124,58,237,.3)}
+@media (prefers-reduced-motion:reduce){.pnl-grip::after,.pnl-tog{transition:none}}
+
+/* اسکرول‌بار مینیمال: باریک، بدون ریل، و فقط وقتی ماوس روی همان بخش است کم‌رنگ دیده می‌شود */
+html{--sb-thumb:rgba(128,120,150,.38)}
+html[data-theme="dark"]{--sb-thumb:rgba(255,255,255,.16)}
+html[data-theme="light"]{--sb-thumb:rgba(13,8,27,.18)}
+*{scrollbar-width:thin;scrollbar-color:transparent transparent}
+*:hover,*:focus-within{scrollbar-color:var(--sb-thumb) transparent}
