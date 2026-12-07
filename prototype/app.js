@@ -19,6 +19,16 @@ const CHANNEL_ICON = { chat: 'chat', call: 'phone', callback: 'phoneIn', form: '
 const STATUS_DOT = { available: 'success', on_call: 'live', acw: 'warning', break: 'warning', offline: 'muted' };
 const KB_BADGE = { live: 'success', shadow: 'info', review: 'accent', conflict: 'danger', expired: 'warning', retired: '', draft: '' };
 const cat = (c) => `<span class="cat" style="--c: var(--color-category-${c})">${t(`category.${c}`)}</span>`;
+// Flamingo item status (FR-FLM-04, PRD §11.3): locale key, badge tone and the simple status the customer sees.
+const FLM_KEY = { pending_send: 'pendingSend', submitted: 'submitted', in_review: 'inReview', needs_info: 'needsInfo', fixed: 'fixed', released: 'released', rejected: 'rejected' };
+const FLM_TONE = { pending_send: 'warning', submitted: 'info', in_review: 'info', needs_info: 'warning', fixed: 'accent', released: 'success', rejected: 'danger' };
+const FLM_CUSTOMER = { pending_send: 'registered', submitted: 'registered', in_review: 'inProgress', needs_info: 'inProgress', fixed: 'inProgress', released: 'resolved', rejected: 'resolved' };
+const FLM_FLOW = ['submitted', 'in_review', 'needs_info', 'fixed', 'released'];
+const flmLabel = (s) => t(`flm.status.${FLM_KEY[s]}`);
+const flmBadge = (s) => `<span class="badge ${FLM_TONE[s]}">${flmLabel(s)}</span>`;
+// Scenario clock: the sample day is frozen at 10:53 Tehran time; it advances with real minutes since the page opened.
+const SCENARIO_START = Date.now();
+const clock = () => { const m = 10 * 60 + 53 + Math.floor((Date.now() - SCENARIO_START) / 60000); return `${fa(Math.floor(m / 60) % 24)}:${fa(m % 60).padStart(2, '۰')}`; };
 const dotColor = (s) => (s === 'muted' ? 'var(--color-text-muted)' : `var(--color-status-${s})`);
 
 // Defaults changed to light theme + open panels (v2): drop preferences saved under the old defaults once.
@@ -50,6 +60,8 @@ const state = {
   custFilter: 'all',
   quality: D.QUALITY,
   aiOn: true,
+  flm: {},
+  flmDown: false,
 };
 
 /* ---------------- Shell ---------------- */
@@ -75,7 +87,9 @@ function shell() {
   </div>
   <div class="toasts" role="status" aria-live="polite"></div>
   ${callLayer()}
-  <div class="proto"><span>${D.PROTO.ringTool}</span><button class="btn secondary sm" data-act="ring" ${state.call ? 'disabled' : ''}>${icon('phoneIn', 16)}</button></div>`;
+  <div class="proto"><span>${D.PROTO.ringTool}</span><button class="btn secondary sm" data-act="ring" ${state.call ? 'disabled' : ''}>${icon('phoneIn', 16)}</button>
+    <button class="btn secondary sm" data-act="flmToggle" aria-pressed="${state.flmDown}">${icon(state.flmDown ? 'alertCircle' : 'link', 16)}${D.PROTO.flmDown}</button>
+    <button class="btn secondary sm" data-act="flmNext" ${nextFlmConv() ? '' : 'disabled'}>${D.PROTO.flmNext}</button></div>`;
 }
 
 function header(title, crumbs, meta = '', actions = '') {
@@ -177,7 +191,7 @@ function workView() {
   <div class="body">
     ${panel('queue', 'start', t('queue.title'), queue)}
     ${isCall ? callConversation() : isChat ? conversation(q) : `<section class="conv"><div class="empty">${icon('inbox')}<p>${t('conv.noneSelected')}</p></div></section>`}
-    ${panel('file', 'end', t('case.title'), isCall ? customerFile(D.CALLER) : isChat ? customerFile(D.CUSTOMER) : '')}
+    ${panel('file', 'end', t('case.title'), isCall ? customerFile(D.CALLER, D.CALL.id) : isChat ? customerFile(D.CUSTOMER, q.id) : '')}
   </div>`;
 }
 
@@ -193,7 +207,7 @@ function conversation(q) {
   return `<section class="conv" aria-label="${esc(q.name)}">
     <div class="cv-h">
       <div class="who"><b>${esc(q.name)}</b><span class="muted num">${q.id} · ${t(`channel.${q.channel}`)}</span></div>
-      ${cat(q.cat)}<span class="badge danger">${t(`priority.${q.pri}`)}</span>
+      ${cat(q.cat)}<span class="badge danger">${t(`priority.${q.pri}`)}</span>${flmHeaderBadge(q.id)}
       <div class="ph-sp"></div>
       <button class="btn ghost" data-act="followup">${icon('clock', 16)}${t('conv.followUp')}</button>
       <button class="btn ghost ibtn" data-act="convMenu" aria-haspopup="menu" aria-label="${t('common.more')}">${icon('more')}</button>
@@ -214,7 +228,8 @@ function conversation(q) {
   </section>`;
 }
 
-function customerFile(c) {
+function customerFile(c, conv) {
+  const item = state.flm[conv];
   const idState = state.identity;
   const ident = idState === 'verified'
     ? `<div class="ident"><span class="badge success">${icon('shieldCheck', 16)}${t('case.identity.otp_verified')}</span></div>`
@@ -229,7 +244,7 @@ function customerFile(c) {
   <div class="scroll">
     <div class="file-sec">
       <div class="diag" role="status"><div class="hd">${icon('alert', 16)}<span>${c.diag ? t(`case.diagnosis.${c.diag.key}`, c.diag) : t('case.diagnosis.paidNotActive', { time: c.diagTime })}</span></div>
-        <div class="file-actions"><button class="btn secondary sm" data-act="escalate">${icon('arrowUpLeft', 16)}${t('case.escalate')}</button>
+        <div class="file-actions">${item ? `<span class="badge ${FLM_TONE[item.status]}">${icon('link', 16)}${t('flm.escalatedAs', { id: item.id ?? flmLabel(item.status) })}</span>` : `<button class="btn secondary sm" data-act="escalate">${icon('arrowUpLeft', 16)}${t('case.escalate')}</button>`}
         <button class="btn ghost sm" data-act="guide">${t('case.guide')}</button></div></div>
     </div>
     <div class="file-sec">
@@ -247,8 +262,9 @@ function customerFile(c) {
       <div>${c.txns.map((x) => `<div class="txn"><span>${x.label}<br><small class="num">${x.at}</small></span><span class="num">${x.amount}<br><span class="badge success">${t(`case.txn.${x.status}`)}</span></span></div>`).join('')}</div>
     </div>
     <div class="file-sec"><h3>${icon('tv', 16)}${t('case.devices')}</h3><p class="sec" style="margin:0">${c.devices.join('<br>')}</p></div>
-    <div class="file-sec"><h3>${icon('ticket', 16)}${t('case.tickets')}</h3>
-      ${c.tickets.length ? c.tickets.map((x) => `<div class="ident"><span class="num">${x.id} · ${esc(x.title)}</span><span class="badge success">${t(`flm.status.${x.status}`)}</span></div>`).join('') : '<p class="hint" style="margin:0">—</p>'}</div>
+    <div class="file-sec" aria-live="polite"><h3>${icon('ticket', 16)}${t('case.tickets')}</h3>
+      ${item ? flmItem(item) : ''}
+      ${c.tickets.length ? c.tickets.map((x) => `<div class="ident"><span class="num">${x.id} · ${esc(x.title)}</span>${flmBadge(x.status)}</div>`).join('') : item ? '' : '<p class="hint" style="margin:0">—</p>'}</div>
     <div class="file-sec"><h3>${icon('history', 16)}${t('case.history')}</h3>
       ${c.history.map((x) => `<div class="ident"><span class="num">${x.at}</span>${cat(x.cat)}<span class="badge">${t(`outcome.${x.outcome}`)}</span></div>`).join('')}</div>
   </div>`;
@@ -264,15 +280,98 @@ function dialog(id, title, body, foot, cls = '') {
   d.showModal();
   return d;
 }
+/* ---------------- Flamingo (SCR-14, FR-FLM-01..07) ---------------- */
+function flmHeaderBadge(conv) {
+  const x = state.flm[conv];
+  if (!x) return '';
+  return `<span class="badge ${FLM_TONE[x.status]}">${icon('link', 16)}<span class="num">${x.id ?? ''}</span> ${flmLabel(x.status)}${x.linked ? ` · ${t('flm.sharedIssue', { n: x.count })}` : ''}</span>`;
+}
+function flmItem(x) {
+  const queued = x.status === 'pending_send' && x.queued;
+  return `<div class="flm-item${x.changed ? ' changed' : ''}">
+    <div class="flm-top"><span class="num">${x.id ?? '—'}</span>${flmBadge(x.status)}</div>
+    <p>${esc(x.title)}</p>
+    ${x.linked ? `<span class="hint">${icon('link', 16)} ${t('flm.sharedIssue', { n: x.count })}</span>` : ''}
+    ${queued ? `<span class="hint warn">${icon('alertCircle', 16)} ${t('flm.retrying')}</span>` : ''}
+    <span class="hint">${t('flm.customerSees', { status: t(`flm.customerStatus.${FLM_CUSTOMER[x.status]}`) })} · <span class="num">${t('flm.updatedAt', { time: x.at })}</span></span>
+  </div>`;
+}
+function addSys(conv, text) {
+  // Only the chat thread has a timeline in the prototype; the call keeps its transcript clean.
+  if (conv === 'CNV-20481') D.THREAD.push({ kind: 'sys', text: `${text} · ${clock()}` });
+}
+function setFlm(conv, patch) {
+  const prev = state.flm[conv] ?? {};
+  const next = { ...prev, ...patch, at: clock(), changed: prev.status !== undefined && prev.status !== patch.status };
+  state.flm = { ...state.flm, [conv]: next };
+  render();
+  // Highlight a status change once; later re-renders must not replay it.
+  if (next.changed) setTimeout(() => { if (state.flm[conv] === next) state.flm = { ...state.flm, [conv]: { ...next, changed: false } }; }, 1600);
+}
+function nextFlmConv() {
+  return Object.keys(state.flm).find((k) => { const x = state.flm[k]; return x.id && FLM_FLOW.indexOf(x.status) < FLM_FLOW.length - 1 && x.status !== 'pending_send'; });
+}
+// Simulated Flamingo webhook → ticket.updated (FR-FLM-05). Real product: Socket.IO event within 60 s.
+function flmWebhook(conv, status) {
+  const x = state.flm[conv];
+  if (!x?.id || x.status === status) return;
+  setFlm(conv, { status });
+  addSys(conv, t('flm.statusChanged', { id: x.id, status: flmLabel(status) }));
+  render();
+  toast(t('flm.statusChanged', { id: x.id, status: flmLabel(status) }));
+}
+function flmDeliver(conv, { afterOutage = false } = {}) {
+  const e = D.ESC[conv];
+  setFlm(conv, { id: e.nextId, status: 'submitted', queued: false });
+  addSys(conv, t('flm.sysEscalated', { id: e.nextId, dest: t(`flm.dest.${state.flm[conv].dest}`) }));
+  render();
+  toast(t(afterOutage ? 'flm.delivered' : 'flm.sent', { id: e.nextId }));
+  setTimeout(() => { if (state.flm[conv]?.status === 'submitted') flmWebhook(conv, 'in_review'); }, 8000);
+}
+function flmSend(conv, dest, title) {
+  if (state.flmDown) {
+    // Outbox (FR-FLM-06): kept as pending, retried 5 times with backoff, then reconciled nightly.
+    setFlm(conv, { id: null, status: 'pending_send', dest, title, queued: true });
+    addSys(conv, t('flm.sysQueued'));
+    render();
+    toast(t('flm.queued'));
+    return;
+  }
+  setFlm(conv, { id: null, status: 'pending_send', dest, title });
+  setTimeout(() => flmDeliver(conv), 900);
+}
+function flmRetryQueued() {
+  Object.keys(state.flm).filter((k) => state.flm[k].queued)
+    .forEach((k, i) => setTimeout(() => flmDeliver(k, { afterOutage: true }), 1200 + i * 400));
+}
 function escalateDialog() {
-  const fields = `
-    <section class="diag ok" style="background:var(--color-accent-subtle)"><div class="hd" style="color:var(--color-accent-text)">${icon('link', 16)}${t('flm.similar')}</div>
-      <p><span class="num">${D.SIMILAR.id}</span> · ${D.SIMILAR.title} · <span class="num">${fa(D.SIMILAR.count)}</span></p>
-      <div><button type="button" class="btn secondary sm" data-act="linkSimilar">${t('flm.linkExisting')}</button></div></section>
-    <div class="field"><label for="dst">${t('flm.destination')}</label><select class="select" id="dst"><option>${t('category.C2')} · Payments</option></select></div>
-    <div class="field"><label for="ftx">${t('wrapup.summary')}</label><input class="input" id="ftx" value="${D.SAMPLE.flmSummary}"></div>
-    <div class="field"><span class="lbl">${t('flm.whatIsSent')}</span><p class="hint" style="margin:0">${icon('lock', 16)} ${t('flm.notSent')}</p></div>`;
-  dialog('dlg-flm', t('flm.title'), fields, `<button class="btn primary" value="send">${t('flm.submit')}</button><button class="btn ghost" value="cancel">${t('common.cancel')}</button>`);
+  const conv = state.conv;
+  const e = D.ESC[conv];
+  if (!e || state.flm[conv]) return;
+  const srcKey = { file: 'flm.fromFile', conversation: 'flm.fromConversation' };
+  const fieldHtml = (f) => `<div class="field"><label for="ff-${f.key}">${t(`flm.fields.${f.key}`)}${f.required ? ' *' : ''}${srcKey[f.src] ? `<span class="src-chip">${icon(f.src === 'file' ? 'receipt' : 'chat', 16)}${t(srcKey[f.src])}</span>` : ''}</label>
+      <input class="input num" id="ff-${f.key}" value="${esc(f.value)}" ${f.required ? 'required aria-required="true"' : ''} aria-describedby="fe-${f.key}">
+      <span class="err" hidden id="fe-${f.key}">${icon('alertCircle', 16)}${t('flm.fieldRequired')}</span></div>`;
+  const body = `
+    ${e.similar ? `<section class="diag ok" style="background:var(--color-accent-subtle)"><div class="hd" style="color:var(--color-accent-text)">${icon('link', 16)}${t('flm.similar')}</div>
+      <p><span class="num">${D.SIMILAR.id}</span> · ${D.SIMILAR.title} · <span class="num">${t('flm.sharedIssue', { n: D.SIMILAR.count })}</span></p>
+      <div><button type="button" class="btn secondary sm" data-act="linkSimilar">${t('flm.linkExisting')}</button></div></section>` : ''}
+    <div class="field"><label for="dst">${t('flm.destination')}</label><select class="select" id="dst">${['finance', 'backend', 'content'].map((k) => `<option value="${k}" ${k === e.dest ? 'selected' : ''}>${t(`flm.dest.${k}`)}${k === e.dest ? ` · ${t('flm.suggested')}` : ''}</option>`).join('')}</select></div>
+    <fieldset class="flm-fields"><legend class="lbl">${t('flm.requiredFields', { category: t(`category.${e.cat}`) })}</legend>${e.fields.map(fieldHtml).join('')}</fieldset>
+    <div class="field"><label for="ftx">${t('wrapup.summary')}</label><input class="input" id="ftx" maxlength="500" value="${esc(e.summary)}"></div>
+    <div class="field"><span class="lbl">${t('flm.whatIsSent')}</span><p class="hint" style="margin:0">${t('flm.sentItems')}</p><p class="hint" style="margin:0">${icon('lock', 16)} ${t('flm.notSent')}</p></div>`;
+  const d = dialog('dlg-flm', t('flm.title'), body, `<button class="btn primary" value="send">${t('flm.submit')}</button><button class="btn ghost" value="cancel">${t('common.cancel')}</button>`);
+  $$('input[required]', d).forEach((i) => i.addEventListener('input', () => { if (i.value.trim()) { i.removeAttribute('aria-invalid'); $(`#fe-${i.id.slice(3)}`, d).hidden = true; } }));
+  $('form', d).noValidate = true;
+  $('form', d).addEventListener('submit', (ev) => {
+    if (ev.submitter?.value !== 'send') return;
+    const empty = $$('input[required]', d).filter((i) => !i.value.trim());
+    empty.forEach((i) => { i.setAttribute('aria-invalid', 'true'); $(`#fe-${i.id.slice(3)}`, d).hidden = false; });
+    if (empty.length) { ev.preventDefault(); empty[0].focus(); return; }
+    if (d.dataset.sent) { ev.preventDefault(); return; } // Idempotency: a second click never creates a second item.
+    d.dataset.sent = '1';
+    flmSend(conv, $('#dst', d).value, $('#ftx', d).value.trim());
+  });
 }
 function wrapupDialog() {
   const outcomes = ['resolved', 'escalated', 'follow_up', 'no_answer', 'spam'];
@@ -280,7 +379,7 @@ function wrapupDialog() {
     <div class="field"><label for="w-cat">${t('category.label')}</label><select class="select" id="w-cat"><option value="">—</option>${['C1', 'C2', 'B1', 'B3', 'B4', 'TV', 'F2', 'UNK'].map((c) => `<option value="${c}">${t(`category.${c}`)}</option>`).join('')}</select>
       ${state.aiOn ? `<div><button type="button" class="chip ai-chip" data-apply-cat="C2">${icon('sparkle', 16)}${t('ai.suggestedCategory', { cat: t('category.C2') })} · ${t('ai.apply')}</button></div>` : ''}
       <span class="err" hidden id="w-err">${icon('alertCircle', 16)}${t('wrapup.categoryRequired')}</span></div>
-    <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="lbl">${t('outcome.label')}</legend><div class="seg">${outcomes.map((o, i) => `<button type="button" data-out="${o}" aria-pressed="${i === 0}">${t(`outcome.${o}`)}</button>`).join('')}</div></fieldset>
+    <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="lbl">${t('outcome.label')}</legend><div class="seg">${outcomes.map((o, i) => `<button type="button" data-out="${o}" aria-pressed="${state.flm[state.conv] ? o === 'escalated' : i === 0}">${t(`outcome.${o}`)}</button>`).join('')}</div></fieldset>
     <div class="field"><label for="w-sum">${t('wrapup.summary')}</label><input class="input" id="w-sum" maxlength="140"><span class="hint">${t('wrapup.summaryHint')}</span></div>`;
   const d = dialog('dlg-wrap', t('wrapup.title'), body, `<button class="btn primary" value="ok">${t('wrapup.submit')}</button><button class="btn ghost" value="cancel">${t('common.cancel')}</button>`);
   $$('[data-out]', d).forEach((b) => b.addEventListener('click', () => $$('[data-out]', d).forEach((x) => x.setAttribute('aria-pressed', x === b))));
@@ -365,7 +464,7 @@ function callConversation() {
   return `<section class="conv" aria-label="${esc(c.name)}">
     <div class="cv-h">
       <div class="who"><b>${esc(c.name)}</b><span class="muted num">${c.id} · ${t('channel.call')} · <bdi dir="ltr">${c.phone}</bdi></span></div>
-      ${cat(c.cat)}
+      ${cat(c.cat)}${flmHeaderBadge(c.id)}
       ${live ? `<span class="badge live-b"><span class="live-dot"></span>${t('call.live')} · <span class="num" id="tmr2">${elapsed()}</span></span>` : `<span class="badge warning">${t('call.acw')}</span>`}
       <div class="ph-sp"></div>
       <button class="btn ghost sm" data-act="txToggle" aria-pressed="${state.txHidden}">${icon(state.txHidden ? 'eye' : 'eyeOff', 16)}${t(state.txHidden ? 'call.showTranscript' : 'call.hideTranscript')}</button>
@@ -391,7 +490,7 @@ function acwForm() {
     <div class="acw-h"><h3 id="acw-h">${t('call.acw')}</h3><span class="hint">${t('call.acwHint')}</span></div>
     <div class="acw-g">
       <div class="field"><label for="a-cat">${t('category.label')} ${src('assistant')}</label><select class="select" id="a-cat">${cats.map((x) => `<option value="${x}" ${x === D.CALL.cat ? 'selected' : ''}>${t(`category.${x}`)}</option>`).join('')}</select></div>
-      <div class="field"><span class="lbl">${t('outcome.label')}</span><div class="seg">${outcomes.map((o, i) => `<button type="button" data-out="${o}" aria-pressed="${i === 0}">${t(`outcome.${o}`)}</button>`).join('')}</div></div>
+      <div class="field"><span class="lbl">${t('outcome.label')}</span><div class="seg">${outcomes.map((o, i) => `<button type="button" data-out="${o}" aria-pressed="${state.flm[D.CALL.id] ? o === 'escalated' : i === 0}">${t(`outcome.${o}`)}</button>`).join('')}</div></div>
       <div class="field"><label for="a-txn">${t('call.txnLabel')} ${src('system')}</label><select class="select" id="a-txn"><option value="">${t('call.txnNone')}</option>${D.CALLER.txns.map((x) => `<option>${x.label} · ${x.at}</option>`).join('')}</select></div>
       <div class="field wide"><label for="a-sum">${t('wrapup.summary')} ${src('assistant')}</label><input class="input" id="a-sum" maxlength="140" value="${D.SAMPLE.acwSummary}"><span class="hint">${t('wrapup.summaryHint')}</span></div>
     </div>
@@ -474,8 +573,8 @@ function leadView() {
           <p class="hint" style="margin:0">${t('lead.vsAverage')}</p>
           ${D.VOLUME.map((v) => `<div class="vol-row"><span>${cat(v.cat)}</span><span class="vol-bar" role="img" aria-label="${t(`category.${v.cat}`)}: ${fa(v.n)} / ${fa(v.avg)}"><i style="--c: var(--color-category-${v.cat}); width:${(v.n / max) * 100}%"></i><s style="inset-inline-start:${(v.avg / max) * 100}%"></s></span><span class="num ${v.n >= v.avg * 2 ? 'sev-danger' : ''}" style="${v.n >= v.avg * 2 ? 'color:var(--color-status-danger);font-weight:700' : ''}">${fa(v.n)}</span></div>`).join('')}
         </div>
-        <h2>${t('lead.flamingoHealth')}</h2>
-        <div class="panel"><dl class="kv" style="padding:var(--space-4)"><dt>${t('flm.status.pendingSend')}</dt><dd class="num" style="color:var(--color-status-warning)">${fa(2)}</dd><dt>${t('flm.status.submitted')}</dt><dd class="num">${fa(17)}</dd><dt>${t('flm.status.needsInfo')}</dt><dd class="num">${fa(1)}</dd></dl></div>
+        <div class="flm-health-h"><h2>${t('lead.flamingoHealth')}</h2><span class="badge ${state.flmDown ? 'danger' : 'success'}"><span class="dot"></span>${t(state.flmDown ? 'flm.down' : 'flm.up')}</span><div class="ph-sp"></div><button class="btn secondary sm" data-act="flmRetry">${t('flm.retry')}</button></div>
+        <div class="panel"><dl class="kv" style="padding:var(--space-4)"><dt>${t('flm.status.pendingSend')}</dt><dd class="num" style="color:var(--color-status-warning)">${fa(2 + Object.values(state.flm).filter((x) => x.status === 'pending_send').length)}</dd><dt>${t('flm.status.submitted')}</dt><dd class="num">${fa(17)}</dd><dt>${t('flm.status.needsInfo')}</dt><dd class="num">${fa(1)}</dd></dl></div>
       </section>
     </div>
   </div>`;
@@ -613,7 +712,17 @@ const ACTIONS = {
   sendOtp: () => { state.identity = 'sent'; render(); $('#otp')?.focus(); },
   followup: () => toast(t('conv.followUp')),
   convMenu: (el) => menu(el, [[t('conv.transfer'), 'forward', () => {}], [t('conv.call'), 'phone', () => {}], [t('conv.kbGap'), 'book', () => toast(t('conv.kbGap'))], [t('conv.block'), 'lock', () => {}, 'danger']]),
-  linkSimilar: () => { document.getElementById('dlg-flm')?.close(); toast(`${t('flm.status.submitted')} · ${D.SIMILAR.id}`); },
+  linkSimilar: () => {
+    const conv = state.conv;
+    document.getElementById('dlg-flm')?.close();
+    setFlm(conv, { id: D.SIMILAR.id, status: 'in_review', linked: true, count: D.SIMILAR.count + 1, title: D.SIMILAR.title });
+    addSys(conv, t('flm.sysLinked', { id: D.SIMILAR.id }));
+    render();
+    toast(t('flm.linked', { id: D.SIMILAR.id }));
+  },
+  flmToggle: () => { state.flmDown = !state.flmDown; render(); if (!state.flmDown) flmRetryQueued(); },
+  flmRetry: () => { if (state.flmDown) { toast(t('flm.queued')); return; } flmRetryQueued(); },
+  flmNext: () => { const k = nextFlmConv(); if (!k) return; const x = state.flm[k]; flmWebhook(k, FLM_FLOW[FLM_FLOW.indexOf(x.status) + 1]); },
   ring: () => setCall('ringing'), answer: () => setCall('active'), decline: () => setCall(null),
   hangup: () => setCall('acw'),
   goToCall: () => { state.conv = D.CALL.id; state.route = '#/work'; history.replaceState(null, '', '#/work'); render(); },
@@ -699,12 +808,16 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('hashchange', () => { state.route = location.hash || '#/work'; render(); $('#main')?.focus(); });
 
 function render() {
-  const keep = document.activeElement?.dataset?.act;
+  const ae = document.activeElement;
+  const keep = ae?.dataset?.act;
+  const keepId = !keep && ae?.id && ae.closest('#app') ? ae.id : null;
+  const sel = keepId && 'selectionStart' in ae ? [ae.selectionStart, ae.selectionEnd] : null;
   $('#app').innerHTML = shell();
   document.body.classList.toggle('has-dock', state.call === 'active' || state.call === 'acw');
   bind();
   const th = $('.thread'); if (th) th.scrollTop = th.scrollHeight;
   if (keep) $(`[data-act="${keep}"]`)?.focus();
+  if (keepId) { const el = document.getElementById(keepId); el?.focus(); if (sel && el?.setSelectionRange) el.setSelectionRange(...sel); }
 }
 
 async function boot() {

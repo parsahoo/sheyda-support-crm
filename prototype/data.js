@@ -3,6 +3,8 @@
 export const PROTO = {
   ringTool: 'پروتوتایپ · زنگ آزمایشی',
   otpHint: 'کد آزمایشی: ۱۲۳۴۵',
+  flmDown: 'قطعی فلامینگو',
+  flmNext: 'وبهوک: وضعیت بعدی',
 };
 
 export const ME = { name: 'سارا رحیمی', initial: 'س', status: 'available' };
@@ -41,6 +43,30 @@ export const CUSTOMER = {
 };
 
 export const SIMILAR = { id: 'FLM-1031', title: 'پرداخت موفق · اشتراک فعال نشد · درگاه بانک', count: 14 };
+
+// Escalation context per conversation (FR-FLM-02). Required keys and destination follow contracts/category-fields.json.
+// src: where the prefilled value came from (file = customer file, conversation = chat thread, agent = typed by the agent).
+export const ESC = {
+  'CNV-20481': {
+    cat: 'C2', dest: 'finance', similar: true, nextId: 'FLM-1044',
+    summary: 'پرداخت موفق ۱۰:۰۲ · اشتراک فعال نشد · درگاه بانک',
+    fields: [
+      { key: 'trackingCode', value: '۸۴۷۲۱۰۳۹۵۶۲۱', src: 'conversation', required: true },
+      { key: 'gateway', value: 'سامان', src: 'file', required: true },
+      { key: 'amountToman', value: '۲۴۹٬۰۰۰', src: 'file', required: true },
+      { key: 'paidAt', value: 'امروز ۱۰:۰۲', src: 'file', required: true },
+    ],
+  },
+  'CNV-20490': {
+    cat: 'C1', dest: 'backend', similar: false, nextId: 'FLM-1045',
+    summary: 'ورود با کد روی تلویزیون ال‌جی سه بار ناموفق · پیام «کد نامعتبر»',
+    fields: [
+      { key: 'deviceModel', value: 'LG webOS 6.0', src: 'file', required: true },
+      { key: 'appVersion', value: '۵.۷.۲', src: 'file', required: false },
+      { key: 'errorCode', value: '', src: 'agent', required: false },
+    ],
+  },
+};
 
 export const MACROS = [
   { key: '#پرداخت-موفق', text: 'پرداخت شما موفق ثبت شده و اشتراک تا چند دقیقهٔ دیگر فعال می‌شود.' },

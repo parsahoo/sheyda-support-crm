@@ -409,6 +409,49 @@
       "fixed": "اصلاح شد",
       "released": "منتشر شد",
       "rejected": "رد شد"
+    },
+    "suggested": "پیشنهادی",
+    "dest": {
+      "finance": "تیم مالی",
+      "backend": "تیم بک‌اند",
+      "content": "تیم محتوا"
+    },
+    "fields": {
+      "trackingCode": "کد پیگیری",
+      "gateway": "درگاه",
+      "amountToman": "مبلغ (تومان)",
+      "paidAt": "زمان پرداخت",
+      "isp": "اینترنت (ISP)",
+      "giftCode": "کد هدیه",
+      "deviceModel": "مدل دستگاه",
+      "appVersion": "نسخهٔ اپ",
+      "errorCode": "کد خطا",
+      "contentTitle": "عنوان محتوا"
+    },
+    "requiredFields": "فیلدهای لازم برای {{category}}",
+    "fromFile": "از پرونده",
+    "fromConversation": "از گفتگو",
+    "fieldRequired": "این فیلد لازم است.",
+    "sentItems": "دسته، فیلدهای بالا، خلاصه و شناسهٔ رمزشدهٔ مشتری.",
+    "sent": "ارجاع ثبت شد · {{id}}",
+    "linked": "به مشکل مشترک {{id}} وصل شد",
+    "sharedIssue": "مشکل مشترک · {{n}} مشتری",
+    "escalatedAs": "ارجاع شد · {{id}}",
+    "customerSees": "مشتری می‌بیند: {{status}}",
+    "updatedAt": "به‌روز شد {{time}}",
+    "statusChanged": "وضعیت {{id}}: {{status}}",
+    "sysEscalated": "ارجاع به فلامینگو · {{id}} · {{dest}}",
+    "sysQueued": "ارجاع در صف ارسال ماند · فلامینگو در دسترس نیست",
+    "sysLinked": "وصل به مشکل مشترک {{id}}",
+    "retrying": "فلامینگو در دسترس نیست. تا ۵ بار خودکار دوباره فرستاده می‌شود.",
+    "delivered": "فلامینگو برگشت. ارجاع فرستاده شد · {{id}}",
+    "down": "در دسترس نیست",
+    "up": "در دسترس",
+    "retry": "تلاش دوباره",
+    "customerStatus": {
+      "registered": "ثبت شد",
+      "inProgress": "در حال بررسی",
+      "resolved": "حل شد"
     }
   },
   "macro": {
