@@ -22,12 +22,25 @@
   .open a:focus-visible, li a:focus-visible { outline: 3px solid var(--color-accent-text); outline-offset: 2px; }
   .open b { font-size: var(--font-size-lg); }
   .open span { font-size: var(--font-size-sm); opacity: 0.85; }
-  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-border-subtle); }
-  li a { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border-subtle); color: var(--color-text-primary); text-decoration: none; }
-  li a:hover { color: var(--color-accent-text); }
-  li small { color: var(--color-text-muted); font-size: var(--font-size-sm); direction: ltr; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-12); row-gap: var(--space-8); }
-  @media (max-width: 720px) { .open, .cols { grid-template-columns: 1fr; } main { padding: var(--space-8) var(--space-4); } h1 { font-size: var(--font-size-displaySm); line-height: var(--font-size-displaySm-lh); } }
+  .start { display: grid; gap: var(--space-1); padding: var(--space-8) var(--space-6); border-radius: var(--radius-lg); background: var(--color-hc-heroField); color: var(--color-text-onAccent); text-decoration: none; }
+  .start .k { font-size: var(--font-size-sm); font-weight: 700; opacity: 0.85; }
+  .start b { font-size: var(--font-size-xl); line-height: var(--font-size-xl-lh); }
+  .start span:last-child { opacity: 0.9; }
+  .start:focus-visible { outline: 3px solid var(--color-accent-text); outline-offset: 3px; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: var(--space-2); }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; column-gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border-subtle); }
+  .steps li::before { content: counter(s, persian); grid-row: span 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--color-accent-subtle); color: var(--color-accent-text); font-weight: 800; font-size: var(--font-size-lg); }
+  .steps b { font-size: var(--font-size-md); }
+  .steps span { color: var(--color-text-secondary); }
+  code { font-size: 0.9em; direction: ltr; unicode-bidi: isolate; }
+  .docs { margin: 0; display: grid; border-top: 1px solid var(--color-border-subtle); }
+  .docs > div { display: grid; grid-template-columns: 200px 1fr; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border-subtle); }
+  .docs dt a { font-weight: 700; color: var(--color-accent-text); text-decoration: none; }
+  .docs dt a:hover { text-decoration: underline; }
+  .docs dt a:focus-visible { outline: 3px solid var(--color-accent-text); outline-offset: 2px; }
+  .docs dd { margin: 0; color: var(--color-text-secondary); }
+  .docs dd b { color: var(--color-text-primary); }
+  @media (max-width: 720px) { .open, .docs > div { grid-template-columns: 1fr; } .docs > div { gap: var(--space-1); } main { padding: var(--space-8) var(--space-4); } h1 { font-size: var(--font-size-displaySm); line-height: var(--font-size-displaySm-lh); } }
 </style>
 </head>
 <body>
@@ -37,54 +50,51 @@
     <p>بستهٔ تحویل به تیم فنی: پروتوتایپ، سندها، قراردادهای API و برنامهٔ ساخت.</p>
   </header>
 
+  <a class="start" data-doc href="GUIDE.md">
+    <span class="k">از اینجا شروع کنید</span>
+    <b>راهنمای قدم‌به‌قدم تیم فنی</b>
+    <span>چه چیزی را کی بخوانید، هر تسک را چطور جلو ببرید، هر اسپرینت و هر نسخه کی تمام است.</span>
+  </a>
+
   <section aria-labelledby="h-open">
     <h2 id="h-open">پروتوتایپ</h2>
     <div class="open">
-      <a href="prototype/"><b>پنل کارمندان</b><span>میز کار، تیم زنده، مشتری‌ها، پایگاه دانش، تنظیمات · تم تیره</span></a>
-      <a href="prototype/help.html"><b>مرکز راهنما</b><span>صفحهٔ عمومی مشتری، جواب‌ها، دستیار چت · تم روشن</span></a>
+      <a href="prototype/"><b>پنل کارمندان</b><span>میز کار، نمای تماس، تیم زنده، مشتری‌ها، پایگاه دانش، تنظیمات</span></a>
+      <a href="prototype/help.html"><b>مرکز راهنما</b><span>صفحهٔ عمومی مشتری، جواب‌ها، دستیار چت</span></a>
     </div>
   </section>
 
-  <div class="cols">
-    <section aria-labelledby="h-start">
-      <h2 id="h-start">از اینجا شروع کنید</h2>
-      <ul>
-        <li><a data-doc href="README.md">راهنمای بسته<small>README.md</small></a></li>
-        <li><a data-doc href="CLAUDE.md">قواعد پیاده‌سازی<small>CLAUDE.md</small></a></li>
-        <li><a data-doc href="IMPLEMENTATION_PLAN.md">برنامهٔ اسپرینت‌ها<small>IMPLEMENTATION_PLAN.md</small></a></li>
-        <li><a data-doc href="DECISIONS.md">تصمیم‌ها<small>DECISIONS.md</small></a></li>
-        <li><a data-doc href="docs/PRODUCT_SPEC.md">سند کامل یک‌جا<small>PRODUCT_SPEC.md</small></a></li>
-      </ul>
-    </section>
-    <section aria-labelledby="h-spec">
-      <h2 id="h-spec">سندها</h2>
-      <ul>
-        <li><a data-doc href="docs/specs/01-prd.md">PRD<small>01-prd.md</small></a></li>
-        <li><a data-doc href="docs/specs/02-flows.md">فلوها<small>02-flows.md</small></a></li>
-        <li><a data-doc href="docs/specs/03-screens/SCR-02-workspace.md">مشخصات صفحه‌ها<small>03-screens/</small></a></li>
-        <li><a data-doc href="docs/specs/04-design-system.md">سیستم طراحی<small>04-design-system.md</small></a></li>
-        <li><a data-doc href="docs/specs/05-backlog.md">بک‌لاگ<small>05-backlog.md</small></a></li>
-        <li><a data-doc href="docs/specs/07-open-questions-and-decisions.md">سؤال‌های باز<small>07-open-questions</small></a></li>
-      </ul>
-    </section>
-    <section aria-labelledby="h-api">
-      <h2 id="h-api">قراردادها</h2>
-      <ul>
-        <li><a data-doc href="contracts/openapi.yaml">API<small>openapi.yaml</small></a></li>
-        <li><a data-doc href="contracts/schema.prisma">مدل داده<small>schema.prisma</small></a></li>
-        <li><a data-doc href="contracts/events.md">رویدادهای زنده<small>events.md</small></a></li>
-        <li><a data-doc href="contracts/ai-provider.ts">رابط هوش مصنوعی<small>ai-provider.ts</small></a></li>
-      </ul>
-    </section>
-    <section aria-labelledby="h-data">
-      <h2 id="h-data">داده و توکن</h2>
-      <ul>
-        <li><a data-doc href="docs/backlog.csv">بک‌لاگ برای ورود به ابزار تسک<small>backlog.csv</small></a></li>
-        <li><a data-doc href="design-tokens/tokens.json">توکن‌های طراحی<small>tokens.json</small></a></li>
-        <li><a data-doc href="locales/fa.json">متن‌های رابط<small>fa.json</small></a></li>
-      </ul>
-    </section>
-  </div>
+  <section aria-labelledby="h-steps">
+    <h2 id="h-steps">مسیر کار در پنج قدم</h2>
+    <ol class="steps">
+      <li><b>پروتوتایپ را کار کنید</b><span>۲۰ دقیقه. پاسخ به چت با پیشنهاد دستیار، ارجاع به فلامینگو، زنگ آزمایشی و نمای تماس.</span></li>
+      <li><b>پنج سند پایه را بخوانید</b><span>CLAUDE.md ← DECISIONS ← PRD ← فلوها ← برنامهٔ پیاده‌سازی. حدود ۳ ساعت.</span></li>
+      <li><b>پایه را بسازید (اسپرینت ۱)</b><span>مونوریپو، UI از توکن‌ها، ورود، دسترسی، لاگ ممیزی، دیتابیس از <code>schema.prisma</code>.</span></li>
+      <li><b>هر تسک در ۷ مرحله</b><span>پیدا کردن ← فهمیدن FR ← دیدن صفحه ← تست اول ← کد ← چک‌لیست «انجام شد» ← ثبت.</span></li>
+      <li><b>هر اسپرینت با شرط خروج بسته می‌شود</b><span>ن۱ تا ۳۰ بهمن، پایلوت و ن۲ در اسفند، ن۳ تا ۲۴ اردیبهشت.</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-docs">
+    <h2 id="h-docs">سندها: هر کدام چیست و چرا اینجاست</h2>
+    <dl class="docs">
+      <div><dt><a data-doc href="CLAUDE.md">CLAUDE.md</a></dt><dd><b>قاعده‌های سخت پیاده‌سازی.</b> تا هر توسعه‌دهنده یا ایجنت AI یک‌جور کد بنویسد؛ هر PR با این‌ها سنجیده می‌شود.</dd></div>
+      <div><dt><a data-doc href="DECISIONS.md">DECISIONS.md</a></dt><dd><b>تصمیم‌های گرفته‌شده.</b> وقتی دو سند با هم نمی‌خوانند، این برنده است.</dd></div>
+      <div><dt><a data-doc href="IMPLEMENTATION_PLAN.md">برنامهٔ پیاده‌سازی</a></dt><dd><b>تسک‌ها به ترتیب، ۱۰ اسپرینت.</b> تا ترتیب ساخت و شرط خروج هر اسپرینت روشن باشد.</dd></div>
+      <div><dt><a data-doc href="docs/specs/01-prd.md">PRD</a></dt><dd><b>چه می‌سازیم و کی درست است.</b> نیازها با معیار پذیرش، نقش‌ها و ماتریس دسترسی، و فهرست «نمی‌سازیم».</dd></div>
+      <div><dt><a data-doc href="docs/specs/02-flows.md">فلوها</a></dt><dd><b>۱۲ مسیر کاربر، قدم به قدم.</b> پایهٔ تست‌های E2E.</dd></div>
+      <div><dt><a data-doc href="docs/specs/03-screens/SCR-02-workspace.md">مشخصات صفحه‌ها</a></dt><dd><b>۱۴ صفحه: اجزا، داده، حالت‌ها، میان‌بر.</b> تا فرانت‌اند حدس نزند.</dd></div>
+      <div><dt><a data-doc href="docs/specs/04-design-system.md">سیستم طراحی</a></dt><dd><b>رنگ، تایپ، فاصله، حرکت.</b> تا ظاهر در همهٔ صفحه‌ها یکدست بماند.</dd></div>
+      <div><dt><a data-doc href="docs/specs/05-backlog.md">بک‌لاگ</a></dt><dd><b>اپیک، داستان، تسک، تخمین، تعریف «انجام شد».</b> پیوند هر تسک به نیازش.</dd></div>
+      <div><dt><a data-doc href="docs/specs/06-traceability.md">ردیابی</a></dt><dd><b>نیاز ← تسک ← صفحه ← تست.</b> تا هیچ نیازی بی‌تست نماند.</dd></div>
+      <div><dt><a data-doc href="docs/specs/07-open-questions-and-decisions.md">سؤال‌های باز</a></dt><dd><b>صاحب، مهلت، تصمیم پیش‌فرض.</b> تا کار منتظر جواب نماند.</dd></div>
+      <div><dt><a data-doc href="docs/specs/08-glossary.md">واژه‌نامه</a></dt><dd><b>واژهٔ رابط و نام در کد.</b> تا یک چیز دو اسم نداشته باشد.</dd></div>
+      <div><dt><a data-doc href="contracts/openapi.yaml">contracts/</a></dt><dd><b>API، مدل داده، رویدادهای زنده، رابط AI.</b> قرارداد مشترک فرانت و بک.</dd></div>
+      <div><dt><a data-doc href="design-tokens/tokens.json">توکن‌ها و متن‌ها</a></dt><dd><b>tokens.json و fa.json.</b> منبع واحد رنگ، اندازه و همهٔ متن‌های رابط.</dd></div>
+      <div><dt><a data-doc href="docs/backlog.csv">backlog.csv</a></dt><dd><b>برای ورود به ابزار تسک.</b> مدیر محصول وارد می‌کند تا شناسه‌ها با سندها یکی بمانند.</dd></div>
+      <div><dt><a data-doc href="docs/PRODUCT_SPEC.md">PRODUCT_SPEC.md</a></dt><dd><b>همهٔ سندها در یک فایل.</b> برای جست‌وجو یا دادن به ایجنت AI.</dd></div>
+    </dl>
+  </section>
 </main>
 <script>
   // On GitHub Pages (<owner>.github.io/<repo>/), open documents in GitHub's rendered view instead of raw text.

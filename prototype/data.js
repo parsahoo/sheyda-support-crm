@@ -48,7 +48,35 @@ export const MACROS = [
   { key: '#کد-پیگیری', text: 'لطفاً کد پیگیری ۱۲ رقمی پرداخت را بفرستید.' },
 ];
 
-export const CALL = { name: 'مهدی رستمی', phone: '۰۹۱۹•••۲۲۰۶', plan: 'سه‌ماهه · فعال تا ۲۰ بهمن', lastCall: '۳ روز پیش · C1 · حل شد', lastTxn: 'موفق · ۲۸ آبان' };
+export const CALL = { id: 'CNV-20490', cat: 'C1', name: 'مهدی رستمی', phone: '۰۹۱۹•••۲۲۰۶', plan: 'سه‌ماهه · فعال تا ۲۰ بهمن', lastCall: '۳ روز پیش · C1 · حل شد', lastTxn: 'موفق · ۲۸ آبان', at: '۱۰:۵۴' };
+
+// Caller's file, opened automatically when the call is answered (screen pop, FR-CALL-01).
+export const CALLER = {
+  id: 'CUS-120577', name: 'مهدی رستمی', phone: '۰۹۱۹•••۲۲۰۶', phone2: '۰۲۱•••۴۴۱۸',
+  plan: 'سه‌ماهه', until: '۲۰ بهمن', source: 'اپ اندروید',
+  diag: { key: 'tvLoginFailed', n: 3, time: '۱۰:۵۰' },
+  txns: [{ label: 'خرید اشتراک سه‌ماهه', amount: '۵۹۹٬۰۰۰ تومان', at: '۲۸ آبان', status: 'success' }],
+  devices: ['تلویزیون ال‌جی · webOS', 'آیفون · نسخهٔ ۵.۷'],
+  tickets: [],
+  history: [{ at: '۳ روز پیش', cat: 'C1', outcome: 'resolved' }],
+};
+
+// Live transcript lines (speech-to-text in the real product, FR-CALL-11). Card numbers arrive already masked (FR-CALL-10).
+export const TRANSCRIPT = [
+  { who: 'agent', at: '۰:۰۲', text: 'سلام، پشتیبانی شیدا، رحیمی هستم. بفرمایید.' },
+  { who: 'customer', at: '۰:۰۶', text: 'سلام. می‌خوام روی تلویزیون ال‌جی وارد بشم، کد رو می‌زنم ولی می‌گه نامعتبره.' },
+  { who: 'agent', at: '۰:۱۴', text: 'متوجه شدم. کدی که روی تلویزیون می‌بینید را کجا وارد می‌کنید؟' },
+  { who: 'customer', at: '۰:۱۹', text: 'از گوشی، توی اپ، قسمت ورود با کد. سه بار زدم.' },
+  { who: 'customer', at: '۰:۲۵', text: 'شمارهٔ کارتم هم ●●●● ●●●● ●●●● ۴۴۱۲ هست اگه لازمه.' },
+  { who: 'agent', at: '۰:۳۱', text: 'نیازی به شمارهٔ کارت نیست. لطفاً اپ تلویزیون را یک بار ببندید و باز کنید تا کد تازه بیاید.' },
+  { who: 'customer', at: '۰:۴۸', text: 'باشه… کد جدید اومد. زدم، وارد شد!' },
+];
+
+// Assistant suggestions (generated from the knowledge base in the real product, FR-AI-01..06).
+export const AI = {
+  'CNV-20481': { src: 'KB-0142', conf: 'high', text: 'نگار جان، پرداخت شما ساعت ۱۰:۰۲ موفق ثبت شده ولی اشتراک خودکار فعال نشده. موضوع را برای فعال‌سازی به تیم پرداخت ارجاع دادم و نتیجه را تا یک ساعت دیگر پیامک می‌کنیم.' },
+  'CNV-20490': { src: 'KB-0176', conf: 'high', after: 4, text: 'کد ورود تلویزیون فقط ۵ دقیقه اعتبار دارد و بعد از ۳ بار اشتباه باطل می‌شود. از مشتری بخواهید اپ تلویزیون را ببندد و باز کند تا کد تازه بسازد، بعد آن را در اپ موبایل، بخش «ورود با کد»، بزند.' },
+};
 
 export const CUSTOMERS = [
   { name: 'نگار احمدی', phone: '۰۹۱۲•••۷۳۰۴', sub: 'inactive', last: 'امروز ۱۰:۳۹', ticket: '—' },

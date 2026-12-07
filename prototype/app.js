@@ -38,6 +38,12 @@ const state = {
   status: 'available',
   call: null,
   callStart: 0,
+  callLines: 0,
+  callDur: '',
+  callNotes: [],
+  txHidden: false,
+  draft: '',
+  ai: {},
   kbFilter: 'all',
   kbSel: 'KB-0142',
   kbRows: D.KB,
@@ -138,15 +144,23 @@ function togglePanel(id) {
 }
 
 /* ---------------- Work (SCR-02) ---------------- */
+function allQueue() {
+  if (!state.call || state.call === 'ringing') return D.QUEUE;
+  const c = D.CALL;
+  return [{ id: c.id, name: c.name, channel: 'call', cat: c.cat, pri: 'normal', wait: 0, preview: c.phone, mine: true, live: true }, ...D.QUEUE];
+}
 function queueRows() {
   const f = state.queueFilter;
-  return D.QUEUE.filter((q) => (f === 'mine' ? q.mine : f === 'unassigned' ? !q.mine : true));
+  return allQueue().filter((q) => (f === 'mine' ? q.mine : f === 'unassigned' ? !q.mine : true));
 }
 function workView() {
-  const q = D.QUEUE.find((x) => x.id === state.conv);
-  const counts = { mine: D.QUEUE.filter((x) => x.mine).length, unassigned: D.QUEUE.filter((x) => !x.mine).length, all: D.QUEUE.length };
+  const all = allQueue();
+  const q = all.find((x) => x.id === state.conv);
+  const isCall = q && q.id === D.CALL.id;
+  const isChat = q && q.id === 'CNV-20481';
+  const counts = { mine: all.filter((x) => x.mine).length, unassigned: all.filter((x) => !x.mine).length, all: all.length };
   const queue = `
-    <div class="pnl-h"><h2>${t('queue.title')}</h2><span class="badge">${fa(D.QUEUE.length)}</span></div>
+    <div class="pnl-h"><h2>${t('queue.title')}</h2><span class="badge">${fa(all.length)}</span></div>
     <div class="q-filters"><div class="chips" role="group" aria-label="${t('queue.title')}">
       ${['mine', 'unassigned', 'all'].map((k) => `<button class="chip" data-qf="${k}" aria-pressed="${state.queueFilter === k}">${t(`queue.filters.${k}`)} <span class="n num">${fa(counts[k])}</span></button>`).join('')}
     </div></div>
@@ -154,7 +168,7 @@ function workView() {
       ${queueRows().map((r) => `<li class="q-row" role="option" tabindex="${r.id === state.conv ? 0 : -1}" data-conv="${r.id}" aria-selected="${r.id === state.conv}">
         <span class="ch" title="${t(`channel.${r.channel}`)}">${icon(CHANNEL_ICON[r.channel], 16)}</span>
         <span class="nm">${esc(r.name)}</span>
-        <span class="tm num ${r.sla === 'breach' ? 'breach' : r.sla === 'near' ? 'near' : ''}">${t('queue.waiting', { time: t('common.minutes', { n: r.wait }) })}</span>
+        ${r.live ? `<span class="tm live-tm"><span class="live-dot"></span>${t(state.call === 'acw' ? 'call.acw' : 'call.live')}</span>` : `<span class="tm num ${r.sla === 'breach' ? 'breach' : r.sla === 'near' ? 'near' : ''}">${t('queue.waiting', { time: t('common.minutes', { n: r.wait }) })}</span>`}
         <span class="pv">${esc(r.preview)}</span>
         <span class="tags">${cat(r.cat)}${r.pri !== 'normal' ? `<span class="badge ${r.pri === 'critical' ? 'danger' : 'warning'}">${t(`priority.${r.pri}`)}</span>` : ''}${r.sla === 'breach' ? `<span class="badge danger">${t('queue.slaBreach')}</span>` : ''}</span>
       </li>`).join('')}
@@ -162,8 +176,8 @@ function workView() {
   return `${header(t('nav.work'), null, `<span class="badge success"><span class="dot"></span>${t(`status.${state.status}`)}</span>`, `${toggleBtn('queue', 'start', t('queue.title'))}${toggleBtn('file', 'end', t('case.title'))}`)}
   <div class="body">
     ${panel('queue', 'start', t('queue.title'), queue)}
-    ${q && q.id === 'CNV-20481' ? conversation(q) : `<section class="conv"><div class="empty">${icon('inbox')}<p>${t('conv.noneSelected')}</p></div></section>`}
-    ${panel('file', 'end', t('case.title'), q && q.id === 'CNV-20481' ? customerFile() : '')}
+    ${isCall ? callConversation() : isChat ? conversation(q) : `<section class="conv"><div class="empty">${icon('inbox')}<p>${t('conv.noneSelected')}</p></div></section>`}
+    ${panel('file', 'end', t('case.title'), isCall ? customerFile(D.CALLER) : isChat ? customerFile(D.CUSTOMER) : '')}
   </div>`;
 }
 
@@ -186,21 +200,21 @@ function conversation(q) {
       <button class="btn primary" data-act="resolve" aria-keyshortcuts="Meta+Enter">${icon('check', 16)}${t('conv.resolve')}</button>
     </div>
     <div class="thread" aria-live="polite">${msgs}</div>
+    ${isNote ? '' : `<div class="ai-slot">${aiSuggestion(q.id)}</div>`}
     <form class="composer${isNote ? ' is-note' : ''}" data-form="composer">
       <div class="tabs" role="tablist">
         <button type="button" class="tab" role="tab" data-mode="reply" aria-selected="${!isNote}">${t('conv.reply')}</button>
         <button type="button" class="tab" role="tab" data-mode="note" aria-selected="${isNote}">${icon('lock', 16)} ${t('conv.note')}</button>
       </div>
       <label class="sr-only" for="cmp">${t(isNote ? 'conv.note' : 'conv.reply')}</label>
-      <textarea id="cmp" placeholder="${isNote ? t('conv.placeholderNote') : t('conv.placeholderReply', { name: q.name })}"></textarea>
+      <textarea id="cmp" placeholder="${isNote ? t('conv.placeholderNote') : t('conv.placeholderReply', { name: q.name })}">${esc(state.draft)}</textarea>
       <div class="cmp-f"><span class="hint">${isNote ? t('conv.noteLabel') : ''}</span><div class="ph-sp"></div>
         <button type="submit" class="btn secondary">${icon('send', 16)}${t('conv.send')}</button></div>
     </form>
   </section>`;
 }
 
-function customerFile() {
-  const c = D.CUSTOMER;
+function customerFile(c) {
   const idState = state.identity;
   const ident = idState === 'verified'
     ? `<div class="ident"><span class="badge success">${icon('shieldCheck', 16)}${t('case.identity.otp_verified')}</span></div>`
@@ -214,7 +228,7 @@ function customerFile() {
     <button class="btn ghost ibtn sm" data-toggle="file" aria-label="${t('common.hidePanel', { name: t('case.title') })}">${icon('x', 16)}</button></div>
   <div class="scroll">
     <div class="file-sec">
-      <div class="diag" role="status"><div class="hd">${icon('alert', 16)}<span>${t('case.diagnosis.paidNotActive', { time: c.diagTime })}</span></div>
+      <div class="diag" role="status"><div class="hd">${icon('alert', 16)}<span>${c.diag ? t(`case.diagnosis.${c.diag.key}`, c.diag) : t('case.diagnosis.paidNotActive', { time: c.diagTime })}</span></div>
         <div class="file-actions"><button class="btn secondary sm" data-act="escalate">${icon('arrowUpLeft', 16)}${t('case.escalate')}</button>
         <button class="btn ghost sm" data-act="guide">${t('case.guide')}</button></div></div>
     </div>
@@ -234,7 +248,7 @@ function customerFile() {
     </div>
     <div class="file-sec"><h3>${icon('tv', 16)}${t('case.devices')}</h3><p class="sec" style="margin:0">${c.devices.join('<br>')}</p></div>
     <div class="file-sec"><h3>${icon('ticket', 16)}${t('case.tickets')}</h3>
-      ${c.tickets.map((x) => `<div class="ident"><span class="num">${x.id} · ${esc(x.title)}</span><span class="badge success">${t(`flm.status.${x.status}`)}</span></div>`).join('')}</div>
+      ${c.tickets.length ? c.tickets.map((x) => `<div class="ident"><span class="num">${x.id} · ${esc(x.title)}</span><span class="badge success">${t(`flm.status.${x.status}`)}</span></div>`).join('') : '<p class="hint" style="margin:0">—</p>'}</div>
     <div class="file-sec"><h3>${icon('history', 16)}${t('case.history')}</h3>
       ${c.history.map((x) => `<div class="ident"><span class="num">${x.at}</span>${cat(x.cat)}<span class="badge">${t(`outcome.${x.outcome}`)}</span></div>`).join('')}</div>
   </div>`;
@@ -263,12 +277,14 @@ function escalateDialog() {
 function wrapupDialog() {
   const outcomes = ['resolved', 'escalated', 'follow_up', 'no_answer', 'spam'];
   const body = `
-    <div class="field"><label for="w-cat">${t('category.label')}</label><select class="select" id="w-cat"><option value="">—</option>${['C1', 'C2', 'B1', 'B3', 'B4', 'TV', 'F2', 'UNK'].map((c) => `<option value="${c}" ${c === 'C2' ? 'selected' : ''}>${t(`category.${c}`)}</option>`).join('')}</select>
+    <div class="field"><label for="w-cat">${t('category.label')}</label><select class="select" id="w-cat"><option value="">—</option>${['C1', 'C2', 'B1', 'B3', 'B4', 'TV', 'F2', 'UNK'].map((c) => `<option value="${c}">${t(`category.${c}`)}</option>`).join('')}</select>
+      ${state.aiOn ? `<div><button type="button" class="chip ai-chip" data-apply-cat="C2">${icon('sparkle', 16)}${t('ai.suggestedCategory', { cat: t('category.C2') })} · ${t('ai.apply')}</button></div>` : ''}
       <span class="err" hidden id="w-err">${icon('alertCircle', 16)}${t('wrapup.categoryRequired')}</span></div>
     <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="lbl">${t('outcome.label')}</legend><div class="seg">${outcomes.map((o, i) => `<button type="button" data-out="${o}" aria-pressed="${i === 0}">${t(`outcome.${o}`)}</button>`).join('')}</div></fieldset>
     <div class="field"><label for="w-sum">${t('wrapup.summary')}</label><input class="input" id="w-sum" maxlength="140"><span class="hint">${t('wrapup.summaryHint')}</span></div>`;
   const d = dialog('dlg-wrap', t('wrapup.title'), body, `<button class="btn primary" value="ok">${t('wrapup.submit')}</button><button class="btn ghost" value="cancel">${t('common.cancel')}</button>`);
   $$('[data-out]', d).forEach((b) => b.addEventListener('click', () => $$('[data-out]', d).forEach((x) => x.setAttribute('aria-pressed', x === b))));
+  $('[data-apply-cat]', d)?.addEventListener('click', (e) => { $('#w-cat', d).value = e.currentTarget.dataset.applyCat; $('#w-err', d).hidden = true; $('#w-cat', d).removeAttribute('aria-invalid'); e.currentTarget.remove(); });
   $('form', d).addEventListener('submit', (e) => {
     if (e.submitter?.value !== 'ok') return;
     if (!$('#w-cat', d).value) { e.preventDefault(); $('#w-err', d).hidden = false; $('#w-cat', d).setAttribute('aria-invalid', 'true'); return; }
@@ -291,7 +307,8 @@ function callLayer() {
   if (state.call === 'active') {
     return `<section class="dock" aria-label="${t('call.goToCall')}">
       <span class="live-dot"></span><span class="who">${esc(c.name)} <bdi dir="ltr" class="num muted">${c.phone}</bdi></span>
-      <span class="tmr" id="tmr">۰:۰۰</span><div class="ph-sp"></div>
+      <span class="tmr" id="tmr">${elapsed()}</span><div class="ph-sp"></div>
+      ${state.route === '#/work' && state.conv === c.id ? '' : `<button class="btn secondary" data-act="goToCall">${icon('phone', 16)}${t('call.goToCall')}</button>`}
       <button class="btn ghost" data-act="mute" aria-pressed="false">${icon('mic', 16)}${t('call.mute')}</button>
       <button class="btn ghost" data-act="hold">${icon('pause', 16)}${t('call.hold')}</button>
       <button class="btn ghost" data-act="transfer">${icon('forward', 16)}${t('call.transfer')}</button>
@@ -299,27 +316,112 @@ function callLayer() {
       <button class="btn danger" data-act="hangup">${icon('phoneOff', 16)}${t('call.hangup')}</button>
     </section>`;
   }
+  // One primary per page (FR-CALL-05): while the ACW form is on screen, the dock does not repeat it.
+  const onForm = state.route === '#/work' && state.conv === c.id;
   return `<section class="dock" aria-label="${t('call.acw')}"><span class="badge warning">${t('call.acw')}</span><span class="who">${esc(c.name)}</span><div class="ph-sp"></div>
-    <button class="btn primary" data-act="acwForm">${t('call.goToForm')}</button></section>`;
+    ${onForm ? `<span class="hint">${t('call.acwHint')}</span>` : `<button class="btn primary" data-act="acwForm">${t('call.goToForm')}</button>`}</section>`;
 }
 let timer = 0;
+const elapsed = () => { const sec = Math.floor((Date.now() - state.callStart) / 1000); return `${fa(Math.floor(sec / 60))}:${fa(sec % 60).padStart(2, '۰')}`; };
 function setCall(s) {
   state.call = s;
-  if (s === 'active') state.callStart = Date.now();
-  if (s === 'active') state.status = 'on_call';
-  if (s === 'acw') state.status = 'acw';
+  if (s === 'active') {
+    // Screen pop (FR-CALL-01): open the call conversation with the caller's file beside the live transcript.
+    Object.assign(state, { callStart: Date.now(), status: 'on_call', conv: D.CALL.id, callLines: 2, callNotes: [], txHidden: false, identity: 'unverified', route: '#/work' });
+    localStorage.removeItem('proto.panel.file.closed');
+    if (location.hash !== '#/work') history.replaceState(null, '', '#/work');
+  }
+  if (s === 'acw') Object.assign(state, { status: 'acw', callDur: elapsed(), callLines: D.TRANSCRIPT.length });
   if (!s) state.status = 'available';
   render();
   clearInterval(timer);
-  if (s === 'active') timer = setInterval(() => { const el = $('#tmr'); if (!el) return; const sec = Math.floor((Date.now() - state.callStart) / 1000); el.textContent = `${fa(Math.floor(sec / 60))}:${fa(sec % 60).padStart(2, '۰')}`; }, 1000);
+  if (s === 'active') timer = setInterval(tick, 1000);
   if (s === 'ringing') requestAnimationFrame(() => $('[data-act="answer"]')?.focus());
 }
-function acwDialog() {
-  const body = `<div class="field"><label for="a-cat">${t('category.label')}</label><select class="select" id="a-cat">${['C1', 'C2', 'B1', 'B3', 'B4', 'TV', 'F2', 'UNK'].map((c) => `<option ${c === 'C1' ? 'selected' : ''}>${t(`category.${c}`)}</option>`).join('')}</select><span class="hint">${icon('sparkle', 16)} ${t('call.sourceAssistant')}</span></div>
-    <div class="field"><label for="a-sum">${t('wrapup.summary')}</label><input class="input" id="a-sum" value="${D.SAMPLE.acwSummary}"><span class="hint">${t('call.sourceAssistant')} · ${t('wrapup.summaryHint')}</span></div>`;
-  const d = dialog('dlg-acw', t('call.acw'), body, `<button class="btn primary" value="ok">${t('call.acwSubmit')}</button><button class="btn ghost" value="cancel">${t('common.cancel')}</button>`);
-  $('form', d).addEventListener('submit', (e) => { if (e.submitter?.value === 'ok') setCall(null); });
+function tick() {
+  $$('#tmr, #tmr2').forEach((el) => { el.textContent = elapsed(); });
+  const sec = Math.floor((Date.now() - state.callStart) / 1000);
+  if (sec % 3 || state.callLines >= D.TRANSCRIPT.length) return;
+  state.callLines += 1;
+  const tx = $('#tx');
+  if (tx) { tx.innerHTML = transcriptHtml(); tx.scrollTop = tx.scrollHeight; }
+  const slot = $('#call-ai');
+  if (slot && state.callLines === D.AI[D.CALL.id].after) slot.innerHTML = aiSuggestion(D.CALL.id, { call: true });
 }
+
+function transcriptHtml() {
+  const live = state.call === 'active';
+  const head = `<p class="tx-note">${icon('mic', 16)}<span>${t('call.transcript')} · ${t('call.transcriptNote')}</span></p><p class="sysline">${t('call.started', { time: D.CALL.at })}</p>`;
+  if (state.txHidden) return `${head}<p class="sysline">${t('call.transcriptHidden')}</p>`;
+  const lines = D.TRANSCRIPT.slice(0, state.callLines).map((l) => `<div class="tx-line ${l.who}"><span class="sp">${t(l.who === 'agent' ? 'call.speakerAgent' : 'call.speakerCustomer')}<small class="num">${l.at}</small></span><p>${esc(l.text).replace(/(?:●{4} ){3}[۰-۹0-9]{4}/g, (m) => `<bdi dir="ltr" class="num">${m}</bdi>`)}</p></div>`).join('');
+  const notes = state.callNotes.map((n) => `<div class="msg note"><span class="meta">${icon('lock', 16)} ${t('conv.noteLabel')}</span><div class="bubble">${esc(n)}</div></div>`).join('');
+  const tail = live ? '<div class="tx-typing" aria-hidden="true"><span></span><span></span><span></span></div>' : `<p class="sysline">${t('call.ended', { time: state.callDur })}</p>`;
+  return head + lines + notes + tail;
+}
+
+function callConversation() {
+  const c = D.CALL;
+  const live = state.call === 'active';
+  return `<section class="conv" aria-label="${esc(c.name)}">
+    <div class="cv-h">
+      <div class="who"><b>${esc(c.name)}</b><span class="muted num">${c.id} · ${t('channel.call')} · <bdi dir="ltr">${c.phone}</bdi></span></div>
+      ${cat(c.cat)}
+      ${live ? `<span class="badge live-b"><span class="live-dot"></span>${t('call.live')} · <span class="num" id="tmr2">${elapsed()}</span></span>` : `<span class="badge warning">${t('call.acw')}</span>`}
+      <div class="ph-sp"></div>
+      <button class="btn ghost sm" data-act="txToggle" aria-pressed="${state.txHidden}">${icon(state.txHidden ? 'eye' : 'eyeOff', 16)}${t(state.txHidden ? 'call.showTranscript' : 'call.hideTranscript')}</button>
+    </div>
+    <div class="thread tx" id="tx" aria-live="polite" aria-label="${t('call.transcript')}">${transcriptHtml()}</div>
+    ${live ? `<div class="ai-slot" id="call-ai">${aiSuggestion(c.id, { call: true })}</div>` : ''}
+    ${live ? callNoteForm() : acwForm()}
+  </section>`;
+}
+function callNoteForm() {
+  return `<form class="composer is-note" data-form="callnote">
+    <div class="tabs"><span class="tab" aria-selected="true">${icon('lock', 16)} ${t('call.callNote')}</span></div>
+    <label class="sr-only" for="cmp">${t('call.callNote')}</label>
+    <textarea id="cmp" placeholder="${t('call.callNotePlaceholder')}"></textarea>
+    <div class="cmp-f"><span class="hint">${t('conv.noteLabel')}</span><div class="ph-sp"></div><button type="submit" class="btn secondary">${t('common.save')}</button></div>
+  </form>`;
+}
+function acwForm() {
+  const cats = ['C1', 'C2', 'B1', 'B3', 'B4', 'TV', 'F2', 'UNK'];
+  const src = (k) => `<span class="src-chip">${icon(k === 'assistant' ? 'sparkle' : 'receipt', 16)}${t(k === 'assistant' ? 'call.sourceAssistant' : 'call.sourceSystem')}</span>`;
+  const outcomes = ['resolved', 'escalated', 'follow_up'];
+  return `<form class="acw" data-form="acw" id="acw-form" aria-labelledby="acw-h">
+    <div class="acw-h"><h3 id="acw-h">${t('call.acw')}</h3><span class="hint">${t('call.acwHint')}</span></div>
+    <div class="acw-g">
+      <div class="field"><label for="a-cat">${t('category.label')} ${src('assistant')}</label><select class="select" id="a-cat">${cats.map((x) => `<option value="${x}" ${x === D.CALL.cat ? 'selected' : ''}>${t(`category.${x}`)}</option>`).join('')}</select></div>
+      <div class="field"><span class="lbl">${t('outcome.label')}</span><div class="seg">${outcomes.map((o, i) => `<button type="button" data-out="${o}" aria-pressed="${i === 0}">${t(`outcome.${o}`)}</button>`).join('')}</div></div>
+      <div class="field"><label for="a-txn">${t('call.txnLabel')} ${src('system')}</label><select class="select" id="a-txn"><option value="">${t('call.txnNone')}</option>${D.CALLER.txns.map((x) => `<option>${x.label} · ${x.at}</option>`).join('')}</select></div>
+      <div class="field wide"><label for="a-sum">${t('wrapup.summary')} ${src('assistant')}</label><input class="input" id="a-sum" maxlength="140" value="${D.SAMPLE.acwSummary}"><span class="hint">${t('wrapup.summaryHint')}</span></div>
+    </div>
+    <div class="cmp-f"><div class="ph-sp"></div><button type="submit" class="btn primary">${t('call.acwSubmit')}</button></div>
+  </form>`;
+}
+
+/* ---------------- Assistant suggestion (FR-AI-01..06) ---------------- */
+const aiState = (id) => state.ai[id] ?? { status: 'show', dismissals: 0 };
+function aiSuggestion(id, { call = false } = {}) {
+  const s = D.AI[id];
+  if (!s) return '';
+  if (!state.aiOn) return `<p class="ai-quiet">${icon('power', 16)}${t('ai.off')}</p>`;
+  if (call && state.callLines < s.after) return `<p class="ai-quiet" role="status">${icon('sparkle', 16)}${t('ai.waiting')}</p>`;
+  const st = aiState(id);
+  if (st.status === 'silenced') return `<p class="ai-quiet">${icon('sparkle', 16)}${t('ai.silenced')}</p>`;
+  if (st.status === 'inserted') return `<p class="ai-quiet">${icon('sparkle', 16)}${t('ai.inserted')}</p>`;
+  if (st.status !== 'show') return `<p class="ai-quiet"><button type="button" class="btn ghost sm" data-act="aiShow">${icon('sparkle', 16)}${t('ai.show')}</button></p>`;
+  const title = t(call ? 'ai.callTitle' : 'ai.title');
+  return `<section class="ai-card" aria-label="${title}">
+    <div class="ai-h">${icon('sparkle', 16)}<b>${title}</b><span class="ph-sp"></span><span class="badge">${t('ai.source')}: <span class="num">${s.src}</span></span><span class="badge success">${t(`ai.confidence.${s.conf}`)}</span></div>
+    <p>${esc(s.text)}</p>
+    <div class="ai-f">${call
+      ? `<button type="button" class="btn secondary sm" data-act="aiUsed">${icon('check', 16)}${t('ai.used')}</button>`
+      : `<button type="button" class="btn secondary sm" data-act="aiInsert" aria-keyshortcuts="Alt+Enter">${t('ai.insert')} <kbd>⌥↵</kbd></button>`}
+      <button type="button" class="btn ghost sm" data-act="aiDismiss">${t('ai.dismiss')}</button>
+      <span class="hint">${t('ai.neverAuto')}</span></div>
+  </section>`;
+}
+function setAi(id, patch) { state.ai = { ...state.ai, [id]: { ...aiState(id), ...patch } }; }
 
 /* ---------------- Customers (SCR-05) ---------------- */
 function customersView() {
@@ -513,7 +615,14 @@ const ACTIONS = {
   convMenu: (el) => menu(el, [[t('conv.transfer'), 'forward', () => {}], [t('conv.call'), 'phone', () => {}], [t('conv.kbGap'), 'book', () => toast(t('conv.kbGap'))], [t('conv.block'), 'lock', () => {}, 'danger']]),
   linkSimilar: () => { document.getElementById('dlg-flm')?.close(); toast(`${t('flm.status.submitted')} · ${D.SIMILAR.id}`); },
   ring: () => setCall('ringing'), answer: () => setCall('active'), decline: () => setCall(null),
-  hangup: () => setCall('acw'), acwForm: acwDialog,
+  hangup: () => setCall('acw'),
+  goToCall: () => { state.conv = D.CALL.id; state.route = '#/work'; history.replaceState(null, '', '#/work'); render(); },
+  acwForm: () => { ACTIONS.goToCall(); $('#a-cat')?.focus(); },
+  txToggle: () => { state.txHidden = !state.txHidden; render(); $('[data-act="txToggle"]')?.focus(); },
+  aiInsert: () => { const s = D.AI[state.conv]; if (!s) return; state.composer = 'reply'; state.draft = s.text; setAi(state.conv, { status: 'inserted' }); render(); const c = $('#cmp'); c?.focus(); c?.setSelectionRange(c.value.length, c.value.length); },
+  aiUsed: () => { setAi(state.conv, { status: 'used' }); render(); toast(t('ai.thanks')); },
+  aiDismiss: () => { const n = aiState(state.conv).dismissals + 1; setAi(state.conv, { status: n >= 3 ? 'silenced' : 'dismissed', dismissals: n }); render(); toast(t(n >= 3 ? 'ai.silenced' : 'ai.dismissed')); },
+  aiShow: () => { setAi(state.conv, { status: 'show' }); render(); },
   mute: (el) => { const on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', on); el.innerHTML = `${icon(on ? 'micOff' : 'mic', 16)}${t(on ? 'call.unmute' : 'call.mute')}`; },
   incident: incidentDialog,
   newKb: () => kbEditor(null), editKb: () => kbEditor(state.kbRows.find((r) => r.id === state.kbSel)),
@@ -536,12 +645,13 @@ document.addEventListener('click', (e) => {
   const qf = e.target.closest('[data-qf]'); if (qf) { state.queueFilter = qf.dataset.qf; render(); return; }
   const cf = e.target.closest('[data-cf]'); if (cf) { state.custFilter = cf.dataset.cf; render(); return; }
   const kf = e.target.closest('[data-kf]'); if (kf) { state.kbFilter = kf.dataset.kf; render(); return; }
+  const out = e.target.closest('#acw-form [data-out]'); if (out) { $$('#acw-form [data-out]').forEach((x) => x.setAttribute('aria-pressed', x === out)); return; }
   const md = e.target.closest('[data-mode]'); if (md) { state.composer = md.dataset.mode; render(); $('#cmp')?.focus(); return; }
   const lv = e.target.closest('[data-lv]'); if (lv) { const [i, l] = lv.dataset.lv.split(':'); state.quality = state.quality.map((q, j) => (j === +i ? { ...q, level: l } : q)); render(); return; }
   const rm = e.target.closest('[data-rowmenu]');
   if (rm) { e.stopPropagation(); const id = rm.dataset.rowmenu; menu(rm, [[t('common.edit'), 'edit', () => { state.kbSel = id; ACTIONS.editKb(); }], [t('kb.delete.action'), 'trash', () => deleteKb(id), 'danger']]); return; }
   const kb = e.target.closest('[data-kb]'); if (kb) { state.kbSel = kb.dataset.kb; render(); return; }
-  const cv = e.target.closest('[data-conv]'); if (cv) { state.conv = cv.dataset.conv; state.identity = 'unverified'; render(); }
+  const cv = e.target.closest('[data-conv]'); if (cv) { if (cv.dataset.conv !== state.conv) state.draft = ''; state.conv = cv.dataset.conv; state.identity = 'unverified'; render(); }
 });
 document.addEventListener('submit', (e) => {
   const f = e.target.dataset.form;
@@ -551,13 +661,22 @@ document.addEventListener('submit', (e) => {
     if (v === '12345') { state.identity = 'verified'; render(); toast(t('case.identity.otp_verified')); }
     else { const er = $('#otp-err'); er.hidden = false; er.querySelector('span').textContent = t('auth.totpInvalid'); $('#otp').setAttribute('aria-invalid', 'true'); }
   }
-  if (f === 'composer') { e.preventDefault(); const v = $('#cmp').value.trim(); if (!v) return; D.THREAD.push(state.composer === 'note' ? { kind: 'note', text: v, by: D.ME.name, at: '۱۰:۵۳' } : { kind: 'out', text: v, by: D.ME.name, at: '۱۰:۵۳' }); render(); }
+  if (f === 'composer') {
+    e.preventDefault(); const v = $('#cmp').value.trim(); if (!v) return;
+    D.THREAD.push(state.composer === 'note' ? { kind: 'note', text: v, by: D.ME.name, at: '۱۰:۵۳' } : { kind: 'out', text: v, by: D.ME.name, at: '۱۰:۵۳' });
+    // Outcome signal for the assistant: sent as drafted = used, changed = edited (AiSuggestion.outcome).
+    if (aiState(state.conv).status === 'inserted') setAi(state.conv, { status: 'used', outcome: v === D.AI[state.conv]?.text ? 'used' : 'edited' });
+    state.draft = ''; render();
+  }
+  if (f === 'callnote') { e.preventDefault(); const v = $('#cmp').value.trim(); if (!v) return; state.callNotes = [...state.callNotes, v]; render(); $('#cmp')?.focus(); }
+  if (f === 'acw') { e.preventDefault(); state.conv = 'CNV-20481'; setCall(null); toast(t('call.acwDone')); }
   if (f === 'hours') { e.preventDefault(); toast(t('common.save')); }
 });
 document.addEventListener('input', (e) => {
   if (e.target.id !== 'cmp') return;
+  if (e.target.closest('[data-form="composer"]')) state.draft = e.target.value;
   const m = D.MACROS.find((x) => e.target.value.endsWith(x.key));
-  if (m) e.target.value = e.target.value.replace(m.key, m.text);
+  if (m) { e.target.value = e.target.value.replace(m.key, m.text); state.draft = e.target.value; }
 });
 document.addEventListener('keydown', (e) => {
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
@@ -567,7 +686,8 @@ document.addEventListener('keydown', (e) => {
     const start = e.code === 'BracketLeft';
     const p = $(`.pnl.${start ? 'start' : 'end'}`); if (p) togglePanel(p.dataset.panel); return;
   }
-  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && state.route === '#/work') { e.preventDefault(); wrapupDialog(); return; }
+  if (e.altKey && e.key === 'Enter' && $('[data-act="aiInsert"]')) { e.preventDefault(); ACTIONS.aiInsert(); return; }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && state.route === '#/work' && state.conv !== D.CALL.id) { e.preventDefault(); wrapupDialog(); return; }
   if (typing || document.querySelector('dialog[open]')) return;
   if (e.key === '/') { e.preventDefault(); palette(); }
   if (state.route === '#/work' && (e.key === 'j' || e.key === 'k')) {
