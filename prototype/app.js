@@ -21,13 +21,20 @@ const KB_BADGE = { live: 'success', shadow: 'info', review: 'accent', conflict: 
 const cat = (c) => `<span class="cat" style="--c: var(--color-category-${c})">${t(`category.${c}`)}</span>`;
 const dotColor = (s) => (s === 'muted' ? 'var(--color-text-muted)' : `var(--color-status-${s})`);
 
+// Defaults changed to light theme + open panels (v2): drop preferences saved under the old defaults once.
+const PREFS_VERSION = '2';
+if (localStorage.getItem('proto.prefs') !== PREFS_VERSION) {
+  Object.keys(localStorage).filter((k) => k === 'proto.theme' || k.endsWith('.closed')).forEach((k) => localStorage.removeItem(k));
+  localStorage.setItem('proto.prefs', PREFS_VERSION);
+}
+
 const state = {
   route: '#/work',
   conv: 'CNV-20481',
   queueFilter: 'mine',
   identity: 'unverified',
   composer: 'reply',
-  theme: localStorage.getItem('proto.theme') ?? 'dark',
+  theme: localStorage.getItem('proto.theme') ?? 'light',
   status: 'available',
   call: null,
   callStart: 0,
@@ -590,7 +597,6 @@ async function boot() {
   }
   document.title = `${t('nav.work')} · ${t('app.name')}`;
   state.route = location.hash || '#/work';
-  if (innerWidth < 1200) ['file', 'preview'].forEach((id) => { if (localStorage.getItem(`proto.panel.${id}.closed`) == null) localStorage.setItem(`proto.panel.${id}.closed`, '1'); });
   render();
 }
 boot();
