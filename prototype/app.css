@@ -95,17 +95,18 @@ svg.i.s16 { width: 16px; height: 16px; }
 
 /* ---------- App shell ---------- */
 .app { display: grid; grid-template-columns: var(--size-rail) 1fr; height: 100vh; background: var(--color-bg-canvas); }
-.rail { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-1); padding: var(--space-3) var(--space-2); background: transparent; z-index: var(--z-rail); }
-.rail-logo { height: 36px; display: grid; place-items: center; margin-bottom: var(--space-2); }
-.rail-logo img { width: 36px; height: auto; display: block; }
-.rail-i { width: 100%; display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-2) var(--space-1); border-radius: var(--radius-lg); border: 0; background: none; color: var(--color-text-muted); text-decoration: none; font-size: 11px; font-weight: 500; line-height: 14px; }
-.rail-i:hover { color: var(--color-text-primary); background: var(--color-bg-surface); }
-.rail-i[aria-current="page"] { color: var(--color-text-onAccent); background: var(--color-accent-strong); }
-.rail-i[aria-current="page"]:hover { background: var(--color-accent-strongHover); }
+.rail { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0 0 var(--space-3); background: var(--color-accent-strong); z-index: var(--z-rail); }
+.rail-logo { height: var(--size-header); display: grid; place-items: center; }
+.rail-logo img { width: 36px; height: auto; display: block; filter: brightness(0) invert(1); }
+.rail-i { width: 100%; display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-3) 0; border-radius: 0; border: 0; background: none; color: color-mix(in oklch, var(--color-text-onAccent) 72%, transparent); text-decoration: none; font-size: 11px; font-weight: 500; line-height: 14px; }
+.rail-i:hover { color: var(--color-text-onAccent); background: color-mix(in oklch, var(--color-accent-solid) 45%, var(--color-accent-strong)); }
+.rail-i[aria-current="page"], .rail-i[aria-current="page"]:hover { color: var(--color-text-onAccent); background: var(--color-accent-solid); }
+.rail-i:focus-visible { outline: 2px solid var(--color-text-onAccent); outline-offset: -4px; }
 .rail-sp { flex: 1; }
-.rail-me { position: relative; width: 36px; height: 36px; border-radius: var(--radius-full); border: 0; background: var(--color-bg-surface); font-weight: 700; color: var(--color-text-primary); margin-top: var(--space-2); align-self: center; }
-.rail-me .dot { position: absolute; inset-inline-end: -1px; bottom: -1px; width: 11px; height: 11px; border: 2px solid var(--color-bg-canvas); }
-.view { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--color-bg-surface); margin: var(--space-2); margin-inline-start: 0; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); overflow: hidden; }
+.rail-me { position: relative; width: 36px; height: 36px; border-radius: var(--radius-full); border: 0; background: color-mix(in oklch, var(--color-text-onAccent) 16%, transparent); font-weight: 700; color: var(--color-text-onAccent); margin-top: var(--space-2); align-self: center; }
+.rail-me:hover { background: color-mix(in oklch, var(--color-text-onAccent) 26%, transparent); }
+.rail-me .dot { position: absolute; inset-inline-end: -1px; bottom: -1px; width: 11px; height: 11px; border: 2px solid var(--color-accent-strong); }
+.view { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--color-bg-surface); margin: 0; overflow: hidden; }
 .ph { display: flex; align-items: center; gap: var(--space-3); height: var(--size-header); padding-inline: var(--space-6); border-bottom: 1px solid var(--color-border-subtle); flex: none; background: var(--color-bg-surface); }
 .ph-t { display: grid; min-width: 0; }
 .crumb ol { display: flex; gap: var(--space-2); list-style: none; margin: 0; padding: 0; font-size: var(--font-size-xs); line-height: 16px; color: var(--color-text-muted); }
@@ -419,12 +420,12 @@ button.txn:focus-visible { outline: 2px solid var(--color-accent-text); outline-
 /* ---------- Phone (< 768px): navigation moves to a bottom bar, one column at a time ---------- */
 @media (max-width: 767px) {
   .app { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; }
-  .rail { order: 2; flex-direction: row; align-items: center; gap: 2px; padding: var(--space-1) var(--space-2) calc(var(--space-1) + env(safe-area-inset-bottom)); overflow-x: auto; border-top: 1px solid var(--color-border-subtle); background: var(--color-bg-surface); }
+  .rail { order: 2; flex-direction: row; align-items: stretch; gap: 0; padding: 0 0 env(safe-area-inset-bottom); overflow-x: auto; }
   .rail-logo, .rail-sp { display: none; }
-  .rail-i { flex: 1 1 0; width: auto; min-width: 0; min-height: var(--size-touch); padding: var(--space-1) 2px; }
+  .rail-i { flex: 1 1 0; width: auto; min-width: 0; min-height: var(--size-touch); padding: var(--space-2) 2px; }
   .rail-i span { max-width: 100%; overflow: hidden; white-space: nowrap; font-size: 10px; letter-spacing: -0.01em; }
   .rail-i[data-act="theme"] { display: none; }
-  .rail-me { flex: none; margin: 0 var(--space-1); }
+  .rail-me { flex: none; margin: 0 var(--space-2); }
   .view { margin: 0; border: 0; border-radius: 0; }
   .ph { height: auto; min-height: var(--size-header); flex-wrap: wrap; padding: var(--space-2) var(--space-4); gap: var(--space-2); }
   .ph-t { flex: 1 1 auto; }
