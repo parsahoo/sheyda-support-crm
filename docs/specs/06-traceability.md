@@ -135,6 +135,7 @@
 | FR-REP-01 | R-L06 | ST-39 | TSK-062 | SCR-07 | e2e + unit |
 | FR-REP-02 | R-L13 | ST-45 | TSK-069 | SCR-09 | e2e + unit |
 | FR-UI-01 | R-U01 | ST-01 | TSK-001, TSK-002, TSK-003 | SCR-02, SCR-05, SCR-06, SCR-08 | e2e + unit |
+| FR-UI-07 | D-52 | ST-01 | TSK-003 | SCR-04, همهٔ صفحه‌های داخلی | e2e + axe |
 | FR-UI-02 | R-U02 | ST-01 | TSK-001, TSK-002, TSK-003 | SCR-02, SCR-05, SCR-06, SCR-08 | e2e + unit |
 | FR-UI-03 | R-U03 | ST-01 | TSK-001, TSK-002, TSK-003 | SCR-02, SCR-05, SCR-06, SCR-08 | e2e + unit |
 | FR-UI-04 | R-U04 | ST-01 | TSK-001, TSK-002, TSK-003 | SCR-02, SCR-05, SCR-06, SCR-08 | e2e + unit |

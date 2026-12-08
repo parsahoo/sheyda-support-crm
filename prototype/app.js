@@ -81,7 +81,6 @@ function shell() {
   <div class="app">
     <nav class="rail" aria-label="${t('nav.label')}">
       <div class="rail-logo"><img src="brand/sheyda-mark.svg" alt="" width="36" height="14"></div>
-      <button class="rail-i" data-act="palette" aria-keyshortcuts="Meta+K">${icon('search')}<span>${t('nav.search')}</span></button>
       ${NAV.map(([h, i, k]) => `<a class="rail-i" href="${h}" ${cur === h ? 'aria-current="page"' : ''}>${icon(i)}<span>${t(k)}</span></a>`).join('')}
       <div class="rail-sp"></div>
       <button class="rail-i" data-act="theme" aria-label="${t('nav.theme')}: ${t(state.theme === 'dark' ? 'nav.themeLight' : 'nav.themeDark')}">${icon(state.theme === 'dark' ? 'sun' : 'moon')}<span>${t('nav.theme')}</span></button>
@@ -102,8 +101,13 @@ function header(title, crumbs, meta = '', actions = '') {
       ${crumbs ? `<nav class="crumb" aria-label="${t('nav.breadcrumb')}"><ol>${crumbs.map(([h, k]) => `<li><a href="${h}">${t(k)}</a></li>`).join('')}</ol></nav>` : ''}
       <h1>${title}</h1>
     </div>
-    <div class="ph-meta">${meta}</div><div class="ph-sp"></div>${actions}
+    <div class="ph-meta">${meta}</div><div class="ph-sp"></div>${headerSearch()}${actions}
   </header>`;
+}
+// Global search lives in every page header (D-52). The dashboard has its own large field, so the header one is left out there.
+function headerSearch() {
+  if (state.route === '#/dash') return '';
+  return `<button class="hsearch" data-act="palette" aria-keyshortcuts="Meta+K" aria-label="${t('nav.search')}">${icon('search', 16)}<span class="hs-t">${t('search.trigger')}</span><span class="kbd">⌘K</span></button>`;
 }
 
 function view() {

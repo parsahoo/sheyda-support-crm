@@ -116,6 +116,12 @@ svg.i.s16 { width: 16px; height: 16px; }
 .ph h1 { margin: 0; font-size: var(--font-size-lg); line-height: var(--font-size-lg-lh); font-weight: var(--font-size-lg-wt); }
 .ph-meta { display: flex; gap: var(--space-2); align-items: center; }
 .ph-sp { flex: 1; }
+.hsearch { display: flex; align-items: center; gap: var(--space-2); width: 320px; height: 36px; padding-inline: var(--space-3); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg-raised); color: var(--color-text-muted); font: inherit; font-size: var(--font-size-sm); text-align: start; cursor: text; flex: none; }
+.hsearch:hover { border-color: var(--color-text-muted); background: var(--color-bg-surface); }
+.hsearch .hs-t { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+@media (max-width: 1365px) { .hsearch { width: 240px; } }
+@media (max-width: 1199px) { .hsearch { width: 200px; } }
+@media (max-width: 960px) { .hsearch { width: 36px; justify-content: center; padding: 0; cursor: pointer; } .hsearch .hs-t, .hsearch .kbd { display: none; } }
 .body { flex: 1; min-height: 0; display: flex; }
 
 /* ---------- Resizable panels ---------- */
@@ -461,7 +467,7 @@ button.txn:focus-visible { outline: 2px solid var(--color-accent-text); outline-
   .rail-logo, .rail-sp { display: none; }
   .rail-i { flex: 1 1 0; width: auto; min-width: 0; min-height: var(--size-touch); padding: var(--space-2) 2px; }
   .rail-i span { max-width: 100%; overflow: hidden; white-space: nowrap; font-size: 10px; letter-spacing: -0.01em; }
-  .rail-i[data-act="theme"], .rail-i[data-act="palette"] { display: none; }
+  .rail-i[data-act="theme"] { display: none; }
   .dsearch-f .kbd, #ds-hint { display: none; }
   .rail-me { flex: none; margin: 0 var(--space-2); }
   .dgrid { grid-template-columns: 1fr; }

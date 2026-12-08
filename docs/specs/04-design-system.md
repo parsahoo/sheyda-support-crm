@@ -230,6 +230,7 @@
 | `Breadcrumb` | — | `nav aria-label="مسیر"`، `ol`، جداکنندهٔ «/» با `aria-hidden` |
 | `AppRail` | — | FR-UI-01؛ زمینهٔ `nav.bg`، hover `nav.hover`، فعال `accent.solid`، آیکن ۲۰ پیکسل و برچسب ۱۱ پیکسل زیر آن، موردها ۴ پیکسل از لبه، گوشهٔ ۸ (D-50) |
 | `DashSearch` | — | FR-DASH-02؛ فیلد ۵۲ پیکسلی، خط `border.strong`، فوکوس `focus.ring` با هالهٔ ۲۵٪؛ نتیجه‌ها در کارت زیر آن با گروه |
+| `HeaderSearch` | — | FR-UI-07؛ دکمه‌ای به شکل فیلد در انتهای `PageHeader`: ۳۲۰×۳۶، زمینهٔ `bg.raised`، خط `border.strong`، گوشهٔ ۸، آیکن ۱۶، متن `text.muted` و `Kbd` «⌘K»؛ hover زمینهٔ `bg.surface`. زیر ۹۶۰ فقط آیکن (D-52) |
 | `QuickTile` | — | FR-DASH-03؛ آیکن ۲۰ در مربع ۳۶ با زمینهٔ `bg.raised`، عدد `font.size.xl` وزن ۸۰۰ در گوشهٔ مقابل، عنوان ۱۴ و زیرنویس ۱۲ `text.muted`؛ گوشهٔ ۱۲؛ hover `bg.raised` و خط `border.strong`؛ عدد خطر `status.danger` |
 | `CommandPalette` | — | SCR-04 |
 | `KbdHint` | — | نمایش میانبر |
