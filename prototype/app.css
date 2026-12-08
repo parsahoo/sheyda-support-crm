@@ -95,17 +95,17 @@ svg.i.s16 { width: 16px; height: 16px; }
 
 /* ---------- App shell ---------- */
 .app { display: grid; grid-template-columns: var(--size-rail) 1fr; height: 100vh; background: var(--color-bg-canvas); }
-.rail { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0 0 var(--space-3); background: var(--color-accent-strong); z-index: var(--z-rail); }
+.rail { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0 0 var(--space-3); background: var(--color-nav-bg); z-index: var(--z-rail); }
 .rail-logo { height: var(--size-header); display: grid; place-items: center; }
 .rail-logo img { width: 36px; height: auto; display: block; filter: brightness(0) invert(1); }
-.rail-i { width: 100%; display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-3) 0; border-radius: 0; border: 0; background: none; color: color-mix(in oklch, var(--color-text-onAccent) 72%, transparent); text-decoration: none; font-size: 11px; font-weight: 500; line-height: 14px; }
-.rail-i:hover { color: var(--color-text-onAccent); background: color-mix(in oklch, var(--color-accent-solid) 45%, var(--color-accent-strong)); }
+.rail-i { width: 100%; display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-3) 0; border-radius: 0; border: 0; background: none; color: var(--color-nav-text); text-decoration: none; font-size: 11px; font-weight: 500; line-height: 14px; }
+.rail-i:hover { color: var(--color-text-onAccent); background: var(--color-nav-hover); }
 .rail-i[aria-current="page"], .rail-i[aria-current="page"]:hover { color: var(--color-text-onAccent); background: var(--color-accent-solid); }
 .rail-i:focus-visible { outline: 2px solid var(--color-text-onAccent); outline-offset: -4px; }
 .rail-sp { flex: 1; }
 .rail-me { position: relative; width: 36px; height: 36px; border-radius: var(--radius-full); border: 0; background: color-mix(in oklch, var(--color-text-onAccent) 16%, transparent); font-weight: 700; color: var(--color-text-onAccent); margin-top: var(--space-2); align-self: center; }
 .rail-me:hover { background: color-mix(in oklch, var(--color-text-onAccent) 26%, transparent); }
-.rail-me .dot { position: absolute; inset-inline-end: -1px; bottom: -1px; width: 11px; height: 11px; border: 2px solid var(--color-accent-strong); }
+.rail-me .dot { position: absolute; inset-inline-end: -1px; bottom: -1px; width: 11px; height: 11px; border: 2px solid var(--color-nav-bg); }
 .view { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--color-bg-surface); margin: 0; overflow: hidden; }
 .ph { display: flex; align-items: center; gap: var(--space-3); height: var(--size-header); padding-inline: var(--space-6); border-bottom: 1px solid var(--color-border-subtle); flex: none; background: var(--color-bg-surface); }
 .ph-t { display: grid; min-width: 0; }

@@ -17,6 +17,9 @@
   --color-accent-text: oklch(0.78 0.13 293);
   --color-accent-strong: oklch(0.36 0.10 293);
   --color-accent-strongHover: oklch(0.42 0.11 293);
+  --color-nav-bg: oklch(0.15 0.035 290);
+  --color-nav-hover: oklch(0.27 0.09 293);
+  --color-nav-text: oklch(0.80 0.02 290);
   --color-focus-ring: oklch(0.80 0.13 293);
   --color-status-success: oklch(0.76 0.15 155);
   --color-status-successBg: oklch(0.27 0.05 155);
@@ -136,6 +139,9 @@
   --color-accent-text: oklch(0.50 0.23 293);
   --color-accent-strong: oklch(0.29 0.085 293);
   --color-accent-strongHover: oklch(0.34 0.095 293);
+  --color-nav-bg: oklch(0.17 0.04 290);
+  --color-nav-hover: oklch(0.28 0.095 293);
+  --color-nav-text: oklch(0.80 0.02 290);
   --color-focus-ring: oklch(0.50 0.23 293);
   --color-status-success: oklch(0.50 0.13 155);
   --color-status-successBg: oklch(0.95 0.04 155);
