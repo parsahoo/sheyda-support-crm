@@ -94,8 +94,8 @@ function headerParts(tab) {
     return [`<div class="chips" role="group" aria-label="${t('reports.range')}">${RANGES.map((r) => `<button type="button" class="chip" data-rprange="${r}" aria-pressed="${state.repRange === r}">${t('reports.days', { n: fa(Number(r)) })}</button>`).join('')}</div>`,
       `<button class="btn secondary sm" data-act="repCsv">${icon('download', 16)}${t('reports.exportCsv')}</button>`];
   }
-  return [`<label class="sr-only" for="rp-month">${t('reports.exec.month')}</label><select class="select sm" id="rp-month" data-rpmonth>${D.REPORT_EXEC.months.map((m, i) => `<option value="${i}" ${state.repMonth === i ? 'selected' : ''}>${m}</option>`).join('')}</select>`,
-    `<button class="btn primary sm" data-act="repPdf">${icon('download', 16)}${t('reports.exportPdf')}</button>`];
+  return ['', `<label class="sr-only" for="rp-month">${t('reports.exec.month')}</label><select class="select sm" id="rp-month" data-rpmonth>${D.REPORT_EXEC.months.map((m, i) => `<option value="${i}" ${state.repMonth === i ? 'selected' : ''}>${m}</option>`).join('')}</select>
+    <button class="btn primary sm" data-act="repPdf">${icon('download', 16)}${t('reports.exportPdf')}</button>`];
 }
 
 export function reportsView(header) {
