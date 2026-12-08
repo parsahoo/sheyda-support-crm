@@ -631,7 +631,7 @@ function kbView() {
       : `<div class="empty">${icon('book')}<p>${t('kb.filterEmpty')}</p></div>`}</div>
   </div>`;
   const prev = sel ? `<div class="pnl-h"><h2>${t('kb.preview')}</h2></div><div class="scroll prev-body">
-    ${sel.status === 'review' ? `<div class="diag ok" style="background:var(--color-bg-raised)"><div class="hd" style="color:var(--color-text-primary)">${icon('sparkle', 16)}${t('kb.learnedFrom', { n: sel.learned[0], agents: sel.learned[1] })}</div><div><button class="btn primary sm" data-act="approve">${t('kb.approve')}</button></div></div>` : ''}
+    ${sel.status === 'review' ? `<div class="diag ok" style="background:var(--color-ai-bg);border-color:var(--color-ai-border)"><div class="hd" style="color:var(--color-accent-text)">${icon('sparkle', 16)}${t('kb.learnedFrom', { n: sel.learned[0], agents: sel.learned[1] })}</div><div><button class="btn primary sm" data-act="approve">${t('kb.approve')}</button></div></div>` : ''}
     <span class="lbl">${t('kb.previewBot')}</span>
     <div class="bot-mock"><div class="q">${D.KB_PREVIEW.q}</div><div class="a">${D.KB_PREVIEW.a}</div><span class="src">${t('bot.source')}: <span class="num">${sel.id}</span></span></div>
     <span class="lbl">${t('kb.variants')}</span><div class="chips" style="flex-wrap:wrap">${D.KB_PREVIEW.variants.map((v) => `<span class="badge">${v}</span>`).join('')}</div>
