@@ -1,4 +1,6 @@
 # Fonts
 
-`Vazirmatn-var.woff2` — Vazirmatn by Saber Rastikerdar, licensed under the SIL Open Font License 1.1
-(https://github.com/rastikerdar/vazirmatn). Self-hosted per NFR-NET-01; no foreign CDN.
+`IRANYekanX-VF.woff2`: IRANYekanX variable (weights 100–1000), Sheyda's brand font.
+Proprietary font by fontiran.com. Sheyda's engineering team holds the commercial license;
+put the 6-digit license code in `FontLicense.txt` next to the font, as the license requires.
+Self-hosted per NFR-NET-01; no foreign CDN.

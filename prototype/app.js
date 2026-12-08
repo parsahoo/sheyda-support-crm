@@ -79,7 +79,7 @@ function shell() {
   <a class="skip" href="#main">${t('app.skipToContent')}</a>
   <div class="app">
     <nav class="rail" aria-label="${t('nav.label')}">
-      <div class="rail-logo" aria-hidden="true">ش</div>
+      <div class="rail-logo"><img src="brand/sheyda-mark.svg" alt="" width="36" height="14"></div>
       <button class="rail-i" data-act="palette" aria-keyshortcuts="Meta+K">${icon('search')}<span>${t('nav.search')}</span></button>
       ${NAV.map(([h, i, k]) => `<a class="rail-i" href="${h}" ${cur === h ? 'aria-current="page"' : ''}>${icon(i)}<span>${t(k)}</span></a>`).join('')}
       <div class="rail-sp"></div>

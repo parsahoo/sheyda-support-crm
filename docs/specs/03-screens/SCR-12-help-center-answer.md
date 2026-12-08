@@ -4,6 +4,8 @@
 |---|---|---|---|---|---|
 | `/help/[topic]` و `/help/[topic]/[slug]` | مشتری | ن۱ | FL-05، FL-06 | FR-HC-05..07، FR-HC-10، FR-HC-14 | [EXISTING] `lofi-v3/help-center.html` (`showAnswer`، `showTopic`) |
 
+> **مرجع قطعی ظاهر و رفتار: `prototype/help.html` (D-44).** هر جا این مشخصات با آن صفحه نخواند، آن صفحه برنده است. فونت IRANYekanX و لوگوی شیدا طبق D-43.
+
 ## چیدمان
 
 | ناحیه | محتوا |
