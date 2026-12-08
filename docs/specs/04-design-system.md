@@ -48,7 +48,7 @@
 | `color.accent.solid` | `oklch(0.541 0.247 293)` (`#7c3aed`) | همان | دکمهٔ اصلی |
 | `color.accent.solidHover` | `oklch(0.60 0.23 293)` | `oklch(0.49 0.24 293)` | hover دکمهٔ اصلی |
 | `color.accent.text` | `oklch(0.78 0.13 293)` | `oklch(0.50 0.23 293)` | لینک، متن دکمهٔ ثانویه |
-| `color.accent.subtle` | `oklch(0.29 0.07 293)` | `oklch(0.955 0.025 293)` | پس‌زمینهٔ انتخاب، hover دکمهٔ ثانویه |
+| `color.bg.selected` | `oklch(0.29 0.009 260)` | `oklch(0.925 0.005 255)` | انتخاب و هایلایت خنثی: ردیف و گفتگوی انتخاب‌شده، چیپ فعال، گزینهٔ انتخاب‌شده، پیام اپراتور. متن روی آن `text.primary` (کنتراست ≥ ۱۲:۱) و `text.muted` ≥ ۴٫۵:۱ |
 | `color.accent.strong` | `oklch(0.36 0.10 293)` | `oklch(0.29 0.085 293)` | بنفش تیره: مورد فعال ناوبری اصلی با متن سفید |
 | `color.accent.strongHover` | `oklch(0.42 0.11 293)` | `oklch(0.34 0.095 293)` | hover همان |
 | `color.focus.ring` | `oklch(0.80 0.13 293)` | `oklch(0.50 0.23 293)` | حلقهٔ focus، ۲ پیکسل با فاصلهٔ ۲ |
@@ -200,7 +200,7 @@
 
 | کامپوننت | انواع | قواعد |
 |---|---|---|
-| `Button` | `primary`، `secondary`، `ghost`، `danger`، `ghost-danger`؛ اندازه `sm`، `md`، `lg` | گوشهٔ ۸ پیکسل. `primary` پر بنفش؛ `secondary` سفید با خط و متن بنفش و hover بنفش کم‌رنگ؛ غیرفعال ۴۵٪ کدر. حداکثر یک `primary` در هر ناحیه. برچسب فعل است («حل شد»، «ارسال»). loading: spinner جای آیکن و عرض ثابت |
+| `Button` | `primary`، `secondary`، `ghost`، `danger`، `ghost-danger`؛ اندازه `sm`، `md`، `lg` | گوشهٔ ۸ پیکسل. `primary` پر بنفش؛ `secondary` سفید با خط و متن بنفش و hover خاکستری (`bg.raised`)؛ غیرفعال ۴۵٪ کدر. حداکثر یک `primary` در هر ناحیه. برچسب فعل است («حل شد»، «ارسال»). loading: spinner جای آیکن و عرض ثابت |
 | `IconButton` | `ghost`، `secondary` | `aria-label` اجباری؛ tooltip با میانبر |
 | `TextField`، `Textarea`، `Select`، `Combobox` | — | برچسب بالای فیلد؛ خطا زیر فیلد با آیکن و متن؛ `aria-invalid` |
 | `OtpInput` | ۵ و ۶ خانه | چسباندن، ارقام فارسی |

@@ -372,7 +372,7 @@ function escalateDialog() {
       <input class="input num" id="ff-${f.key}" value="${esc(f.value)}" ${f.required ? 'required aria-required="true"' : ''} aria-describedby="fe-${f.key}">
       <span class="err" hidden id="fe-${f.key}">${icon('alertCircle', 16)}${t('flm.fieldRequired')}</span></div>`;
   const body = `
-    ${e.similar ? `<section class="diag ok" style="background:var(--color-accent-subtle)"><div class="hd" style="color:var(--color-accent-text)">${icon('link', 16)}${t('flm.similar')}</div>
+    ${e.similar ? `<section class="diag ok" style="background:var(--color-bg-raised)"><div class="hd" style="color:var(--color-text-primary)">${icon('link', 16)}${t('flm.similar')}</div>
       <p><span class="num">${D.SIMILAR.id}</span> · ${D.SIMILAR.title} · <span class="num">${t('flm.sharedIssue', { n: D.SIMILAR.count })}</span></p>
       <div><button type="button" class="btn secondary sm" data-act="linkSimilar">${t('flm.linkExisting')}</button></div></section>` : ''}
     <div class="field"><label for="dst">${t('flm.destination')}</label><select class="select" id="dst">${['finance', 'backend', 'content'].map((k) => `<option value="${k}" ${k === e.dest ? 'selected' : ''}>${t(`flm.dest.${k}`)}${k === e.dest ? ` · ${t('flm.suggested')}` : ''}</option>`).join('')}</select></div>
@@ -628,7 +628,7 @@ function kbView() {
       : `<div class="empty">${icon('book')}<p>${t('kb.filterEmpty')}</p></div>`}</div>
   </div>`;
   const prev = sel ? `<div class="pnl-h"><h2>${t('kb.preview')}</h2></div><div class="scroll prev-body">
-    ${sel.status === 'review' ? `<div class="diag ok" style="background:var(--color-accent-subtle)"><div class="hd" style="color:var(--color-accent-text)">${icon('sparkle', 16)}${t('kb.learnedFrom', { n: sel.learned[0], agents: sel.learned[1] })}</div><div><button class="btn primary sm" data-act="approve">${t('kb.approve')}</button></div></div>` : ''}
+    ${sel.status === 'review' ? `<div class="diag ok" style="background:var(--color-bg-raised)"><div class="hd" style="color:var(--color-text-primary)">${icon('sparkle', 16)}${t('kb.learnedFrom', { n: sel.learned[0], agents: sel.learned[1] })}</div><div><button class="btn primary sm" data-act="approve">${t('kb.approve')}</button></div></div>` : ''}
     <span class="lbl">${t('kb.previewBot')}</span>
     <div class="bot-mock"><div class="q">${D.KB_PREVIEW.q}</div><div class="a">${D.KB_PREVIEW.a}</div><span class="src">${t('bot.source')}: <span class="num">${sel.id}</span></span></div>
     <span class="lbl">${t('kb.variants')}</span><div class="chips" style="flex-wrap:wrap">${D.KB_PREVIEW.variants.map((v) => `<span class="badge">${v}</span>`).join('')}</div>

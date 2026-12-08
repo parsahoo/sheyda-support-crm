@@ -30,7 +30,7 @@
   .start:focus-visible { outline: 3px solid var(--color-accent-text); outline-offset: 3px; }
   .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: var(--space-2); }
   .steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; column-gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border-subtle); }
-  .steps li::before { content: counter(s, persian); grid-row: span 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--color-accent-subtle); color: var(--color-accent-text); font-weight: 800; font-size: var(--font-size-lg); }
+  .steps li::before { content: counter(s, persian); grid-row: span 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--color-bg-raised); color: var(--color-text-primary); font-weight: 800; font-size: var(--font-size-lg); }
   .steps b { font-size: var(--font-size-md); }
   .steps span { color: var(--color-text-secondary); }
   code { font-size: 0.9em; direction: ltr; unicode-bidi: isolate; }
