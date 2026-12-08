@@ -125,6 +125,10 @@
 | FR-QUEUE-10 | R-L05 | ST-15 | TSK-025 | SCR-02 | e2e + unit |
 | FR-QUEUE-11 | R-Q04 | ST-40 | TSK-063 | SCR-12 | e2e + unit |
 | FR-QUEUE-12 | D-28 | ST-13 | TSK-021, TSK-022 | SCR-02 | e2e + unit |
+| FR-QUEUE-13 | D-51 | ST-09 | TSK-082, TSK-083 | SCR-02 | e2e + unit |
+| FR-QUEUE-14 | D-51 | ST-09 | TSK-082, TSK-083 | SCR-02 | e2e + unit |
+| FR-QUEUE-15 | D-51 | ST-09 | TSK-083 | SCR-02 | e2e |
+| FR-QUEUE-16 | FR-QUEUE-11 | ST-09 | TSK-014, TSK-083 | SCR-02 | e2e |
 | FR-REP-01 | R-L06 | ST-39 | TSK-062 | SCR-07 | e2e + unit |
 | FR-REP-02 | R-L13 | ST-45 | TSK-069 | SCR-09 | e2e + unit |
 | FR-UI-01 | R-U01 | ST-01 | TSK-001, TSK-002, TSK-003 | SCR-02, SCR-05, SCR-06, SCR-08 | e2e + unit |

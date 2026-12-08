@@ -43,6 +43,7 @@ const state = {
   route: '#/work',
   conv: 'CNV-20481',
   queueFilter: 'mine',
+  myEsc: D.MY_ESC,
   identity: 'unverified',
   composer: 'reply',
   theme: localStorage.getItem('proto.theme') ?? 'light',
@@ -174,18 +175,56 @@ function allQueue() {
 }
 function queueRows() {
   const f = state.queueFilter;
-  return allQueue().filter((q) => (f === 'mine' ? q.mine : f === 'unassigned' ? !q.mine : true));
+  const keep = { mine: (q) => q.mine, unassigned: (q) => !q.mine, callback: (q) => q.channel === 'callback', sla: (q) => q.mine && q.sla, all: () => true };
+  return allQueue().filter(keep[f] ?? keep.all);
+}
+// "Today" strip on top of the queue (FR-QUEUE-13..15): three numbers that each open their list, plus the active incident.
+function todayStrip(all) {
+  const sla = all.filter((x) => x.mine && x.sla).length;
+  const waiting = all.filter((x) => !x.mine && !x.live);
+  const longest = Math.max(0, ...waiting.map((x) => x.wait));
+  const answered = state.myEsc.filter((x) => x.unseen).length;
+  const open = state.myEsc.length + Object.values(state.flm).filter((x) => x.id).length;
+  const inc = D.INCIDENT;
+  const cur = state.flm[state.conv];
+  const canLink = D.ESC[state.conv]?.cat === inc.cat && !cur;
+  const incCount = inc.count + Object.values(state.flm).filter((x) => x.linked).length;
+  const stat = (attrs, v, k, sub, hot) => `<button class="stat${hot ? ' is-hot' : ''}" ${attrs}><span class="v num">${fa(v)}</span><span class="k">${k}</span><span class="s num">${sub}</span></button>`;
+  return `<section class="today" aria-label="${t('today.title')}">
+    <div class="today-h"><b>${t('today.title')}</b><span class="muted num">${t('today.resolved', { n: fa(D.TODAY.resolved) })}</span></div>
+    <div class="stats">
+      ${stat(`data-qf="sla" aria-pressed="${state.queueFilter === 'sla'}"`, sla, t('today.sla'), t('today.slaHint'), sla > 0)}
+      ${stat(`data-qf="unassigned" aria-pressed="${state.queueFilter === 'unassigned'}"`, waiting.length, t('today.waiting'), t('today.longest', { time: t('common.minutes', { n: longest }) }))}
+      ${stat('data-act="myEsc" aria-haspopup="dialog"', answered, t('today.escAnswered'), t('today.escTotal', { n: fa(open) }))}
+    </div>
+    <div class="incident" role="status">
+      <b>${icon('alertCircle', 16)}${t('today.incident')} · <span class="num">${inc.id}</span></b>
+      <p>${esc(inc.title)}</p>
+      <div class="inc-f"><span class="num">${t('today.incidentBody', { n: fa(incCount), since: inc.since })}</span>
+        ${canLink ? `<button class="btn secondary sm" data-act="linkSimilar">${t('today.incidentLink')}</button>` : cur?.linked ? `<span class="badge success">${t('today.incidentLinked')}</span>` : ''}</div></div>
+  </section>`;
+}
+function myEscDrawer() {
+  const fresh = Object.entries(state.flm).filter(([, x]) => x.id).map(([conv, x]) => ({ id: x.id, conv, name: allQueue().find((q) => q.id === conv)?.name ?? '', title: x.title ?? '', status: x.status, at: x.at, unseen: false }));
+  const rows = [...fresh, ...state.myEsc].map((x) => `<li class="esc-row">
+      <div class="flm-top"><span class="num">${x.id}</span>${x.unseen ? `<span class="badge accent">${t('today.new')}</span>` : ''}<span class="ph-sp"></span>${flmBadge(x.status)}</div>
+      <p>${esc(x.title)}</p>
+      <span class="hint">${esc(x.name)} · <span class="num">${x.conv} · ${x.at}</span></span></li>`).join('');
+  const d = dialog('dlg-myesc', t('today.myEsc'), rows ? `<ul class="esc-list">${rows}</ul>` : `<p class="muted">${t('today.escEmpty')}</p>`, `<button class="btn ghost" value="cancel">${t('common.close')}</button>`, 'drawer');
+  // Opening the list marks every answer as seen (FR-QUEUE-14).
+  d.addEventListener('close', () => { state.myEsc = state.myEsc.map((x) => ({ ...x, unseen: false })); render(); });
 }
 function workView() {
   const all = allQueue();
   const q = all.find((x) => x.id === state.conv);
   const isCall = q && q.id === D.CALL.id;
   const isChat = q && q.id === 'CNV-20481';
-  const counts = { mine: all.filter((x) => x.mine).length, unassigned: all.filter((x) => !x.mine).length, all: all.length };
+  const counts = { mine: all.filter((x) => x.mine).length, unassigned: all.filter((x) => !x.mine).length, callback: all.filter((x) => x.channel === 'callback').length, all: all.length };
   const queue = `
     <div class="pnl-h"><h2>${t('queue.title')}</h2><span class="badge">${fa(all.length)}</span></div>
+    ${todayStrip(all)}
     <div class="q-filters"><div class="chips" role="group" aria-label="${t('queue.title')}">
-      ${['mine', 'unassigned', 'all'].map((k) => `<button class="chip" data-qf="${k}" aria-pressed="${state.queueFilter === k}">${t(`queue.filters.${k}`)} <span class="n num">${fa(counts[k])}</span></button>`).join('')}
+      ${['mine', 'unassigned', 'callback', 'all'].map((k) => `<button class="chip" data-qf="${k}" aria-pressed="${state.queueFilter === k}">${t(`queue.filters.${k}`)} <span class="n num">${fa(counts[k])}</span></button>`).join('')}
     </div></div>
     <ul class="q-list scroll" role="listbox" aria-label="${t('queue.title')}">
       ${queueRows().map((r) => `<li class="q-row" role="option" tabindex="${r.id === state.conv ? 0 : -1}" data-conv="${r.id}" aria-selected="${r.id === state.conv}">
@@ -754,6 +793,7 @@ const ACTIONS = {
   sendOtp: () => { state.identity = 'sent'; render(); $('#otp')?.focus(); },
   followup: () => toast(t('conv.followUp')),
   convMenu: (el) => menu(el, [[t('conv.transfer'), 'forward', () => {}], [t('conv.call'), 'phone', () => {}], [t('conv.kbGap'), 'book', () => toast(t('conv.kbGap'))], [t('conv.block'), 'lock', () => {}, 'danger']]),
+  myEsc: myEscDrawer,
   linkSimilar: () => {
     const conv = state.conv;
     document.getElementById('dlg-flm')?.close();

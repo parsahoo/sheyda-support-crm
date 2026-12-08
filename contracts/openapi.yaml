@@ -272,11 +272,29 @@ paths:
       requestBody: { required: true, content: { application/json: { schema: { type: object, properties: { theme: { type: string, enum: [dark, light] }, panels: { type: object } } } } } }
       responses: { '204': { description: Saved } }
 
+  /api/v1/me/today:
+    get:
+      tags: [conversations]
+      description: '"Today" strip numbers for the signed-in agent (FR-QUEUE-13..15). No ranking, no per-agent CSAT.'
+      responses:
+        '200': { description: Today summary, content: { application/json: { schema: { type: object, required: [resolvedToday, slaNear, waiting, longestWaitSec, escalationsOpen, escalationsUpdated], properties: { resolvedToday: { type: integer }, slaNear: { type: integer }, waiting: { type: integer }, longestWaitSec: { type: integer }, escalationsOpen: { type: integer }, escalationsUpdated: { type: integer }, incident: { type: object, nullable: true, properties: { flamingoId: { type: string }, category: { type: string }, title: { type: string }, conversationCount: { type: integer }, since: { type: string, format: date-time } } } } } } } }
+        '401': { $ref: '#/components/responses/Error' }
+  /api/v1/me/escalations:
+    get:
+      tags: [conversations]
+      description: Open escalations created by the signed-in agent, newest change first (FR-QUEUE-14).
+      responses:
+        '200': { description: My escalations, content: { application/json: { schema: { type: array, items: { type: object, required: [flamingoId, conversationId, status, updatedAt, unseen], properties: { flamingoId: { type: string }, conversationId: { type: string }, title: { type: string }, status: { $ref: '#/components/schemas/FlamingoStatus' }, updatedAt: { type: string, format: date-time }, unseen: { type: boolean } } } } } } }
+        '401': { $ref: '#/components/responses/Error' }
+  /api/v1/me/escalations/seen:
+    post:
+      tags: [conversations]
+      responses: { '204': { description: All marked seen }, '401': { $ref: '#/components/responses/Error' } }
   /api/v1/conversations:
     get:
       tags: [conversations]
       parameters:
-        - { name: view, in: query, required: true, schema: { type: string, enum: [mine, unassigned, all, unanswered, followup, closed] } }
+        - { name: view, in: query, required: true, schema: { type: string, enum: [mine, unassigned, callback, sla, all, unanswered, followup, closed] } }
         - $ref: '#/components/parameters/Cursor'
         - $ref: '#/components/parameters/Limit'
       responses:

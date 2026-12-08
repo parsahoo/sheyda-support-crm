@@ -45,6 +45,8 @@
 | TSK-010 | ST-06 | FE | 1 | SCR-01 login UI (two steps, OtpInput) |
 | TSK-014 | ST-09 | BE | 2 | Queue API (views, ordering, counts) + Socket.IO queue.updated |
 | TSK-015 | ST-09 | FE | 2 | QueuePanel UI (filters, rows, J/K, skeleton, empty state) |
+| TSK-082 | ST-09 | BE | 1 | Today summary + my escalations API |
+| TSK-083 | ST-09 | FE | 1.5 | TodayStrip UI (stats, incident card, my escalations drawer) |
 | TSK-016 | ST-10 | BE | 1 | Take with optimistic lock (If-Match) and capacity rule |
 | TSK-017 | ST-11 | BE | 1 | Messages API + internal note + macros expansion |
 | TSK-018 | ST-11 | FE | 2.5 | ConversationPane: thread, composer (reply/note tabs, # macros, draft persistence) |

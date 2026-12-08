@@ -72,6 +72,8 @@ Sub-task,TSK-012,ST-08,AuditLog service (append-only grant) and interceptor for 
 Sub-task,TSK-013,ST-09,Prisma schema + migrations from contracts/schema.prisma; seed script with synthetic data,,Medium,sheyda-crm BE,1.5,S1,BE,v1,
 Sub-task,TSK-014,ST-09,"Queue API (views, ordering, counts) + Socket.IO queue.updated",,Medium,sheyda-crm BE,2,S2,BE,v1,
 Sub-task,TSK-015,ST-09,"QueuePanel UI (filters, rows, J/K, skeleton, empty state)",,Medium,sheyda-crm FE,2,S2,FE,v1,
+Sub-task,TSK-082,ST-09,"Today summary + my escalations API (/me/today, /me/escalations, seen)",,High,sheyda-crm BE,1,S2,BE,v1,
+Sub-task,TSK-083,ST-09,"TodayStrip UI (stats as filters, incident card, my escalations drawer, callback chip)",,High,sheyda-crm FE,1.5,S2,FE,v1,
 Sub-task,TSK-016,ST-10,Take with optimistic lock (If-Match) and capacity rule,,Medium,sheyda-crm BE,1,S2,BE,v1,
 Sub-task,TSK-017,ST-11,Messages API + internal note + macros expansion,,Medium,sheyda-crm BE,1,S2,BE,v1,
 Sub-task,TSK-018,ST-11,"ConversationPane: thread, composer (reply/note tabs, # macros, draft persistence)",,Medium,sheyda-crm FE,2.5,S2,FE,v1,

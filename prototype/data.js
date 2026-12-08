@@ -42,6 +42,15 @@ export const CUSTOMER = {
 
 export const SIMILAR = { id: 'FLM-1031', title: 'پرداخت موفق · اشتراک فعال نشد · درگاه بانک', count: 14 };
 
+// "Today" strip (FR-QUEUE-13..15): my earlier escalations and the active incident. Synthetic.
+export const MY_ESC = [
+  { id: 'FLM-1038', conv: 'CNV-20455', name: 'کاوه رضایی', title: 'اینترنت رایگان · ایرانسل · اشتراک فعال نشد', status: 'needs_info', at: '۱۰:۳۱', unseen: true },
+  { id: 'FLM-1027', conv: 'CNV-20412', name: 'سمیرا نادری', title: 'پخش زنده روی اندروید TV قطع می‌شود', status: 'fixed', at: '۰۹:۵۸', unseen: true },
+  { id: 'FLM-1040', conv: 'CNV-20458', name: 'امید کاظمی', title: 'پرداخت دوبار کسر شد', status: 'in_review', at: '۱۰:۱۲', unseen: false },
+];
+export const INCIDENT = { id: 'FLM-1031', cat: 'C2', title: 'پرداخت موفق · اشتراک فعال نشد · درگاه بانک', count: 14, since: '۰۹:۴۰' };
+export const TODAY = { resolved: 11 };
+
 // Escalation context per conversation (FR-FLM-02). Required keys and destination follow contracts/category-fields.json.
 // src: where the prefilled value came from (file = customer file, conversation = chat thread, agent = typed by the agent).
 export const ESC = {
