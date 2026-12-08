@@ -31,12 +31,10 @@ export const THREAD = [
 
 export const CUSTOMER = {
   id: 'CUS-118204', name: 'نگار احمدی', phone: '۰۹۱۲•••۷۳۰۴', phone2: '۰۹۳۵•••۱۱۸۰',
+  email: 'ne•••@example.com', account: 'active', joined: '۱۱ اردیبهشت ۱۴۰۳',
   plan: 'یک‌ماهه', until: '—', source: 'درگاه بانک',
   diagTime: '۱۰:۰۲',
-  txns: [
-    { label: 'خرید اشتراک یک‌ماهه', amount: '۲۴۹٬۰۰۰ تومان', at: 'امروز ۱۰:۰۲', status: 'success' },
-    { label: 'خرید اشتراک یک‌ماهه', amount: '۲۴۹٬۰۰۰ تومان', at: '۱۲ مهر', status: 'success' },
-  ],
+  txns: ['TX-9001', 'TX-8874', 'TX-8410'],
   devices: ['تلویزیون سامسونگ · Tizen', 'اندروید · نسخهٔ ۵.۸'],
   tickets: [{ id: 'FLM-1018', title: 'زیرنویس فیلم', status: 'fixed' }],
   history: [{ at: '۱۲ مهر', cat: 'B1', outcome: 'resolved' }],
@@ -55,6 +53,7 @@ export const ESC = {
       { key: 'gateway', value: 'سامان', src: 'file', required: true },
       { key: 'amountToman', value: '۲۴۹٬۰۰۰', src: 'file', required: true },
       { key: 'paidAt', value: 'امروز ۱۰:۰۲', src: 'file', required: true },
+      { key: 'gatewayRef', value: '۶۱۰۲۴۸۸۳۷۱۵۹', src: 'file', required: false },
     ],
   },
   'CNV-20490': {
@@ -79,9 +78,10 @@ export const CALL = { id: 'CNV-20490', cat: 'C1', name: 'مهدی رستمی', p
 // Caller's file, opened automatically when the call is answered (screen pop, FR-CALL-01).
 export const CALLER = {
   id: 'CUS-120577', name: 'مهدی رستمی', phone: '۰۹۱۹•••۲۲۰۶', phone2: '۰۲۱•••۴۴۱۸',
+  email: 'ma•••@example.com', account: 'active', joined: '۲ آذر ۱۴۰۲',
   plan: 'سه‌ماهه', until: '۲۰ بهمن', source: 'اپ اندروید',
   diag: { key: 'tvLoginFailed', n: 3, time: '۱۰:۵۰' },
-  txns: [{ label: 'خرید اشتراک سه‌ماهه', amount: '۵۹۹٬۰۰۰ تومان', at: '۲۸ آبان', status: 'success' }],
+  txns: ['TX-8655'],
   devices: ['تلویزیون ال‌جی · webOS', 'آیفون · نسخهٔ ۵.۷'],
   tickets: [],
   history: [{ at: '۳ روز پیش', cat: 'C1', outcome: 'resolved' }],
@@ -105,12 +105,51 @@ export const AI = {
 };
 
 export const CUSTOMERS = [
-  { name: 'نگار احمدی', phone: '۰۹۱۲•••۷۳۰۴', sub: 'inactive', last: 'امروز ۱۰:۳۹', ticket: '—' },
-  { name: 'مهدی رستمی', phone: '۰۹۱۹•••۲۲۰۶', sub: 'active', last: '۳ روز پیش', ticket: '—' },
-  { name: 'رضا کریمی', phone: '۰۹۱۰•••۵۵۱۲', sub: 'active', last: 'امروز ۱۰:۵۱', ticket: '—' },
-  { name: 'زهرا صادقی', phone: '۰۹۳۶•••۸۰۴۱', sub: 'active', last: 'دیروز', ticket: 'FLM-1027' },
-  { name: 'علی موسوی', phone: '۰۹۱۷•••۹۹۰۳', sub: 'inactive', last: 'امروز ۰۹:۵۸', ticket: '—' },
-  { name: 'پریا جعفری', phone: '۰۹۰۱•••۳۳۷۵', sub: 'active', last: 'امروز ۱۰:۴۸', ticket: 'FLM-1031' },
+  { id: 'CUS-118204', name: 'نگار احمدی', phone: '۰۹۱۲•••۷۳۰۴', email: 'ne•••@example.com', acct: 'active', sub: 'inactive', last: 'امروز ۱۰:۳۹', ticket: '—' },
+  { id: 'CUS-120577', name: 'مهدی رستمی', phone: '۰۹۱۹•••۲۲۰۶', email: 'ma•••@example.com', acct: 'active', sub: 'active', last: '۳ روز پیش', ticket: '—' },
+  { id: 'CUS-119930', name: 'رضا کریمی', phone: '۰۹۱۰•••۵۵۱۲', email: 're•••@example.com', acct: 'active', sub: 'active', last: 'امروز ۱۰:۵۱', ticket: '—' },
+  { id: 'CUS-104417', name: 'زهرا صادقی', phone: '۰۹۳۶•••۸۰۴۱', email: 'za•••@example.com', acct: 'active', sub: 'active', last: 'دیروز', ticket: 'FLM-1027' },
+  { id: 'CUS-131402', name: 'علی موسوی', phone: '۰۹۱۷•••۹۹۰۳', email: 'al•••@example.com', acct: 'active', sub: 'inactive', last: 'امروز ۰۹:۵۸', ticket: '—' },
+  { id: 'CUS-127765', name: 'پریا جعفری', phone: '۰۹۰۱•••۳۳۷۵', email: 'pa•••@example.com', acct: 'active', sub: 'active', last: 'امروز ۱۰:۴۸', ticket: 'FLM-1031' },
+  { id: 'CUS-098812', name: 'کیان رحمانی', phone: '۰۹۳۹•••۶۰۲۷', email: 'ki•••@example.com', acct: 'blocked', sub: 'inactive', last: '۲ هفته پیش', ticket: '—' },
+];
+
+// Admin panel data (synthetic; read via SheydaAccountAdapter / SheydaCatalogAdapter, D-38). Amounts already converted from Rial.
+// No value here comes from the real admin panel.
+export const TXNS = [
+  { id: 'TX-9001', ref: '۸۴۷۲۱۰۳۹۵۶۲۱', gatewayRef: '۶۱۰۲۴۸۸۳۷۱۵۹', cust: 'CUS-118204', phone: '۰۹۱۲•••۷۳۰۴', plan: 'یک‌ماهه', amount: 249000, method: 'bank_gateway', gateway: 'سامان', status: 'success', at: 'امروز ۱۰:۰۲', today: true },
+  { id: 'TX-9004', ref: '۸۴۷۲۱۰۴۴۱۸۰۷', gatewayRef: '۷۳۳۰۹۱۵۵۲۰۴۸', cust: 'CUS-131402', phone: '۰۹۱۷•••۹۹۰۳', plan: 'سه‌ماهه', amount: 599000, method: 'bank_gateway', gateway: 'ملت', status: 'pending', at: 'امروز ۱۰:۱۸', minutes: 35, today: true },
+  { id: 'TX-9007', ref: '۸۴۷۲۱۰۴۶۲۲۳۹', gatewayRef: '۵۵۸۱۰۲۲۴۷۶۶۰', cust: null, phone: '۰۹۳۰•••۵۱۲۸', plan: 'یک‌ماهه', amount: 249000, method: 'bank_gateway', gateway: 'پارسیان', status: 'success', at: 'امروز ۱۰:۲۵', today: true },
+  { id: 'TX-9010', ref: '۸۴۷۲۱۰۴۷۰۰۵۱', gatewayRef: '—', cust: 'CUS-127765', phone: '۰۹۰۱•••۳۳۷۵', plan: 'یک‌ماهه', amount: 249000, method: 'bank_gateway', gateway: 'سامان', status: 'failed', at: 'امروز ۱۰:۳۱', today: true },
+  { id: 'TX-9012', ref: '۸۴۷۲۱۰۴۸۹۹۱۲', gatewayRef: '—', cust: 'CUS-119930', phone: '۰۹۱۰•••۵۵۱۲', plan: 'شش‌ماهه', amount: 0, method: 'gift_code', gateway: '—', status: 'success', at: 'امروز ۱۰:۴۰', today: true },
+  { id: 'TX-9015', ref: '۸۴۷۲۱۰۵۰۲۲۷۴', gatewayRef: '—', cust: 'CUS-104417', phone: '۰۹۳۶•••۸۰۴۱', plan: 'یک‌ماهه', amount: 249000, method: 'wallet', gateway: 'کیف پول شیدا', status: 'success', at: 'امروز ۱۰:۴۴', today: true },
+  { id: 'TX-8874', ref: '۸۴۶۹۹۲۱۰۳۳۸۴', gatewayRef: '۴۰۰۲۷۱۸۸۳۹۰۱', cust: 'CUS-118204', phone: '۰۹۱۲•••۷۳۰۴', plan: 'یک‌ماهه', amount: 249000, method: 'bank_gateway', gateway: 'سامان', status: 'success', at: '۱۲ مهر' },
+  { id: 'TX-8410', ref: '۸۴۶۲۰۳۳۸۱۱۹۰', gatewayRef: '—', cust: 'CUS-118204', phone: '۰۹۱۲•••۷۳۰۴', plan: 'سه‌ماهه', amount: 0, method: 'gift_code', gateway: '—', status: 'success', at: '۳ تیر' },
+  { id: 'TX-8655', ref: '۸۴۶۵۵۰۱۹۸۲۴۳', gatewayRef: '۳۹۸۸۱۰۲۷۴۵۵۱', cust: 'CUS-120577', phone: '۰۹۱۹•••۲۲۰۶', plan: 'سه‌ماهه', amount: 599000, method: 'bank_gateway', gateway: 'ملت', status: 'success', at: '۲۸ آبان' },
+];
+
+export const GIFTS = [
+  { code: 'ALF-7KQ2WZ', group: 'ALF-2405', partner: 'باشگاه مشتریان آلفا', plan: 'سه‌ماهه', discount: 100, expires: '۳۱ خرداد ۱۴۰۶', max: 1, used: 1, status: 'used', usedBy: 'CUS-118204', usedPhone: '۰۹۱۲•••۷۳۰۴', usedAt: '۳ تیر ۱۴۰۵' },
+  { code: 'ALF-M3T8PX', group: 'ALF-2405', partner: 'باشگاه مشتریان آلفا', plan: 'سه‌ماهه', discount: 100, expires: '۳۱ خرداد ۱۴۰۶', max: 1, used: 0, status: 'active' },
+  { code: 'NWZ-9RB4LC', group: 'NWZ-1405', partner: 'کمپین نوروز ۱۴۰۵', plan: 'یک‌ماهه', discount: 50, expires: '۱۵ فروردین ۱۴۰۵', max: 1, used: 0, status: 'expired' },
+  { code: 'NWZ-2HD7QE', group: 'NWZ-1405', partner: 'کمپین نوروز ۱۴۰۵', plan: 'یک‌ماهه', discount: 50, expires: '۱۵ فروردین ۱۴۰۵', max: 1, used: 0, status: 'expired' },
+  { code: 'BTA-6YW1NS', group: 'BTA-0903', partner: 'شرکت بتا (کارکنان)', plan: 'شش‌ماهه', discount: 100, expires: '۳۰ آذر ۱۴۰۶', max: 1, used: 1, status: 'used', usedBy: 'CUS-119930', usedPhone: '۰۹۱۰•••۵۵۱۲', usedAt: 'امروز ۱۰:۴۰' },
+  { code: 'BTA-4FG8VK', group: 'BTA-0903', partner: 'شرکت بتا (کارکنان)', plan: 'شش‌ماهه', discount: 100, expires: '۳۰ آذر ۱۴۰۶', max: 1, used: 0, status: 'active' },
+];
+
+export const CONTENT = [
+  { id: 'CNT-5521', fa: 'شب‌های بی‌پایان', en: 'Endless Nights', type: 'movie', year: '۱۴۰۳', age: '+۱۵', status: 'active', screening: 'on_site' },
+  { id: 'CNT-5530', fa: 'خانهٔ کنار دریا', en: 'The House by the Sea', type: 'series', year: '۱۴۰۴', age: '+۱۲', status: 'active', screening: 'on_site', episodes: [8, 12] },
+  { id: 'CNT-5544', fa: 'ردپا', en: 'Footprint', type: 'movie', year: '۱۴۰۵', age: '+۱۸', status: 'active', screening: 'coming_soon' },
+  { id: 'CNT-5402', fa: 'آخرین ایستگاه', en: 'Last Station', type: 'movie', year: '۱۴۰۱', age: '+۱۲', status: 'inactive', screening: 'hidden' },
+  { id: 'CNT-5561', fa: 'جادهٔ طولانی', en: 'The Long Road', type: 'movie', year: '۲۰۲۶', age: '+۱۵', status: 'active', screening: 'on_site' },
+  { id: 'CNT-5377', fa: 'کوچهٔ اقاقیا', en: 'Acacia Alley', type: 'series', year: '۱۴۰۲', age: 'همه', status: 'active', screening: 'on_site', episodes: [24, 24] },
+];
+
+// Stream keys are never part of this shape (D-39).
+export const LIVE = [
+  { id: 'LIV-01', title: 'کانال خانواده', published: true, status: 'active', access: 'free' },
+  { id: 'LIV-02', title: 'کانال ورزش', published: false, status: 'inactive', access: 'subscription' },
 ];
 
 export const AGENTS = [

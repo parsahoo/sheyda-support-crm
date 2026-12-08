@@ -21,6 +21,7 @@
 | EP-11 | اقدام، ضبط و گزارش | Actions, recording & reports | v2 | فعال‌سازی دستی، ضبط، گزارش‌ها، تماس برگشتی | 11 |
 | EP-12 | ربات ابزاردار | Tool-using bot | v3 | ربات C2، B4، کد هدیه، تحویل | 8.5 |
 | EP-13 | دستیار و یادگیری | Agent assist & learning | v3 | پیشنهاد، یادگیری خودکار، کیفیت دستیار | 10 |
+| EP-14 | استعلام و پیوند پنل مدیریت | Admin panel lookups & links | v1 + v2 | دادهٔ تکمیلی تراکنش، لینک پنل با لاگ، صفحهٔ استعلام، کد هدیه، کاتالوگ، کانال زنده (D-37..D-42) | 12.5 |
 
 ## ۲. ظرفیت در برابر برنامه (Capacity check)
 
@@ -30,9 +31,9 @@
 | S2 | 9 | 9 | 18 | ۱۸ | در ظرفیت |
 | S3 | 9 | 9 | 18 | ۱۸ | در ظرفیت |
 | S4 | 8.5 | 9 | 17.5 | ۱۸ | در ظرفیت |
-| S5 | 8.5 | 7 | 15.5 | ۱۸ | در ظرفیت |
-| S6 | 0 | 5 | 5 | ۱۸ | در ظرفیت |
-| S7 | 3 | 3 | 6 | ۱۸ | در ظرفیت |
+| S5 | 9 | 9 | 18 | ۱۸ | در ظرفیت (با EP-14) |
+| S6 | 4 | 8 | 12 | ۱۸ | در ظرفیت (با EP-14) |
+| S7 | 4 | 5.5 | 9.5 | ۱۸ | در ظرفیت (با EP-14) |
 | S8 | 2 | 5 | 7 | ۱۸ | در ظرفیت |
 | S9 | 3 | 6.5 | 9.5 | ۱۸ | در ظرفیت |
 | S10 | 2 | 0 | 2 | ۱۸ | در ظرفیت |
@@ -540,6 +541,85 @@
 | تسک | شرح | نقش | روز | اسپرینت |
 |---|---|---|---|---|
 | TSK-069 | Assistant quality page + kill switch + gate auto-downgrade | FE | 2 | S10 |
+
+### EP-14 — استعلام و پیوند پنل مدیریت (Admin panel lookups & links) · v1 + v2
+
+منبع: `09-admin-panel-merge.md`. ن۱ فقط ST-46 و ST-47 (D-42).
+
+**ST-46** · P0 · P-02 — به‌عنوان اپراتور، می‌خواهم کد پیگیری درگاه، روش پرداخت و پرداخت‌های در حال انجام را در پرونده ببینم
+
+- نیازها: FR-CASE-01, FR-CASE-06
+- صفحه‌ها: SCR-02 · جریان‌ها: FL-01, FL-13
+- معیار پذیرش: همهٔ Given/When/Then نیازهای بالا در `01-prd.md` §۷ و صفحه‌ها در `03-screens/` + تست E2E جریان‌های بالا سبز + axe بدون خطای serious.
+
+| تسک | شرح | نقش | روز | اسپرینت |
+|---|---|---|---|---|
+| TSK-070 | Extend SheydaAccountAdapter: gatewayRef, paymentMethod, pending, account email/status, Rial→Toman; mock data | BE | 1.5 | S5 |
+
+**ST-47** · P0 · P-02 — به‌عنوان اپراتور، می‌خواهم از هر رکورد به همان صفحه در پنل مدیریت بروم تا دادهٔ کامل را ببینم
+
+- نیازها: FR-CASE-14
+- صفحه‌ها: SCR-02, SCR-05, SCR-15 · جریان‌ها: FL-13
+- معیار پذیرش: همهٔ Given/When/Then نیازهای بالا در `01-prd.md` §۷ و صفحه‌ها در `03-screens/` + تست E2E جریان‌های بالا سبز + axe بدون خطای serious.
+
+| تسک | شرح | نقش | روز | اسپرینت |
+|---|---|---|---|---|
+| TSK-075 | POST /audit/admin-link + SHEYDA_ADMIN_URL/SHEYDA_ADMIN_PATHS config (D-41) | BE | 0.5 | S5 |
+| TSK-076 | AdminLink component (new tab, audit call, hidden when unset) in file and customers | FE | 0.5 | S5 |
+
+**ST-48** · P0 · P-02 — به‌عنوان اپراتور، می‌خواهم جزئیات تراکنش و کدهای هدیهٔ مشتری را در پرونده ببینم
+
+- نیازها: FR-CASE-12, FR-CASE-13, FR-CASE-02
+- صفحه‌ها: SCR-02, SCR-15 · جریان‌ها: FL-13
+- معیار پذیرش: همهٔ Given/When/Then نیازهای بالا در `01-prd.md` §۷ و صفحه‌ها در `03-screens/` + تست E2E جریان‌های بالا سبز + axe بدون خطای serious.
+
+| تسک | شرح | نقش | روز | اسپرینت |
+|---|---|---|---|---|
+| TSK-071 | File sections (account, gift codes) + transaction drawer with copy buttons | FE | 1.5 | S6 |
+| TSK-072 | Diagnosis rule paymentPending + customer gift-codes API | BE | 0.5 | S6 |
+
+**ST-49** · P0 · P-02 — به‌عنوان اپراتور، می‌خواهم تراکنش یا کد هدیه را بدون مشتری مشخص استعلام کنم
+
+- نیازها: FR-LOOK-01, FR-LOOK-02, FR-LOOK-03, FR-LOOK-06
+- صفحه‌ها: SCR-15 · جریان‌ها: FL-13
+- معیار پذیرش: همهٔ Given/When/Then نیازهای بالا در `01-prd.md` §۷ و صفحه‌ها در `03-screens/` + تست E2E جریان‌های بالا سبز + axe بدون خطای serious.
+
+| تسک | شرح | نقش | روز | اسپرینت |
+|---|---|---|---|---|
+| TSK-073 | Lookup API: transactions and gift codes with filters, cursor, 60s cache | BE | 1.5 | S6 |
+| TSK-074 | Lookup page (SCR-15): tabs, live filters, table, drawer, states | FE | 2 | S6 |
+
+**ST-50** · P0 · P-02 — به‌عنوان اپراتور، می‌خواهم با کد درگاه، ایمیل، کد هدیه و عنوان محتوا جست‌وجو کنم
+
+- نیازها: FR-CONV-07
+- صفحه‌ها: SCR-04 · جریان‌ها: FL-13, FL-14
+- معیار پذیرش: همهٔ Given/When/Then نیازهای بالا در `01-prd.md` §۷ و صفحه‌ها در `03-screens/` + تست E2E جریان‌های بالا سبز + axe بدون خطای serious.
+
+| تسک | شرح | نقش | روز | اسپرینت |
+|---|---|---|---|---|
+| TSK-077 | Search: transactions, gift codes, content groups + email | BE | 1 | S6 |
+| TSK-078 | Palette groups and drawer routing | FE | 0.5 | S6 |
+
+**ST-51** · P1 · P-02 — به‌عنوان اپراتور، می‌خواهم وضعیت یک فیلم یا سریال را ببینم و ارجاع B1 با عنوان درست بدهم
+
+- نیازها: FR-LOOK-04, FR-FLM-02
+- صفحه‌ها: SCR-15, SCR-14 · جریان‌ها: FL-14
+- معیار پذیرش: همهٔ Given/When/Then نیازهای بالا در `01-prd.md` §۷ و صفحه‌ها در `03-screens/` + تست E2E جریان‌های بالا سبز + axe بدون خطای serious.
+
+| تسک | شرح | نقش | روز | اسپرینت |
+|---|---|---|---|---|
+| TSK-079 | SheydaCatalogAdapter interface + mock + live + lookup/content API | BE | 1.5 | S7 |
+| TSK-080 | Content tab + contentTitle suggestions in escalation | FE | 1 | S7 |
+
+**ST-52** · P1 · P-02 — به‌عنوان اپراتور، می‌خواهم وضعیت کانال‌های زنده را ببینم
+
+- نیازها: FR-LOOK-05
+- صفحه‌ها: SCR-15 · جریان‌ها: —
+- معیار پذیرش: همهٔ Given/When/Then نیازهای بالا در `01-prd.md` §۷ و صفحه‌ها در `03-screens/` + تست E2E جریان‌های بالا سبز + axe بدون خطای serious.
+
+| تسک | شرح | نقش | روز | اسپرینت |
+|---|---|---|---|---|
+| TSK-081 | Live channels lookup + contract test: no stream key (D-39) | BE | 1 | S7 |
 
 ## ۴. تعریف «انجام شد» (Definition of Done)
 

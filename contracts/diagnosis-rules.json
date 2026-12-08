@@ -3,25 +3,52 @@
   "rules": [
     {
       "id": "paid-not-active",
-      "when": { "lastSuccessfulTxnWithinHours": 24, "subscriptionActive": false },
+      "when": {
+        "lastSuccessfulTxnWithinHours": 24,
+        "subscriptionActive": false
+      },
       "messageKey": "case.diagnosis.paidNotActive",
-      "params": ["lastSuccessfulTxn.paidAt"],
+      "params": [
+        "lastSuccessfulTxn.paidAt"
+      ],
+      "tone": "warning",
+      "suggestedCategory": "C2"
+    },
+    {
+      "id": "payment-pending",
+      "when": {
+        "pendingTxnOlderThanMinutes": 15
+      },
+      "messageKey": "case.diagnosis.paymentPending",
+      "params": [
+        "pendingTxn.createdAt",
+        "pendingTxn.gateway"
+      ],
       "tone": "warning",
       "suggestedCategory": "C2"
     },
     {
       "id": "isp-eligible-inactive",
-      "when": { "ispEligible": true, "subscriptionActive": false },
+      "when": {
+        "ispEligible": true,
+        "subscriptionActive": false
+      },
       "messageKey": "case.diagnosis.ispEligibleInactive",
-      "params": ["isp.name"],
+      "params": [
+        "isp.name"
+      ],
       "tone": "warning",
       "suggestedCategory": "B4"
     },
     {
       "id": "active-ok",
-      "when": { "subscriptionActive": true },
+      "when": {
+        "subscriptionActive": true
+      },
       "messageKey": "case.diagnosis.activeOk",
-      "params": ["subscription.endsAt"],
+      "params": [
+        "subscription.endsAt"
+      ],
       "tone": "success",
       "suggestedCategory": null
     },

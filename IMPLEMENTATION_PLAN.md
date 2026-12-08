@@ -89,7 +89,7 @@
 | TSK-047 | ST-29 | BE | 1.5 | KB CRUD API with versions and soft delete |
 | TSK-048 | ST-29 | FE | 3 | KB list (responsive columns) + editor drawer + preview panel |
 
-## S5 · ۱۷ بهمن تا ۳۰ بهمن ۱۴۰۵ (2027-02-06 → 2027-02-19) · FE 8.5 / BE 7 روز
+## S5 · ۱۷ بهمن تا ۳۰ بهمن ۱۴۰۵ (2027-02-06 → 2027-02-19) · FE 9 / BE 9 روز
 
 | تسک | داستان | نقش | روز | شرح |
 |---|---|---|---|---|
@@ -102,20 +102,32 @@
 | TSK-057 | ST-35 | FE | 1.5 | Chat widget (SCR-13) without bot |
 | TSK-058 | ST-36 | FE | 2.5 | Settings pages (hours, users, SLA, macros, audit) |
 | TSK-059 | ST-36 | BE | 1.5 | Settings APIs |
+| TSK-070 | ST-46 | BE | 1.5 | Extend SheydaAccountAdapter: gatewayRef, paymentMethod, pending, account email/status (D-38) |
+| TSK-075 | ST-47 | BE | 0.5 | Admin-link audit endpoint + env paths (D-41) |
+| TSK-076 | ST-47 | FE | 0.5 | AdminLink component in file and customers |
 
-## S6 · ۱ اسفند تا ۱۴ اسفند ۱۴۰۵ (2027-02-20 → 2027-03-05) · FE 0 / BE 5 روز
+## S6 · ۱ اسفند تا ۱۴ اسفند ۱۴۰۵ (2027-02-20 → 2027-03-05) · FE 4 / BE 8 روز
 
 | تسک | داستان | نقش | روز | شرح |
 |---|---|---|---|---|
 | TSK-060 | ST-37 | BE | 2 | Activation API (idempotent, 20/day, audit) + dialog |
 | TSK-061 | ST-38 | BE | 3 | Recording announce + retention job + transcript masking |
+| TSK-071 | ST-48 | FE | 1.5 | File sections (account, gift codes) + transaction drawer |
+| TSK-072 | ST-48 | BE | 0.5 | paymentPending rule + customer gift-codes API |
+| TSK-073 | ST-49 | BE | 1.5 | Lookup API: transactions, gift codes |
+| TSK-074 | ST-49 | FE | 2 | Lookup page SCR-15 |
+| TSK-077 | ST-50 | BE | 1 | Search groups: transactions, gift codes, content, email |
+| TSK-078 | ST-50 | FE | 0.5 | Palette groups + drawer routing |
 
-## S7 · ۱۵ اسفند تا ۲۸ اسفند ۱۴۰۵ (2027-03-06 → 2027-03-19) · FE 3 / BE 3 روز
+## S7 · ۱۵ اسفند تا ۲۸ اسفند ۱۴۰۵ (2027-03-06 → 2027-03-19) · FE 4 / BE 5.5 روز
 
 | تسک | داستان | نقش | روز | شرح |
 |---|---|---|---|---|
 | TSK-062 | ST-39 | FE | 3 | Reports API + SCR-07 charts + CSV |
 | TSK-063 | ST-40 | BE | 3 | Callback queue + My requests (OTP) + two-way notes + category guide |
+| TSK-079 | ST-51 | BE | 1.5 | SheydaCatalogAdapter + content lookup API |
+| TSK-080 | ST-51 | FE | 1 | Content tab + contentTitle suggestions |
+| TSK-081 | ST-52 | BE | 1 | Live channels lookup (no stream key contract test) |
 
 ## S8 · ۱۴ فروردین تا ۲۷ فروردین ۱۴۰۶ (2027-04-03 → 2027-04-16) · FE 2 / BE 5 روز
 

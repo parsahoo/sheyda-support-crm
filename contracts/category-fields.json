@@ -4,26 +4,27 @@
   "description": "Required escalation fields per category (FR-FLM-02). taxonomyVersion 1 (D-21). Field keys are camelCase; labels live in locales/fa.json under flm.fields.*",
   "taxonomyVersion": 1,
   "fields": {
-    "trackingCode": { "type": "string", "pattern": "^[0-9]{12}$", "source": "case.transactions" },
-    "gateway": { "type": "string", "enum": ["saman", "mellat", "parsian", "zarinpal", "other"], "source": "case.transactions" },
-    "amountToman": { "type": "integer", "minimum": 0, "source": "case.transactions" },
-    "paidAt": { "type": "string", "format": "date-time", "source": "case.transactions" },
-    "isp": { "type": "string", "source": "case.isp" },
-    "giftCode": { "type": "string", "maxLength": 32, "source": "agent" },
-    "deviceModel": { "type": "string", "maxLength": 64, "source": "case.devices" },
-    "appVersion": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+){1,3}$", "source": "case.devices" },
-    "errorCode": { "type": "string", "maxLength": 16, "source": "case.devices" },
-    "contentTitle": { "type": "string", "maxLength": 120, "source": "agent" },
-    "affectedCustomers": { "type": "integer", "minimum": 1, "source": "system" }
+    "trackingCode": {"type": "string", "pattern": "^[0-9]{12}$", "source": "case.transactions"},
+    "gateway": {"type": "string", "enum": ["saman", "mellat", "parsian", "zarinpal", "other"], "source": "case.transactions"},
+    "amountToman": {"type": "integer", "minimum": 0, "source": "case.transactions"},
+    "paidAt": {"type": "string", "format": "date-time", "source": "case.transactions"},
+    "gatewayRef": {"type": "string", "maxLength": 64, "source": "case.transactions"},
+    "isp": {"type": "string", "source": "case.isp"},
+    "giftCode": {"type": "string", "maxLength": 32, "source": "agent"},
+    "deviceModel": {"type": "string", "maxLength": 64, "source": "case.devices"},
+    "appVersion": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+){1,3}$", "source": "case.devices"},
+    "errorCode": {"type": "string", "maxLength": 16, "source": "case.devices"},
+    "contentTitle": {"type": "string", "maxLength": 120, "source": "agent"},
+    "affectedCustomers": {"type": "integer", "minimum": 1, "source": "system"}
   },
   "categories": {
-    "C1": { "required": ["deviceModel"], "destination": "backend" },
-    "C2": { "required": ["trackingCode", "gateway", "amountToman", "paidAt"], "destination": "finance" },
-    "B1": { "required": ["contentTitle"], "destination": "content" },
-    "B3": { "required": ["giftCode"], "destination": "backend" },
-    "B4": { "required": ["isp"], "destination": "backend" },
-    "TV": { "required": ["deviceModel", "appVersion", "errorCode"], "destination": "playback" },
-    "F2": { "required": [], "destination": null },
-    "UNK": { "required": [], "destination": "backend" }
+    "C1": {"required": ["deviceModel"], "destination": "backend"},
+    "C2": {"required": ["trackingCode", "gateway", "amountToman", "paidAt"], "destination": "finance", "optional": ["gatewayRef"]},
+    "B1": {"required": ["contentTitle"], "destination": "content"},
+    "B3": {"required": ["giftCode"], "destination": "backend"},
+    "B4": {"required": ["isp"], "destination": "backend"},
+    "TV": {"required": ["deviceModel", "appVersion", "errorCode"], "destination": "playback"},
+    "F2": {"required": [], "destination": null},
+    "UNK": {"required": [], "destination": "backend"}
   }
 }

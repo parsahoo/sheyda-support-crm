@@ -27,13 +27,14 @@ Follow `IMPLEMENTATION_PLAN.md` sprint by sprint. Each task ID (TSK-xxx) is in `
 - At most one `Button variant="primary"` per region.
 - Every permission is enforced in the API with `@Can('<action>')` using the matrix in PRD §4.2. Hiding a button is not access control.
 - Every ✓ل action in PRD §4.2 writes an `AuditLog` row. `AuditLog` has INSERT/SELECT grants only.
-- External systems are reached only through adapters (`SheydaAccountAdapter`, `TelephonyAdapter`, `FlamingoAdapter`, `SmsAdapter`, `AiProvider`) with `mock` and `live` implementations selected by env (D-23). Default `mock`.
+- External systems are reached only through adapters (`SheydaAccountAdapter`, `SheydaCatalogAdapter`, `TelephonyAdapter`, `FlamingoAdapter`, `SmsAdapter`, `AiProvider`) with `mock` and `live` implementations selected by env (D-23). Default `mock`.
 - No PII to Flamingo or AI: `customerRef` = HMAC of customer id; text passes `maskPii()` first (FR-FLM-07, D-24).
 - Messages with `isInternal = true` never leave `/api/public` or the `/public` socket. A contract test enforces this.
 - Store UTC; display `Asia/Tehran` with Jalali calendar (`Intl.DateTimeFormat('fa-IR-u-ca-persian')`). Accept Persian and Latin digits in every input (`normalizeDigits`).
 - No runtime dependency on a foreign CDN (NFR-NET-01). Fonts are self-hosted.
 - No secrets in code. Use `.env` (see `.env.example`).
 - Product contains no demo elements (D-32).
+- The Sheyda admin panel is the system of record: CRM reads it, never writes (D-37). Every record links to it with `admin.openLink` audit (D-41). Stream keys never enter the CRM (D-39).
 
 ## Non-goals (do not build)
 NG-01..NG-11 in PRD §5: no refunds, no discount-code creation, no voice bot/IVR, no customer thumbs up/down, no live listening, no email/social, no demo switches, no data migration, no native mobile app for agents, no other languages, no bot write actions before v4.

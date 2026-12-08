@@ -124,13 +124,64 @@ components:
         manualEntry: { type: object, description: FR-CASE-09 fields when Sheyda API was down }
     Transaction:
       type: object
-      required: [trackingCode, amountToman, gateway, status, paidAt]
+      description: Read from the Sheyda admin panel via SheydaAccountAdapter (D-38). Amounts arrive in Rial and are converted to Toman by the adapter.
+      required: [id, trackingCode, amountToman, gateway, status, createdAt]
       properties:
+        id: { type: string }
         trackingCode: { type: string, pattern: '^[0-9]{12}$' }
+        gatewayRef: { type: [string, 'null'], maxLength: 64, description: Bank gateway reference (FR-CASE-06) }
         amountToman: { type: integer }
         gateway: { type: string }
+        paymentMethod: { type: string, enum: [bank_gateway, wallet, gift_code, other], description: 'Q-19' }
         status: { type: string, enum: [success, failed, pending] }
-        paidAt: { type: string, format: date-time }
+        planName: { type: [string, 'null'] }
+        customerId: { type: [string, 'null'], description: null = payment without an account (FR-LOOK-02) }
+        phoneMasked: { type: [string, 'null'] }
+        createdAt: { type: string, format: date-time }
+        paidAt: { type: [string, 'null'], format: date-time }
+        adminUrl: { type: [string, 'null'], description: Deep link to the admin panel record (D-41) }
+    GiftCode:
+      type: object
+      required: [code, partner, status, expiresAt, usedCount, maxUses]
+      properties:
+        code: { type: string, maxLength: 32 }
+        groupCode: { type: [string, 'null'] }
+        partner: { type: string, description: Partner or campaign title }
+        planName: { type: [string, 'null'] }
+        discountPercent: { type: integer, minimum: 0, maximum: 100 }
+        status: { type: string, enum: [active, used, expired, invalid] }
+        expiresAt: { type: string, format: date-time }
+        maxUses: { type: integer }
+        usedCount: { type: integer }
+        usedBy: { type: [object, 'null'], properties: { customerId: { type: string }, phoneMasked: { type: string }, usedAt: { type: string, format: date-time } } }
+        adminUrl: { type: [string, 'null'] }
+    ContentItem:
+      type: object
+      description: Read via SheydaCatalogAdapter (D-38)
+      required: [id, titleFa, type, status, screening]
+      properties:
+        id: { type: string }
+        titleFa: { type: string }
+        titleEn: { type: [string, 'null'] }
+        type: { type: string, enum: [movie, series] }
+        year: { type: [integer, 'null'] }
+        ageRating: { type: [string, 'null'] }
+        status: { type: string, enum: [active, inactive] }
+        screening: { type: string, enum: [on_site, coming_soon, hidden] }
+        episodes: { type: [object, 'null'], properties: { active: { type: integer }, total: { type: integer } } }
+        adminUrl: { type: [string, 'null'] }
+    LiveChannel:
+      type: object
+      description: Never contains the stream key (D-39); contract test asserts the field is absent.
+      additionalProperties: false
+      required: [id, title, published, status, access]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        published: { type: boolean }
+        status: { type: string, enum: [active, inactive] }
+        access: { type: string, enum: [free, subscription] }
+        adminUrl: { type: [string, 'null'] }
     CustomerFile:
       type: object
       required: [customerId, phones, identityStatus, sections]
@@ -320,11 +371,66 @@ paths:
       parameters: [{ name: trackingCode, in: path, required: true, schema: { type: string, pattern: '^[0-9]{12}$' } }]
       responses: { '200': { description: Transaction, content: { application/json: { schema: { $ref: '#/components/schemas/Transaction' } } } }, '404': { $ref: '#/components/responses/Error' } }
 
+  /api/v1/customers/{id}/gift-codes:
+    get:
+      tags: [customers]
+      x-external: sheyda
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses: { '200': { description: Gift codes used by this customer (FR-CASE-13), content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/GiftCode' } } } } } }
+  /api/v1/lookup/transactions:
+    get:
+      tags: [lookup]
+      x-external: sheyda
+      description: FR-LOOK-02. ref matches trackingCode or gatewayRef; digits normalized.
+      parameters:
+        - { name: ref, in: query, schema: { type: string } }
+        - { name: phone, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string, enum: [success, failed, pending] } }
+        - { name: method, in: query, schema: { type: string } }
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses: { '200': { description: Transactions, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Transaction' } } } } }, '502': { $ref: '#/components/responses/Error' } }
+  /api/v1/lookup/gift-codes:
+    get:
+      tags: [lookup]
+      x-external: sheyda
+      parameters:
+        - { name: code, in: query, schema: { type: string } }
+        - { name: groupCode, in: query, schema: { type: string } }
+        - { name: partner, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string, enum: [active, used, expired] } }
+        - $ref: '#/components/parameters/Cursor'
+      responses: { '200': { description: Gift codes, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/GiftCode' } } } } } }
+  /api/v1/lookup/content:
+    get:
+      tags: [lookup]
+      x-external: sheyda
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: type, in: query, schema: { type: string, enum: [movie, series] } }
+        - { name: screening, in: query, schema: { type: string, enum: [on_site, coming_soon, hidden] } }
+        - $ref: '#/components/parameters/Cursor'
+      responses: { '200': { description: Content, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/ContentItem' } } } } } }
+  /api/v1/lookup/live-channels:
+    get:
+      tags: [lookup]
+      x-external: sheyda
+      parameters: [{ name: q, in: query, schema: { type: string } }, { name: published, in: query, schema: { type: boolean } }]
+      responses: { '200': { description: Live channels, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/LiveChannel' } } } } } }
+  /api/v1/audit/admin-link:
+    post:
+      tags: [lookup]
+      description: D-41. Writes AuditLog(action = admin.openLink) before the client opens the admin panel URL.
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [entity, entityId], properties: { entity: { type: string, enum: [customer, transaction, giftCode, content, liveChannel] }, entityId: { type: string } } } } } }
+      responses: { '200': { description: 'Admin panel URL', content: { application/json: { schema: { type: object, properties: { url: { type: string, format: uri } } } } } }, '404': { $ref: '#/components/responses/Error' } }
+
   /api/v1/search:
     get:
       tags: [search]
       parameters: [{ name: q, in: query, required: true, schema: { type: string, minLength: 2 } }, { name: limit, in: query, schema: { type: integer, default: 5, maximum: 20 } }]
-      responses: { '200': { description: Grouped results, content: { application/json: { schema: { type: object, properties: { customers: { type: array, items: { type: object } }, conversations: { type: array, items: { type: object } }, tickets: { type: array, items: { type: object } }, kbItems: { type: array, items: { type: object } } } } } } } }
+      responses: { '200': { description: Grouped results, content: { application/json: { schema: { type: object, properties: { customers: { type: array, items: { type: object } }, conversations: { type: array, items: { type: object } }, transactions: { type: array, items: { $ref: '#/components/schemas/Transaction' } }, giftCodes: { type: array, items: { $ref: '#/components/schemas/GiftCode' } }, content: { type: array, items: { $ref: '#/components/schemas/ContentItem' } }, tickets: { type: array, items: { type: object } }, kbItems: { type: array, items: { type: object } } } } } } } }
 
   /api/v1/calls/{id}/{action}:
     post:

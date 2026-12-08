@@ -48,19 +48,28 @@
 | FR-CASE-03 | R-O18 | ST-17 | TSK-029, TSK-030 | SCR-02 | e2e + unit |
 | FR-CASE-04 | R-O04 | ST-17 | TSK-029, TSK-030 | SCR-02 | e2e + unit |
 | FR-CASE-05 | R-O22 | ST-17 | TSK-029, TSK-030 | SCR-02 | e2e + unit |
-| FR-CASE-06 | R-O04 | ST-18 | TSK-031 | SCR-02 | e2e + unit |
+| FR-CASE-06 | R-O04 | ST-18, ST-46 | TSK-031, TSK-070 | SCR-02 | e2e + unit |
 | FR-CASE-07 | R-O05 | ST-37 | TSK-060 | SCR-02 | e2e + unit |
 | FR-CASE-08 | R-O04 | ST-37 | TSK-060 | SCR-02 | e2e + unit |
 | FR-CASE-09 | R-O23 | ST-19 | TSK-032 | SCR-02 | e2e + unit |
 | FR-CASE-10 | R-O24 | ST-40 | TSK-063 | SCR-12 | e2e + unit |
 | FR-CASE-11 | R-O21 | ST-20 | TSK-033 | SCR-05 | e2e + unit |
+| FR-CASE-12 | D-38 | ST-48 | TSK-071 | SCR-02, SCR-15 | e2e + unit |
+| FR-CASE-13 | D-38 | ST-48 | TSK-071, TSK-072 | SCR-02 | e2e + unit |
+| FR-CASE-14 | D-41 | ST-47 | TSK-075, TSK-076 | SCR-02, SCR-05, SCR-15 | e2e + unit (audit row) |
+| FR-LOOK-01 | D-37 | ST-49 | TSK-074 | SCR-15 | e2e + unit |
+| FR-LOOK-02 | D-38 | ST-49 | TSK-073, TSK-074 | SCR-15 | e2e + unit |
+| FR-LOOK-03 | D-38 | ST-49 | TSK-073, TSK-074 | SCR-15 | e2e + unit |
+| FR-LOOK-04 | D-38 | ST-51 | TSK-079, TSK-080 | SCR-15, SCR-14 | e2e + unit |
+| FR-LOOK-05 | D-39 | ST-52 | TSK-081 | SCR-15 | contract (no stream key) |
+| FR-LOOK-06 | D-41 | ST-49 | TSK-074 | SCR-15 | e2e + axe |
 | FR-CONV-01 | R-O10 | ST-11 | TSK-017, TSK-018 | SCR-02 | e2e + unit |
 | FR-CONV-02 | R-O09 | ST-11 | TSK-017, TSK-018 | SCR-02 | e2e + unit |
 | FR-CONV-03 | R-O11، R-O19 | ST-12 | TSK-019, TSK-020 | SCR-02 | e2e + unit |
 | FR-CONV-04 | R-O19 | ST-12 | TSK-019, TSK-020 | SCR-02 | e2e + unit |
 | FR-CONV-05 | R-O13 | ST-13 | TSK-021, TSK-022 | SCR-02 | e2e + unit |
 | FR-CONV-06 | R-O14 | ST-13 | TSK-021, TSK-022 | SCR-02 | e2e + unit |
-| FR-CONV-07 | R-O20 | ST-14 | TSK-023, TSK-024 | SCR-04 | e2e + unit |
+| FR-CONV-07 | R-O20 | ST-14, ST-50 | TSK-023, TSK-024, TSK-077, TSK-078 | SCR-04 | e2e + unit |
 | FR-CONV-08 | GAP-23 | ST-11 | TSK-017, TSK-018 | SCR-02 | e2e + unit |
 | FR-CONV-09 | R-O12 | ST-15 | TSK-025 | SCR-02 | e2e + unit |
 | FR-FLM-01 | R-F01 | ST-24 | TSK-039, TSK-040 | SCR-14 | e2e + unit |

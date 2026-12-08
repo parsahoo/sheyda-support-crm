@@ -369,3 +369,26 @@ kbd { font-family: inherit; font-size: var(--font-size-xs); padding: 0 5px; bord
 .flm-health-h h2 { margin: 0; }
 .proto .btn[aria-pressed="true"] { background: var(--color-status-dangerBg); color: var(--color-status-danger); }
 @media (prefers-reduced-motion: reduce) { .flm-item.changed { animation: none; } }
+
+/* Lookup (SCR-15) and admin panel links (D-41) */
+.lk { gap: var(--space-4); }
+.lk .tabs { margin-bottom: 0; }
+.lk .tab { display: inline-flex; align-items: center; text-decoration: none; }
+.lk-bar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3) var(--space-4); }
+.lk-f { display: grid; gap: 4px; min-width: 180px; }
+.lk-f > label { font-size: var(--font-size-xs); font-weight: 600; color: var(--color-text-secondary); }
+.lk-f .lbl { font-size: var(--font-size-xs); }
+.lk-count { padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--color-border-subtle); }
+.tbl tbody tr:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: -2px; }
+.code { letter-spacing: 0.04em; font-weight: 600; }
+.code-row { display: inline-flex; align-items: center; gap: var(--space-1); }
+.kv.rec { gap: var(--space-2) var(--space-4); }
+.kv.rec dd { min-height: var(--size-control-sm); display: flex; align-items: center; }
+.drawer .dlg-b { display: grid; gap: var(--space-4); }
+.drawer .dlg-f { display: flex; align-items: center; gap: var(--space-2); }
+button.txn { width: 100%; background: none; border: 0; border-top: 1px solid var(--color-border-subtle); color: inherit; font: inherit; text-align: start; cursor: pointer; border-radius: var(--radius-sm); }
+button.txn:hover { background: var(--color-bg-raised); }
+button.txn:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 1px; }
+.more-link { display: inline-block; margin-top: var(--space-2); font-size: var(--font-size-sm); color: var(--color-accent-text); text-decoration: none; font-weight: 600; }
+.more-link:hover { text-decoration: underline; }
+.admin-link { margin-top: var(--space-1); }

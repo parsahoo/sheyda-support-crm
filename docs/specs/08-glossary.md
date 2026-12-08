@@ -60,3 +60,15 @@
 | اپراتور | Agent | `agent` | نقش |
 | مالک دانش | Knowledge owner | `knowledge_owner` | نقش |
 | مدیر سیستم | Admin | `admin` | نقش |
+| استعلام | Lookup | `LookupPage` | صفحهٔ فقط‌خواندنی برای پیدا کردن تراکنش، کد هدیه، محتوا و کانال زنده بدون مشتری مشخص (SCR-15) |
+| کد هدیه | Gift code | `GiftCode` | کد اشتراک رایگان یا تخفیف‌دار. در پنل مدیریت «کوپن» نام دارد؛ در رابط CRM فقط «کد هدیه» |
+| کد گروه | Group code | `GiftCode.groupCode` | شناسهٔ دسته‌ای از کدهای هدیهٔ یک قرارداد |
+| طرف قرارداد | Partner | `GiftCode.partner` | سازمان یا کمپینی که کدهای هدیه برایش ساخته شده |
+| کد پیگیری درگاه | Gateway reference | `Transaction.gatewayRef` | کدی که بانک یا درگاه به مشتری می‌دهد؛ جدا از کد پیگیری ۱۲ رقمی شیدا |
+| روش پرداخت | Payment method | `Transaction.paymentMethod` | درگاه بانکی، کیف پول، کد هدیه یا دیگر |
+| در حال پرداخت | Pending | `TransactionStatus.pending` | پرداختی که هنوز از درگاه جواب نگرفته |
+| محتوا | Content item | `ContentItem` | فیلم یا سریال در کاتالوگ شیدا |
+| وضعیت اکران | Screening status | `ContentItem.screening` | نمایش در سایت، به‌زودی، پنهان |
+| کانال زنده | Live channel | `LiveChannel` | پخش زندهٔ شیدا؛ کلید استریم هرگز در CRM نیست (D-39) |
+| پنل مدیریت | Admin panel | `SHEYDA_ADMIN_URL` | سیستم مرجع محتوا و حساب‌های شیدا؛ CRM فقط می‌خواند و لینک می‌دهد (D-37، D-41) |
+| مشاهده در پنل مدیریت | Open in admin panel | `AdminLink` | لینک رکورد به پنل مدیریت در زبانهٔ تازه با ثبت در لاگ |

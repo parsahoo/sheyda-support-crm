@@ -126,3 +126,23 @@ Sub-task,TSK-066,ST-42,Handoff card + SMS on reply,,Medium,sheyda-crm BE,1.5,S9,
 Sub-task,TSK-067,ST-43,Suggestion pipeline + composer ghost text + outcome buttons,,Medium,sheyda-crm FE,3,S9,FE,v3,
 Sub-task,TSK-068,ST-44,"Learning jobs (collect, cluster, compare, promote, retire, expire)",,Medium,sheyda-crm BE,5,S9,BE,v3,
 Sub-task,TSK-069,ST-45,Assistant quality page + kill switch + gate auto-downgrade,,Medium,sheyda-crm FE,2,S10,FE,v3,
+Epic,EP-14,,EP-14 Admin panel lookups & links,دادهٔ تکمیلی تراکنش، لینک پنل با لاگ، استعلام، کد هدیه، کاتالوگ، کانال زنده,High,sheyda-crm,12.5,,,v1,
+Story,ST-46,EP-14,به‌عنوان اپراتور، می‌خواهم کد پیگیری درگاه، روش پرداخت و پرداخت‌های در حال انجام را در پرونده ببینم,"Persona P-02; screens SCR-02; flows FL-01, FL-13",Highest,sheyda-crm P0,1.5,,,v1,Given/When/Then of FR-CASE-01 FR-CASE-06 in docs/specs/01-prd.md §7
+Sub-task,TSK-070,ST-46,"Extend SheydaAccountAdapter: gatewayRef, paymentMethod, pending, account email/status, Rial→Toman; mock data",,Medium,sheyda-crm BE,1.5,S5,BE,v1,
+Story,ST-47,EP-14,به‌عنوان اپراتور، می‌خواهم از هر رکورد به همان صفحه در پنل مدیریت بروم تا دادهٔ کامل را ببینم,"Persona P-02; screens SCR-02, SCR-05, SCR-15; flows FL-13",Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-CASE-14 in docs/specs/01-prd.md §7
+Sub-task,TSK-075,ST-47,POST /audit/admin-link + SHEYDA_ADMIN_URL/SHEYDA_ADMIN_PATHS config (D-41),,Medium,sheyda-crm BE,0.5,S5,BE,v1,
+Sub-task,TSK-076,ST-47,"AdminLink component (new tab, audit call, hidden when unset) in file and customers",,Medium,sheyda-crm FE,0.5,S5,FE,v1,
+Story,ST-48,EP-14,به‌عنوان اپراتور، می‌خواهم جزئیات تراکنش و کدهای هدیهٔ مشتری را در پرونده ببینم,"Persona P-02; screens SCR-02, SCR-15; flows FL-13",Highest,sheyda-crm P0,2,,,v2,Given/When/Then of FR-CASE-12 FR-CASE-13 FR-CASE-02 in docs/specs/01-prd.md §7
+Sub-task,TSK-071,ST-48,"File sections (account, gift codes) + transaction drawer with copy buttons",,Medium,sheyda-crm FE,1.5,S6,FE,v2,
+Sub-task,TSK-072,ST-48,Diagnosis rule paymentPending + customer gift-codes API,,Medium,sheyda-crm BE,0.5,S6,BE,v2,
+Story,ST-49,EP-14,به‌عنوان اپراتور، می‌خواهم تراکنش یا کد هدیه را بدون مشتری مشخص استعلام کنم,Persona P-02; screens SCR-15; flows FL-13,Highest,sheyda-crm P0,3.5,,,v2,Given/When/Then of FR-LOOK-01 FR-LOOK-02 FR-LOOK-03 FR-LOOK-06 in docs/specs/01-prd.md §7
+Sub-task,TSK-073,ST-49,"Lookup API: transactions and gift codes with filters, cursor, 60s cache",,Medium,sheyda-crm BE,1.5,S6,BE,v2,
+Sub-task,TSK-074,ST-49,"Lookup page (SCR-15): tabs, live filters, table, drawer, states",,Medium,sheyda-crm FE,2,S6,FE,v2,
+Story,ST-50,EP-14,به‌عنوان اپراتور، می‌خواهم با کد درگاه، ایمیل، کد هدیه و عنوان محتوا جست‌وجو کنم,"Persona P-02; screens SCR-04; flows FL-13, FL-14",Highest,sheyda-crm P0,1.5,,,v2,Given/When/Then of FR-CONV-07 in docs/specs/01-prd.md §7
+Sub-task,TSK-077,ST-50,"Search: transactions, gift codes, content groups + email",,Medium,sheyda-crm BE,1,S6,BE,v2,
+Sub-task,TSK-078,ST-50,Palette groups and drawer routing,,Medium,sheyda-crm FE,0.5,S6,FE,v2,
+Story,ST-51,EP-14,به‌عنوان اپراتور، می‌خواهم وضعیت یک فیلم یا سریال را ببینم و ارجاع B1 با عنوان درست بدهم,"Persona P-02; screens SCR-15, SCR-14; flows FL-14",High,sheyda-crm P1,2.5,,,v2,Given/When/Then of FR-LOOK-04 FR-FLM-02 in docs/specs/01-prd.md §7
+Sub-task,TSK-079,ST-51,SheydaCatalogAdapter interface + mock + live + lookup/content API,,Medium,sheyda-crm BE,1.5,S7,BE,v2,
+Sub-task,TSK-080,ST-51,Content tab + contentTitle suggestions in escalation,,Medium,sheyda-crm FE,1,S7,FE,v2,
+Story,ST-52,EP-14,به‌عنوان اپراتور، می‌خواهم وضعیت کانال‌های زنده را ببینم,Persona P-02; screens SCR-15; flows —,High,sheyda-crm P1,1,,,v2,Given/When/Then of FR-LOOK-05 in docs/specs/01-prd.md §7
+Sub-task,TSK-081,ST-52,Live channels lookup + contract test: no stream key (D-39),,Medium,sheyda-crm BE,1,S7,BE,v2,

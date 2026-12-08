@@ -2,6 +2,7 @@
 // All UI text comes from locales/fa.json. Synthetic data lives in data.js.
 import { icon } from './icons.js';
 import * as D from './data.js';
+import { initLookup, lookupView, openRecord, adminLink, fileAccount, fileTxns, fileGifts, searchGroups } from './lookup.js';
 
 let FA = {};
 const nf = new Intl.NumberFormat('fa-IR', { useGrouping: false });
@@ -62,16 +63,18 @@ const state = {
   aiOn: true,
   flm: {},
   flmDown: false,
+  lk: { f: {} },
+  custSel: null,
 };
 
 /* ---------------- Shell ---------------- */
 const NAV = [
-  ['#/work', 'inbox', 'nav.work'], ['#/customers', 'users', 'nav.customers'], ['#/lead', 'activity', 'nav.lead'],
+  ['#/work', 'inbox', 'nav.work'], ['#/customers', 'users', 'nav.customers'], ['#/lookup', 'fileSearch', 'nav.lookup'], ['#/lead', 'activity', 'nav.lead'],
   ['#/kb', 'book', 'nav.knowledge'], ['#/settings', 'settings', 'nav.settings'],
 ];
 
 function shell() {
-  const cur = state.route.startsWith('#/kb') ? '#/kb' : state.route;
+  const cur = state.route.startsWith('#/kb') ? '#/kb' : state.route.startsWith('#/lookup') ? '#/lookup' : state.route;
   return `
   <a class="skip" href="#main">${t('app.skipToContent')}</a>
   <div class="app">
@@ -103,6 +106,7 @@ function header(title, crumbs, meta = '', actions = '') {
 }
 
 function view() {
+  if (state.route.startsWith('#/lookup')) return lookupView(header);
   switch (state.route) {
     case '#/customers': return customersView();
     case '#/lead': return leadView();
@@ -250,6 +254,7 @@ function customerFile(c, conv) {
     <div class="file-sec">
       <h3>${esc(c.name)}</h3>
       ${ident}
+      ${fileAccount(c)}
       <dl class="kv"><dt>${t('case.phones')}</dt><dd class="num"><bdi dir="ltr">${c.phone}</bdi> · ${t('case.primaryPhone')}</dd>
         <dt></dt><dd class="num"><bdi dir="ltr">${c.phone2}</bdi> · ${t('case.secondaryPhone')}</dd></dl>
     </div>
@@ -259,8 +264,9 @@ function customerFile(c, conv) {
         : `<p class="hint">${t('case.verifyFirst')}</p>`}
     </div>
     <div class="file-sec"><h3>${icon('card', 16)}${t('case.transactions')}</h3>
-      <div>${c.txns.map((x) => `<div class="txn"><span>${x.label}<br><small class="num">${x.at}</small></span><span class="num">${x.amount}<br><span class="badge success">${t(`case.txn.${x.status}`)}</span></span></div>`).join('')}</div>
+      <div>${fileTxns(c)}</div>
     </div>
+    <div class="file-sec"><h3>${icon('gift', 16)}${t('case.giftCodes')}</h3>${fileGifts(c)}</div>
     <div class="file-sec"><h3>${icon('tv', 16)}${t('case.devices')}</h3><p class="sec" style="margin:0">${c.devices.join('<br>')}</p></div>
     <div class="file-sec" aria-live="polite"><h3>${icon('ticket', 16)}${t('case.tickets')}</h3>
       ${item ? flmItem(item) : ''}
@@ -491,7 +497,7 @@ function acwForm() {
     <div class="acw-g">
       <div class="field"><label for="a-cat">${t('category.label')} ${src('assistant')}</label><select class="select" id="a-cat">${cats.map((x) => `<option value="${x}" ${x === D.CALL.cat ? 'selected' : ''}>${t(`category.${x}`)}</option>`).join('')}</select></div>
       <div class="field"><span class="lbl">${t('outcome.label')}</span><div class="seg">${outcomes.map((o, i) => `<button type="button" data-out="${o}" aria-pressed="${state.flm[D.CALL.id] ? o === 'escalated' : i === 0}">${t(`outcome.${o}`)}</button>`).join('')}</div></div>
-      <div class="field"><label for="a-txn">${t('call.txnLabel')} ${src('system')}</label><select class="select" id="a-txn"><option value="">${t('call.txnNone')}</option>${D.CALLER.txns.map((x) => `<option>${x.label} · ${x.at}</option>`).join('')}</select></div>
+      <div class="field"><label for="a-txn">${t('call.txnLabel')} ${src('system')}</label><select class="select" id="a-txn"><option value="">${t('call.txnNone')}</option>${D.CALLER.txns.map((id) => D.TXNS.find((x) => x.id === id)).map((x) => `<option>${x.plan} · ${x.at}</option>`).join('')}</select></div>
       <div class="field wide"><label for="a-sum">${t('wrapup.summary')} ${src('assistant')}</label><input class="input" id="a-sum" maxlength="140" value="${D.SAMPLE.acwSummary}"><span class="hint">${t('wrapup.summaryHint')}</span></div>
     </div>
     <div class="cmp-f"><div class="ph-sp"></div><button type="submit" class="btn primary">${t('call.acwSubmit')}</button></div>
@@ -525,7 +531,7 @@ function setAi(id, patch) { state.ai = { ...state.ai, [id]: { ...aiState(id), ..
 /* ---------------- Customers (SCR-05) ---------------- */
 function customersView() {
   const f = state.custFilter;
-  const rows = D.CUSTOMERS.filter((c) => (f === 'active' ? c.sub === 'active' : f === 'inactive' ? c.sub === 'inactive' : f === 'openTicket' ? c.ticket !== '—' : true));
+  const rows = D.CUSTOMERS.filter((c) => (f === 'active' ? c.sub === 'active' : f === 'inactive' ? c.sub === 'inactive' : f === 'openTicket' ? c.ticket !== '—' : f === 'blocked' ? c.acct === 'blocked' : true));
   return `${header(t('customers.title'))}
   <div class="page">
     <div class="blk">
@@ -535,9 +541,9 @@ function customersView() {
       <div class="chips">${['all', 'active', 'inactive', 'openTicket', 'blocked'].map((k) => `<button class="chip" data-cf="${k}" aria-pressed="${f === k}">${t(`customers.filters.${k}`)}</button>`).join('')}</div>
     </div>
     <div class="panel list-wrap">
-      ${rows.length ? `<table class="tbl"><thead><tr><th>${t('customers.cols.name')}</th><th>${t('customers.cols.phone')}</th><th>${t('customers.cols.subscription')}</th><th class="p2">${t('customers.cols.lastContact')}</th><th class="p3">${t('customers.cols.openTicket')}</th><th class="acts"><span class="sr-only">${t('customers.cols.actions')}</span></th></tr></thead>
-      <tbody>${rows.map((c) => `<tr><td class="t">${esc(c.name)}</td><td class="num"><bdi dir="ltr">${c.phone}</bdi></td><td><span class="badge ${c.sub === 'active' ? 'success' : 'warning'}">${t(`customers.filters.${c.sub}`)}</span></td><td class="p2 num muted">${c.last}</td><td class="p3 num">${c.ticket}</td>
-        <td class="acts"><button class="btn ghost sm" data-act="openFile">${t('customers.openFile')}</button></td></tr>`).join('')}</tbody></table>`
+      ${rows.length ? `<table class="tbl"><thead><tr><th>${t('customers.cols.name')}</th><th>${t('customers.cols.phone')}</th><th>${t('customers.cols.account')}</th><th>${t('customers.cols.subscription')}</th><th class="p2">${t('customers.cols.lastContact')}</th><th class="p3">${t('customers.cols.openTicket')}</th><th class="acts"><span class="sr-only">${t('customers.cols.actions')}</span></th></tr></thead>
+      <tbody>${rows.map((c) => `<tr aria-selected="${state.custSel === c.id}"><td class="t">${esc(c.name)}</td><td class="num"><bdi dir="ltr">${c.phone}</bdi></td><td><span class="badge ${c.acct === 'blocked' ? 'danger' : 'success'}">${t(`customers.account.${c.acct}`)}</span></td><td><span class="badge ${c.sub === 'active' ? 'success' : 'warning'}">${t(`customers.filters.${c.sub}`)}</span></td><td class="p2 num muted">${c.last}</td><td class="p3 num">${c.ticket}</td>
+        <td class="acts"><button class="btn ghost sm" data-act="openFile">${t('customers.openFile')}</button>${adminLink('customer', c.id, { compact: true })}</td></tr>`).join('')}</tbody></table>`
         : `<div class="empty">${icon('users')}<p>${t('customers.empty')}</p></div>`}
     </div>
   </div>`;
@@ -660,18 +666,38 @@ function settingsView() {
 
 /* ---------------- Palette (SCR-04) ---------------- */
 function palette() {
-  const groups = [
-    ['search.groups.customers', D.CUSTOMERS.slice(0, 3).map((c) => [icon('users', 16), esc(c.name), `<bdi dir="ltr" class="num muted">${c.phone}</bdi>`])],
-    ['search.groups.conversations', D.QUEUE.slice(0, 2).map((q) => [icon('chat', 16), esc(q.preview), `<span class="num muted">${q.id}</span>`])],
-    ['search.groups.tickets', [[icon('ticket', 16), D.SIMILAR.title, `<span class="num muted">${D.SIMILAR.id}</span>`]]],
-  ];
-  let i = 0;
-  const body = groups.map(([k, items]) => `<div class="grp" role="group" aria-label="${t(k)}"><h3>${t(k)}</h3>${items.map(([ic, a, b]) => `<div class="opt" role="option" id="po-${i}" aria-selected="${i++ === 0}">${ic}<span style="flex:1">${a}</span>${b}</div>`).join('')}</div>`).join('');
   document.getElementById('dlg-pal')?.remove();
-  document.body.insertAdjacentHTML('beforeend', `<dialog id="dlg-pal" class="palette" aria-label="${t('nav.search')}"><div class="pi">${icon('search')}<input role="combobox" aria-expanded="true" aria-controls="pal-l" aria-activedescendant="po-0" placeholder="${t('search.placeholder')}"><span class="kbd">Esc</span></div><div id="pal-l" role="listbox">${body}</div><div class="ft"><span><span class="kbd">↑↓</span></span><span><span class="kbd">Enter</span></span><span>${t('shortcuts.open')}</span></div></dialog>`);
+  document.body.insertAdjacentHTML('beforeend', `<dialog id="dlg-pal" class="palette" aria-label="${t('nav.search')}"><div class="pi">${icon('search')}<input id="pal-q" role="combobox" aria-expanded="true" aria-controls="pal-l" autocomplete="off" placeholder="${t('search.placeholder')}"><span class="kbd">Esc</span></div><div id="pal-l" role="listbox"></div><div class="ft"><span><span class="kbd">↑↓</span></span><span><span class="kbd">Enter</span></span><span>${t('shortcuts.open')}</span></div></dialog>`);
   const d = document.getElementById('dlg-pal');
+  const input = $('#pal-q', d);
+  let sel = 0;
+  const opts = () => $$('.opt', d);
+  const mark = () => { opts().forEach((o, i) => o.setAttribute('aria-selected', i === sel)); input.setAttribute('aria-activedescendant', `po-${sel}`); opts()[sel]?.scrollIntoView({ block: 'nearest' }); };
+  const draw = () => {
+    let i = 0;
+    const groups = searchGroups(input.value);
+    $('#pal-l', d).innerHTML = groups.length ? groups.map(([k, items]) => `<div class="grp" role="group" aria-label="${t(k)}"><h3>${t(k)}</h3>${items.map((x) => `<div class="opt" role="option" id="po-${i++}" data-go="${x.go}">${x.ic}<span style="flex:1">${x.a}</span>${x.b}</div>`).join('')}</div>`).join('')
+      : `<p class="empty" style="padding:var(--space-6)">${t('search.empty')}</p>`;
+    sel = 0; mark();
+  };
+  const go = (el) => {
+    if (!el) return;
+    const [kind, id] = el.dataset.go.split(':');
+    d.close();
+    if (kind === 'conv') { state.conv = id; location.hash = '#/work'; if (state.route === '#/work') render(); return; }
+    if (kind === 'cust') { if (id === D.CUSTOMER.id) { state.conv = 'CNV-20481'; location.hash = '#/work'; render(); } else { state.custSel = id; location.hash = '#/customers'; render(); } return; }
+    openRecord(kind, id);
+  };
+  input.addEventListener('input', draw);
+  input.addEventListener('keydown', (e) => {
+    const n = opts().length;
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % n; mark(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + n) % n; mark(); }
+    if (e.key === 'Enter') { e.preventDefault(); go(opts()[sel]); }
+  });
+  d.addEventListener('click', (e) => { if (e.target === d) { d.close(); return; } go(e.target.closest('.opt')); });
   d.addEventListener('close', () => d.remove());
-  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  draw();
   d.showModal();
 }
 
@@ -751,6 +777,14 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-act]');
   if (a && ACTIONS[a.dataset.act] && !a.disabled) { e.preventDefault(); ACTIONS[a.dataset.act](a); return; }
   const tg = e.target.closest('[data-toggle]'); if (tg) { togglePanel(tg.dataset.toggle); return; }
+  // Admin panel deep link (D-41): audit first, then a new tab. The prototype has no real panel URL, so it only confirms.
+  const ad = e.target.closest('[data-admin]'); if (ad) { e.stopPropagation(); toast(t('admin.opened')); return; }
+  const cp = e.target.closest('[data-copy]'); if (cp) { navigator.clipboard?.writeText(cp.dataset.copy).catch(() => {}); toast(t('lookup.copied')); return; }
+  const of = e.target.closest('[data-openfile]'); if (of) { document.getElementById('dlg-rec')?.close(); const id = of.dataset.openfile; if (id === D.CUSTOMER.id) { state.conv = 'CNV-20481'; location.hash = '#/work'; } else { state.custSel = id; location.hash = '#/customers'; } render(); return; }
+  const lc = e.target.closest('[data-lkcust]'); if (lc) { state.lk = { f: { cust: lc.dataset.lkcust } }; return; }
+  const lkc = e.target.closest('[data-lkc]'); if (lkc) { const [k, v] = lkc.dataset.lkc.split(':'); state.lk = { f: { ...state.lk.f, [k]: v || undefined } }; render(); return; }
+  if (e.target.closest('[data-lkclear]')) { state.lk = { f: {} }; render(); $('.lk-bar input')?.focus(); return; }
+  const rec = e.target.closest('[data-rec]'); if (rec) { const [k, ...rest] = rec.dataset.rec.split(':'); openRecord(k, rest.join(':')); return; }
   const qf = e.target.closest('[data-qf]'); if (qf) { state.queueFilter = qf.dataset.qf; render(); return; }
   const cf = e.target.closest('[data-cf]'); if (cf) { state.custFilter = cf.dataset.cf; render(); return; }
   const kf = e.target.closest('[data-kf]'); if (kf) { state.kbFilter = kf.dataset.kf; render(); return; }
@@ -781,7 +815,11 @@ document.addEventListener('submit', (e) => {
   if (f === 'acw') { e.preventDefault(); state.conv = 'CNV-20481'; setCall(null); toast(t('call.acwDone')); }
   if (f === 'hours') { e.preventDefault(); toast(t('common.save')); }
 });
+let lkTimer = 0;
+const setLkFilter = (el) => { state.lk = { f: { ...state.lk.f, [el.dataset.lkf]: el.value.trim() || undefined } }; render(); };
+document.addEventListener('change', (e) => { if (e.target.matches('select[data-lkf]')) setLkFilter(e.target); });
 document.addEventListener('input', (e) => {
+  if (e.target.matches('input[data-lkf]')) { clearTimeout(lkTimer); const el = e.target; lkTimer = setTimeout(() => setLkFilter(el), 300); return; }
   if (e.target.id !== 'cmp') return;
   if (e.target.closest('[data-form="composer"]')) state.draft = e.target.value;
   const m = D.MACROS.find((x) => e.target.value.endsWith(x.key));
@@ -798,6 +836,9 @@ document.addEventListener('keydown', (e) => {
   if (e.altKey && e.key === 'Enter' && $('[data-act="aiInsert"]')) { e.preventDefault(); ACTIONS.aiInsert(); return; }
   if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && state.route === '#/work' && state.conv !== D.CALL.id) { e.preventDefault(); wrapupDialog(); return; }
   if (typing || document.querySelector('dialog[open]')) return;
+  const tr = document.activeElement?.closest?.('tr[data-rec]');
+  if (tr && e.key === 'Enter') { e.preventDefault(); tr.click(); return; }
+  if (tr && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); (e.key === 'ArrowDown' ? tr.nextElementSibling : tr.previousElementSibling)?.focus(); return; }
   if (e.key === '/') { e.preventDefault(); palette(); }
   if (state.route === '#/work' && (e.key === 'j' || e.key === 'k')) {
     const rows = queueRows(); const i = rows.findIndex((r) => r.id === state.conv);
@@ -819,6 +860,8 @@ function render() {
   if (keep) $(`[data-act="${keep}"]`)?.focus();
   if (keepId) { const el = document.getElementById(keepId); el?.focus(); if (sel && el?.setSelectionRange) el.setSelectionRange(...sel); }
 }
+
+initLookup({ t, fa, esc, icon, D, state, render: () => render(), toast: (...a) => toast(...a), dialog: (...a) => dialog(...a), $, $$ });
 
 async function boot() {
   document.documentElement.dataset.theme = state.theme;
