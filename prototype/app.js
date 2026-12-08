@@ -283,6 +283,14 @@ function dialog(id, title, body, foot, cls = '') {
     <div class="dlg-h"><h2 id="${id}-t">${title}</h2></div><div class="dlg-b">${body}</div><div class="dlg-f">${foot}</div></form></dialog>`);
   const d = document.getElementById(id);
   d.addEventListener('close', () => d.remove());
+  // Drawers close on a click outside them (the backdrop). Centered dialogs keep their data until Cancel.
+  if (cls.split(' ').includes('drawer')) {
+    d.addEventListener('click', (e) => {
+      if (e.target !== d) return;
+      const r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close('cancel');
+    });
+  }
   d.showModal();
   return d;
 }
