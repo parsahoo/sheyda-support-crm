@@ -70,7 +70,7 @@ const state = {
 
 /* ---------------- Shell ---------------- */
 const NAV = [
-  ['#/dash', 'grid', 'nav.dash'], ['#/work', 'inbox', 'nav.work'], ['#/customers', 'users', 'nav.customers'], ['#/lookup', 'fileSearch', 'nav.lookup'], ['#/lead', 'activity', 'nav.lead'],
+  ['#/dash', 'grid', 'nav.dash'], ['#/work', 'inbox', 'nav.work'], ['#/lookup', 'fileSearch', 'nav.lookup'], ['#/lead', 'activity', 'nav.lead'],
   ['#/kb', 'book', 'nav.knowledge'], ['#/settings', 'settings', 'nav.settings'],
 ];
 
@@ -113,7 +113,6 @@ function headerSearch() {
 function view() {
   if (state.route.startsWith('#/lookup')) return lookupView(header);
   switch (state.route) {
-    case '#/customers': return customersView();
     case '#/lead': return leadView();
     case '#/kb': return kbView();
     case '#/kb/quality': return qualityView();
@@ -644,12 +643,11 @@ function aiSuggestion(id, { call = false } = {}) {
 function setAi(id, patch) { state.ai = { ...state.ai, [id]: { ...aiState(id), ...patch } }; }
 
 /* ---------------- Customers (SCR-05) ---------------- */
-function customersView() {
+// Customers is the first tab of the lookup page (D-53); this returns only the tab body.
+function customersBody() {
   const f = state.custFilter;
   const rows = D.CUSTOMERS.filter((c) => (f === 'active' ? c.sub === 'active' : f === 'inactive' ? c.sub === 'inactive' : f === 'openTicket' ? c.ticket !== '—' : f === 'blocked' ? c.acct === 'blocked' : true));
-  return `${header(t('customers.title'))}
-  <div class="page">
-    <div class="blk">
+  return `<div class="blk">
       <label class="sr-only" for="cs">${t('customers.searchPlaceholder')}</label>
       <div style="position:relative"><span style="position:absolute;inset-inline-start:12px;top:10px;color:var(--color-text-muted)">${icon('search')}</span>
       <input id="cs" class="input" style="height:var(--size-control-lg);padding-inline-start:44px" placeholder="${t('customers.searchPlaceholder')}"></div>
@@ -660,8 +658,7 @@ function customersView() {
       <tbody>${rows.map((c) => `<tr aria-selected="${state.custSel === c.id}"><td class="t">${esc(c.name)}</td><td class="num"><bdi dir="ltr">${c.phone}</bdi></td><td><span class="badge ${c.acct === 'blocked' ? 'danger' : 'success'}">${t(`customers.account.${c.acct}`)}</span></td><td><span class="badge ${c.sub === 'active' ? 'success' : 'warning'}">${t(`customers.filters.${c.sub}`)}</span></td><td class="p2 num muted">${c.last}</td><td class="p3 num">${c.ticket}</td>
         <td class="acts"><button class="btn ghost sm" data-act="openFile">${t('customers.openFile')}</button>${adminLink('customer', c.id, { compact: true })}</td></tr>`).join('')}</tbody></table>`
         : `<div class="empty">${icon('users')}<p>${t('customers.empty')}</p></div>`}
-    </div>
-  </div>`;
+    </div>`;
 }
 
 /* ---------------- Lead (SCR-06) ---------------- */
@@ -783,7 +780,7 @@ function settingsView() {
 function goResult(target) {
   const [kind, id] = target.split(':');
   if (kind === 'conv') { openConv(id); return; }
-  if (kind === 'cust') { if (id === D.CUSTOMER.id) openConv('CNV-20481'); else { state.custSel = id; location.hash = '#/customers'; render(); } return; }
+  if (kind === 'cust') { if (id === D.CUSTOMER.id) openConv('CNV-20481'); else { state.custSel = id; location.hash = '#/lookup/customers'; render(); } return; }
   openRecord(kind, id);
 }
 function openConv(id) {
@@ -904,7 +901,7 @@ document.addEventListener('click', (e) => {
   // Admin panel deep link (D-41): audit first, then a new tab. The prototype has no real panel URL, so it only confirms.
   const ad = e.target.closest('[data-admin]'); if (ad) { e.stopPropagation(); toast(t('admin.opened')); return; }
   const cp = e.target.closest('[data-copy]'); if (cp) { navigator.clipboard?.writeText(cp.dataset.copy).catch(() => {}); toast(t('lookup.copied')); return; }
-  const of = e.target.closest('[data-openfile]'); if (of) { document.getElementById('dlg-rec')?.close(); const id = of.dataset.openfile; if (id === D.CUSTOMER.id) { state.conv = 'CNV-20481'; location.hash = '#/work'; } else { state.custSel = id; location.hash = '#/customers'; } render(); return; }
+  const of = e.target.closest('[data-openfile]'); if (of) { document.getElementById('dlg-rec')?.close(); const id = of.dataset.openfile; if (id === D.CUSTOMER.id) { state.conv = 'CNV-20481'; location.hash = '#/work'; } else { state.custSel = id; location.hash = '#/lookup/customers'; } render(); return; }
   const lc = e.target.closest('[data-lkcust]'); if (lc) { state.lk = { f: { cust: lc.dataset.lkcust } }; return; }
   const lkc = e.target.closest('[data-lkc]'); if (lkc) { const [k, v] = lkc.dataset.lkc.split(':'); state.lk = { f: { ...state.lk.f, [k]: v || undefined } }; render(); return; }
   if (e.target.closest('[data-lkclear]')) { state.lk = { f: {} }; render(); $('.lk-bar input')?.focus(); return; }
@@ -973,7 +970,7 @@ document.addEventListener('keydown', (e) => {
     if (n) { state.conv = n.id; render(); $(`[data-conv="${n.id}"]`)?.focus(); }
   }
 });
-window.addEventListener('hashchange', () => { state.route = location.hash || '#/dash'; render(); $('#main')?.focus(); });
+window.addEventListener('hashchange', () => { if (location.hash === '#/customers') { location.replace('#/lookup/customers'); return; } state.route = location.hash || '#/dash'; render(); $('#main')?.focus(); });
 
 function render() {
   const ae = document.activeElement;
@@ -989,7 +986,7 @@ function render() {
   if (keepId) { const el = document.getElementById(keepId); el?.focus(); if (sel && el?.setSelectionRange) el.setSelectionRange(...sel); }
 }
 
-initLookup({ t, fa, esc, icon, D, state, render: () => render(), toast: (...a) => toast(...a), dialog: (...a) => dialog(...a), $, $$ });
+initLookup({ customersBody: () => customersBody(), t, fa, esc, icon, D, state, render: () => render(), toast: (...a) => toast(...a), dialog: (...a) => dialog(...a), $, $$ });
 
 async function boot() {
   document.documentElement.dataset.theme = state.theme;

@@ -53,7 +53,7 @@
 | FR-CASE-08 | R-O04 | ST-37 | TSK-060 | SCR-02 | e2e + unit |
 | FR-CASE-09 | R-O23 | ST-19 | TSK-032 | SCR-02 | e2e + unit |
 | FR-CASE-10 | R-O24 | ST-40 | TSK-063 | SCR-12 | e2e + unit |
-| FR-CASE-11 | R-O21 | ST-20 | TSK-033 | SCR-05 | e2e + unit |
+| FR-CASE-11 | R-O21, D-53 | ST-20 | TSK-033, TSK-074 | SCR-05, SCR-15 | e2e + unit |
 | FR-CASE-12 | D-38 | ST-48 | TSK-071 | SCR-02, SCR-15 | e2e + unit |
 | FR-CASE-13 | D-38 | ST-48 | TSK-071, TSK-072 | SCR-02 | e2e + unit |
 | FR-CASE-14 | D-41 | ST-47 | TSK-075, TSK-076 | SCR-02, SCR-05, SCR-15 | e2e + unit (audit row) |

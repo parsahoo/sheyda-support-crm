@@ -1,150 +1,170 @@
 Issue Type,Issue ID,Parent ID,Summary,Description,Priority,Labels,Story Points,Sprint,Component,Fix Version,Acceptance Criteria
-Epic,EP-01,,EP-01 Foundation & app shell,monorepo، دیزاین سیستم، ناوبری، i18n، CI,High,sheyda-crm,11.5,,,v1,
-Epic,EP-02,,EP-02 Auth & access control,ورود دومرحله‌ای، نقش‌ها، لاگ حسابرسی,High,sheyda-crm,6,,,v1,
-Epic,EP-03,,EP-03 Queue & conversation,صف یکپارچه، قفل، جمع‌بندی، پیگیری، جست‌وجو,High,sheyda-crm,17.5,,,v1,
-Epic,EP-04,,EP-04 Customer file & identity,پروندهٔ فقط خواندنی، کارت تشخیص، OTP، حالت قطعی,High,sheyda-crm,12,,,v1,
-Epic,EP-05,,EP-05 Calls,adapter تلفن، اعلان زنگ، داک، ACW,High,sheyda-crm,7,,,v1,
-Epic,EP-06,,EP-06 Flamingo & escalation,ارجاع، مشکل مشترک، Outbox، وبهوک,High,sheyda-crm,6,,,v1,
-Epic,EP-07,,EP-07 Live team & incidents,الان رسیدگی کنید، جهش، حادثه,High,sheyda-crm,6,,,v1,
-Epic,EP-08,,EP-08 Knowledge base,CRUD، نسخه، حذف نرم، وارد کردن، پاک‌سازی FAQ,High,sheyda-crm,8,,,v1,
-Epic,EP-09,,EP-09 Help center & public chat,خانه، جست‌وجو، جواب، تماس، چت به صف,High,sheyda-crm,9,,,v1,
-Epic,EP-10,,EP-10 Settings & admin,ساعت کاری، کاربران، SLA، پاسخ آماده,High,sheyda-crm,4,,,v1,
-Epic,EP-11,,"EP-11 Actions, recording & reports",فعال‌سازی دستی، ضبط، گزارش‌ها، تماس برگشتی,High,sheyda-crm,11,,,v2,
-Epic,EP-12,,EP-12 Tool-using bot,ربات C2، B4، کد هدیه، تحویل,High,sheyda-crm,8.5,,,v3,
-Epic,EP-13,,EP-13 Agent assist & learning,پیشنهاد، یادگیری خودکار، کیفیت دستیار,High,sheyda-crm,10,,,v3,
-Story,ST-01,EP-01,به‌عنوان اپراتور، می‌خواهم همهٔ صفحه‌ها یک ناوبری و سرصفحه داشته باشند تا دنبال جای چیزها نگردم,Persona P-02; screens SCR-02 SCR-05 SCR-06 SCR-08; flows ,Highest,sheyda-crm P0,6.5,,,v1,Given/When/Then of FR-UI-01 FR-UI-02 FR-UI-03 FR-UI-04 in docs/specs/01-prd.md §7
-Story,ST-02,EP-01,به‌عنوان اپراتور، می‌خواهم ستون‌های کناری را جمع و پهن کنم تا روی مانیتور کوچک کار کنم,Persona P-02; screens SCR-02 SCR-08; flows ,High,sheyda-crm P1,1.5,,,v1,Given/When/Then of FR-UI-05 in docs/specs/01-prd.md §7
+Epic,EP-01,,EP-01 Foundation & app shell,monorepo، دیزاین سیستم، ناوبری، i18n، CI,High,sheyda-crm,7,,,v1,
+Epic,EP-02,,EP-02 Auth & access control,ورود دومرحله‌ای، نقش‌ها، لاگ حسابرسی,High,sheyda-crm,3.5,,,v1,
+Epic,EP-03,,EP-03 Queue & conversation,صف یکپارچه، قفل، جمع‌بندی، پیگیری، جست‌وجو,High,sheyda-crm,12,,,v1,
+Epic,EP-04,,EP-04 Customer file & identity,پروندهٔ فقط خواندنی، کارت تشخیص، OTP، حالت قطعی,High,sheyda-crm,7,,,v1,
+Epic,EP-05,,EP-05 Calls,adapter تلفن، اعلان زنگ، داک، ACW,High,sheyda-crm,4,,,v1,
+Epic,EP-06,,EP-06 Flamingo & escalation,ارجاع، مشکل مشترک، Outbox، وبهوک,High,sheyda-crm,3.5,,,v1,
+Epic,EP-07,,EP-07 Live team & incidents,الان رسیدگی کنید، جهش، حادثه,High,sheyda-crm,3.5,,,v1,
+Epic,EP-08,,EP-08 Knowledge base,CRUD، نسخه، حذف نرم، وارد کردن، پاک‌سازی FAQ,High,sheyda-crm,5.5,,,v1,
+Epic,EP-09,,EP-09 Help center & public chat,خانه، جست‌وجو، جواب، تماس، چت به صف,High,sheyda-crm,6,,,v1,
+Epic,EP-10,,EP-10 Settings & admin,ساعت کاری، کاربران، SLA، پاسخ آماده,High,sheyda-crm,2.5,,,v1,
+Epic,EP-11,,"EP-11 Actions, recording & reports",فعال‌سازی دستی، ضبط، گزارش‌ها، تماس برگشتی,High,sheyda-crm,7,,,v2,
+Epic,EP-12,,EP-12 Tool-using bot,ربات C2، B4، کد هدیه، تحویل,High,sheyda-crm,5,,,v3,
+Epic,EP-13,,EP-13 Agent assist & learning,پیشنهاد، یادگیری خودکار، کیفیت دستیار,High,sheyda-crm,6,,,v3,
+Epic,EP-14,,EP-14 Admin panel lookups & links,دادهٔ تکمیلی تراکنش، لینک پنل با لاگ، استعلام، کد هدیه، کاتالوگ، کانال زنده,High,sheyda-crm,8.5,,,v1,
+Epic,EP-15,,EP-15 Test scenarios & quality gates,سناریوهای تست ۱۰-test-scenarios.md، دروازهٔ هر اسپرینت و هر نسخه,Highest,sheyda-crm,24,,,v1,
+Story,ST-01,EP-01,به‌عنوان اپراتور، می‌خواهم همهٔ صفحه‌ها یک ناوبری و سرصفحه داشته باشند تا دنبال جای چیزها نگردم,Persona P-02; screens SCR-02 SCR-05 SCR-06 SCR-08; flows ,Highest,sheyda-crm P0,4,,,v1,Given/When/Then of FR-UI-01 FR-UI-02 FR-UI-03 FR-UI-04 in docs/specs/01-prd.md §7
+Story,ST-02,EP-01,به‌عنوان اپراتور، می‌خواهم ستون‌های کناری را جمع و پهن کنم تا روی مانیتور کوچک کار کنم,Persona P-02; screens SCR-02 SCR-08; flows ,High,sheyda-crm P1,1,,,v1,Given/When/Then of FR-UI-05 in docs/specs/01-prd.md §7
 Story,ST-03,EP-01,به‌عنوان اپراتور، می‌خواهم تم تیره و روشن داشته باشم,Persona P-02; screens SCR-02; flows ,Highest,sheyda-crm P0,0.5,,,v1,Given/When/Then of FR-UI-06 in docs/specs/01-prd.md §7
-Story,ST-04,EP-01,به‌عنوان تیم، می‌خواهیم همهٔ متن‌ها از یک فایل بیایند و واژه‌ها یکسان باشند,Persona P-02; screens ; flows ,Highest,sheyda-crm P0,2,,,v1,Given/When/Then of FR-UI-09 FR-UI-10 NFR-I18N-01 in docs/specs/01-prd.md §7
-Story,ST-05,EP-01,به‌عنوان اپراتور، می‌خواهم میانبرها و تور راهنما را ببینم,Persona P-02; screens SCR-02; flows ,High,sheyda-crm P1,1,,,v1,Given/When/Then of FR-UI-07 FR-UI-08 in docs/specs/01-prd.md §7
-Story,ST-06,EP-02,به‌عنوان کارمند، می‌خواهم با رمز و کد دومرحله‌ای وارد شوم,Persona P-02; screens SCR-01; flows FL-07,Highest,sheyda-crm P0,3.5,,,v1,Given/When/Then of FR-AUTH-01 FR-AUTH-02 FR-AUTH-03 FR-AUTH-04 in docs/specs/01-prd.md §7
-Story,ST-07,EP-02,به‌عنوان مدیر، می‌خواهم دسترسی هر نقش در سرور اجرا شود,Persona P-05; screens SCR-10; flows ,Highest,sheyda-crm P0,1.5,,,v1,Given/When/Then of FR-ADMIN-02 in docs/specs/01-prd.md §7
-Story,ST-08,EP-02,به‌عنوان مسئول تیم، می‌خواهم هر اقدام حساس در لاگ غیرقابل ویرایش ثبت شود,Persona P-03; screens SCR-10; flows ,Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-ADMIN-03 in docs/specs/01-prd.md §7
-Story,ST-09,EP-03,به‌عنوان اپراتور، می‌خواهم همهٔ کانال‌ها در یک صف با ترتیب درست باشند,Persona P-02; screens SCR-02; flows FL-01,Highest,sheyda-crm P0,5.5,,,v1,Given/When/Then of FR-QUEUE-01 FR-QUEUE-02 FR-QUEUE-03 in docs/specs/01-prd.md §7
-Story,ST-10,EP-03,به‌عنوان اپراتور، می‌خواهم دو نفر یک گفتگو را هم‌زمان برندارند و سقف هم‌زمانی رعایت شود,Persona P-02; screens SCR-02; flows FL-01,Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-QUEUE-04 FR-QUEUE-05 in docs/specs/01-prd.md §7
-Story,ST-11,EP-03,به‌عنوان اپراتور، می‌خواهم پاسخ، یادداشت خصوصی و پاسخ آماده بفرستم,Persona P-02; screens SCR-02; flows FL-01,Highest,sheyda-crm P0,3.5,,,v1,Given/When/Then of FR-CONV-01 FR-CONV-02 FR-CONV-08 in docs/specs/01-prd.md §7
-Story,ST-12,EP-03,به‌عنوان اپراتور، می‌خواهم گفتگو را فقط با جمع‌بندی سه‌فیلدی ببندم,Persona P-02; screens SCR-02; flows FL-01,Highest,sheyda-crm P0,1.5,,,v1,Given/When/Then of FR-CONV-03 FR-CONV-04 in docs/specs/01-prd.md §7
-Story,ST-13,EP-03,به‌عنوان اپراتور، می‌خواهم پیگیری با سررسید بگذارم و وضعیتم را تعیین کنم,Persona P-02; screens SCR-02; flows ,Highest,sheyda-crm P0,2.5,,,v1,Given/When/Then of FR-CONV-05 FR-CONV-06 FR-QUEUE-12 in docs/specs/01-prd.md §7
-Story,ST-14,EP-03,به‌عنوان اپراتور، می‌خواهم مشتری را با هر شکلی از شماره، کد یا FLM پیدا کنم,Persona P-02; screens SCR-04; flows FL-01,Highest,sheyda-crm P0,2.5,,,v1,Given/When/Then of FR-CONV-07 in docs/specs/01-prd.md §7
-Story,ST-15,EP-03,به‌عنوان اپراتور، می‌خواهم مزاحم را مسدود کنم و گفتگو را جابه‌جا کنم,Persona P-02; screens SCR-02; flows ,Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-QUEUE-08 FR-QUEUE-10 FR-CONV-09 in docs/specs/01-prd.md §7
-Story,ST-16,EP-04,به‌عنوان اپراتور، می‌خواهم پیش از جواب وضعیت اشتراک و آخرین پرداخت را ببینم,Persona P-02; screens SCR-02; flows FL-01,Highest,sheyda-crm P0,6,,,v1,Given/When/Then of FR-CASE-01 FR-CASE-02 FR-QUEUE-06 FR-QUEUE-07 in docs/specs/01-prd.md §7
-Story,ST-17,EP-04,به‌عنوان اپراتور، می‌خواهم هویت را با OTP تأیید کنم و شماره فقط با ثبت در لاگ دیده شود,Persona P-02; screens SCR-02; flows FL-01,Highest,sheyda-crm P0,2.5,,,v1,Given/When/Then of FR-CASE-03 FR-CASE-04 FR-CASE-05 in docs/specs/01-prd.md §7
-Story,ST-18,EP-04,به‌عنوان اپراتور، می‌خواهم کد پیگیری، کد هدیه و ISP را استعلام کنم,Persona P-02; screens SCR-02; flows FL-01,Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-CASE-06 in docs/specs/01-prd.md §7
-Story,ST-19,EP-04,به‌عنوان اپراتور، می‌خواهم اگر سرویس شیدا قطع بود باز هم گفتگو را ثبت کنم,Persona P-02; screens SCR-02; flows FL-12,Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-CASE-09 in docs/specs/01-prd.md §7
-Story,ST-20,EP-04,به‌عنوان اپراتور، می‌خواهم صفحهٔ مشتری‌ها با جست‌وجو و فیلتر داشته باشم,Persona P-02; screens SCR-05; flows ,High,sheyda-crm P1,1.5,,,v1,Given/When/Then of FR-CASE-11 in docs/specs/01-prd.md §7
-Story,ST-21,EP-05,به‌عنوان اپراتور، می‌خواهم زنگ را به شکل اعلان با پرونده ببینم و داک در همهٔ صفحه‌ها بماند,Persona P-02; screens SCR-03; flows FL-02,Highest,sheyda-crm P0,4.5,,,v1,Given/When/Then of FR-CALL-01 FR-CALL-02 in docs/specs/01-prd.md §7
-Story,ST-22,EP-05,به‌عنوان اپراتور، می‌خواهم بعد از قطع، فرم کار بعد از تماس را با یک دکمه ثبت کنم,Persona P-02; screens SCR-03; flows FL-02,Highest,sheyda-crm P0,2,,,v1,Given/When/Then of FR-CALL-03 FR-CALL-04 FR-CALL-05 FR-CALL-06 in docs/specs/01-prd.md §7
+Story,ST-04,EP-01,به‌عنوان تیم، می‌خواهیم همهٔ متن‌ها از یک فایل بیایند و واژه‌ها یکسان باشند,Persona P-02; screens ; flows ,Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-UI-09 FR-UI-10 NFR-I18N-01 in docs/specs/01-prd.md §7
+Story,ST-05,EP-01,به‌عنوان اپراتور، می‌خواهم میانبرها و تور راهنما را ببینم,Persona P-02; screens SCR-02; flows ,High,sheyda-crm P1,0.5,,,v1,Given/When/Then of FR-UI-07 FR-UI-08 in docs/specs/01-prd.md §7
+Story,ST-06,EP-02,به‌عنوان کارمند، می‌خواهم با رمز و کد دومرحله‌ای وارد شوم,Persona P-02; screens SCR-01; flows FL-07,Highest,sheyda-crm P0,2,,,v1,Given/When/Then of FR-AUTH-01 FR-AUTH-02 FR-AUTH-03 FR-AUTH-04 in docs/specs/01-prd.md §7
+Story,ST-07,EP-02,به‌عنوان مدیر، می‌خواهم دسترسی هر نقش در سرور اجرا شود,Persona P-05; screens SCR-10; flows ,Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-ADMIN-02 in docs/specs/01-prd.md §7
+Story,ST-08,EP-02,به‌عنوان مسئول تیم، می‌خواهم هر اقدام حساس در لاگ غیرقابل ویرایش ثبت شود,Persona P-03; screens SCR-10; flows ,Highest,sheyda-crm P0,0.5,,,v1,Given/When/Then of FR-ADMIN-03 in docs/specs/01-prd.md §7
+Story,ST-09,EP-03,به‌عنوان اپراتور، می‌خواهم همهٔ کانال‌ها در یک صف با ترتیب درست باشند,Persona P-02; screens SCR-02; flows FL-01,Highest,sheyda-crm P0,5,,,v1,Given/When/Then of FR-QUEUE-01 FR-QUEUE-02 FR-QUEUE-03 in docs/specs/01-prd.md §7
+Story,ST-10,EP-03,به‌عنوان اپراتور، می‌خواهم دو نفر یک گفتگو را هم‌زمان برندارند و سقف هم‌زمانی رعایت شود,Persona P-02; screens SCR-02; flows FL-01,Highest,sheyda-crm P0,0.5,,,v1,Given/When/Then of FR-QUEUE-04 FR-QUEUE-05 in docs/specs/01-prd.md §7
+Story,ST-11,EP-03,به‌عنوان اپراتور، می‌خواهم پاسخ، یادداشت خصوصی و پاسخ آماده بفرستم,Persona P-02; screens SCR-02; flows FL-01,Highest,sheyda-crm P0,2,,,v1,Given/When/Then of FR-CONV-01 FR-CONV-02 FR-CONV-08 in docs/specs/01-prd.md §7
+Story,ST-12,EP-03,به‌عنوان اپراتور، می‌خواهم گفتگو را فقط با جمع‌بندی سه‌فیلدی ببندم,Persona P-02; screens SCR-02; flows FL-01,Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-CONV-03 FR-CONV-04 in docs/specs/01-prd.md §7
+Story,ST-13,EP-03,به‌عنوان اپراتور، می‌خواهم پیگیری با سررسید بگذارم و وضعیتم را تعیین کنم,Persona P-02; screens SCR-02; flows ,Highest,sheyda-crm P0,1.5,,,v1,Given/When/Then of FR-CONV-05 FR-CONV-06 FR-QUEUE-12 in docs/specs/01-prd.md §7
+Story,ST-14,EP-03,به‌عنوان اپراتور، می‌خواهم مشتری را با هر شکلی از شماره، کد یا FLM پیدا کنم,Persona P-02; screens SCR-04; flows FL-01,Highest,sheyda-crm P0,1.5,,,v1,Given/When/Then of FR-CONV-07 in docs/specs/01-prd.md §7
+Story,ST-15,EP-03,به‌عنوان اپراتور، می‌خواهم مزاحم را مسدود کنم و گفتگو را جابه‌جا کنم,Persona P-02; screens SCR-02; flows ,Highest,sheyda-crm P0,0.5,,,v1,Given/When/Then of FR-QUEUE-08 FR-QUEUE-10 FR-CONV-09 in docs/specs/01-prd.md §7
+Story,ST-16,EP-04,به‌عنوان اپراتور، می‌خواهم پیش از جواب وضعیت اشتراک و آخرین پرداخت را ببینم,Persona P-02; screens SCR-02; flows FL-01,Highest,sheyda-crm P0,3.5,,,v1,Given/When/Then of FR-CASE-01 FR-CASE-02 FR-QUEUE-06 FR-QUEUE-07 in docs/specs/01-prd.md §7
+Story,ST-17,EP-04,به‌عنوان اپراتور، می‌خواهم هویت را با OTP تأیید کنم و شماره فقط با ثبت در لاگ دیده شود,Persona P-02; screens SCR-02; flows FL-01,Highest,sheyda-crm P0,1.5,,,v1,Given/When/Then of FR-CASE-03 FR-CASE-04 FR-CASE-05 in docs/specs/01-prd.md §7
+Story,ST-18,EP-04,به‌عنوان اپراتور، می‌خواهم کد پیگیری، کد هدیه و ISP را استعلام کنم,Persona P-02; screens SCR-02; flows FL-01,Highest,sheyda-crm P0,0.5,,,v1,Given/When/Then of FR-CASE-06 in docs/specs/01-prd.md §7
+Story,ST-19,EP-04,به‌عنوان اپراتور، می‌خواهم اگر سرویس شیدا قطع بود باز هم گفتگو را ثبت کنم,Persona P-02; screens SCR-02; flows FL-12,Highest,sheyda-crm P0,0.5,,,v1,Given/When/Then of FR-CASE-09 in docs/specs/01-prd.md §7
+Story,ST-20,EP-04,به‌عنوان اپراتور، می‌خواهم مشتری را در زبانهٔ «مشتری‌ها»ی صفحهٔ استعلام با جست‌وجو و فیلتر پیدا کنم,Persona P-02; screens SCR-05; flows ,High,sheyda-crm P1,1,,,v2,Given/When/Then of FR-CASE-11 in docs/specs/01-prd.md §7
+Story,ST-21,EP-05,به‌عنوان اپراتور، می‌خواهم زنگ را به شکل اعلان با پرونده ببینم و داک در همهٔ صفحه‌ها بماند,Persona P-02; screens SCR-03; flows FL-02,Highest,sheyda-crm P0,2.5,,,v1,Given/When/Then of FR-CALL-01 FR-CALL-02 in docs/specs/01-prd.md §7
+Story,ST-22,EP-05,به‌عنوان اپراتور، می‌خواهم بعد از قطع، فرم کار بعد از تماس را با یک دکمه ثبت کنم,Persona P-02; screens SCR-03; flows FL-02,Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-CALL-03 FR-CALL-04 FR-CALL-05 FR-CALL-06 in docs/specs/01-prd.md §7
 Story,ST-23,EP-05,به‌عنوان اپراتور، می‌خواهم تماس خروجی بگیرم و دلیل تماس بی‌پاسخ ثبت شود,Persona P-02; screens SCR-03; flows FL-02,High,sheyda-crm P1,0.5,,,v1,Given/When/Then of FR-CALL-07 FR-CALL-08 in docs/specs/01-prd.md §7
-Story,ST-24,EP-06,به‌عنوان اپراتور، می‌خواهم با یک کلیک و فیلدهای پیش‌پر به فلامینگو ارجاع دهم,Persona P-02; screens SCR-14; flows FL-03,Highest,sheyda-crm P0,3.5,,,v1,Given/When/Then of FR-FLM-01 FR-FLM-02 FR-FLM-03 FR-FLM-07 in docs/specs/01-prd.md §7
-Story,ST-25,EP-06,به‌عنوان اپراتور، می‌خواهم وضعیت تیکت در ≤ ۶۰ ثانیه در پرونده دیده شود,Persona P-02; screens SCR-02; flows FL-03,Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-FLM-04 FR-FLM-05 in docs/specs/01-prd.md §7
-Story,ST-26,EP-06,به‌عنوان تیم فنی، می‌خواهیم ارجاع حتی در قطعی فلامینگو گم نشود,Persona P-06; screens SCR-14; flows FL-03,Highest,sheyda-crm P0,1.5,,,v1,Given/When/Then of FR-FLM-06 in docs/specs/01-prd.md §7
-Story,ST-27,EP-07,به‌عنوان مسئول تیم، می‌خواهم اول کارهای فوری را ببینم,Persona P-03; screens SCR-06; flows FL-04,Highest,sheyda-crm P0,3.5,,,v1,Given/When/Then of FR-LEAD-01 FR-LEAD-02 FR-LEAD-05 FR-LEAD-06 in docs/specs/01-prd.md §7
-Story,ST-28,EP-07,به‌عنوان مسئول تیم، می‌خواهم جهش را همان ساعت ببینم و حادثه اعلام کنم,Persona P-03; screens SCR-06; flows FL-04,Highest,sheyda-crm P0,2.5,,,v1,Given/When/Then of FR-LEAD-03 FR-LEAD-04 FR-QUEUE-09 in docs/specs/01-prd.md §7
-Story,ST-29,EP-08,به‌عنوان مالک دانش، می‌خواهم پرسش و پاسخ بسازم، ویرایش کنم و نسخه‌ها را ببینم,Persona P-04; screens SCR-08; flows FL-08,Highest,sheyda-crm P0,4.5,,,v1,Given/When/Then of FR-KB-01 FR-KB-02 FR-KB-03 FR-KB-06 in docs/specs/01-prd.md §7
+Story,ST-24,EP-06,به‌عنوان اپراتور، می‌خواهم با یک کلیک و فیلدهای پیش‌پر به فلامینگو ارجاع دهم,Persona P-02; screens SCR-14; flows FL-03,Highest,sheyda-crm P0,2,,,v1,Given/When/Then of FR-FLM-01 FR-FLM-02 FR-FLM-03 FR-FLM-07 in docs/specs/01-prd.md §7
+Story,ST-25,EP-06,به‌عنوان اپراتور، می‌خواهم وضعیت تیکت در ≤ ۶۰ ثانیه در پرونده دیده شود,Persona P-02; screens SCR-02; flows FL-03,Highest,sheyda-crm P0,0.5,,,v1,Given/When/Then of FR-FLM-04 FR-FLM-05 in docs/specs/01-prd.md §7
+Story,ST-26,EP-06,به‌عنوان تیم فنی، می‌خواهیم ارجاع حتی در قطعی فلامینگو گم نشود,Persona P-06; screens SCR-14; flows FL-03,Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-FLM-06 in docs/specs/01-prd.md §7
+Story,ST-27,EP-07,به‌عنوان مسئول تیم، می‌خواهم اول کارهای فوری را ببینم,Persona P-03; screens SCR-06; flows FL-04,Highest,sheyda-crm P0,2,,,v1,Given/When/Then of FR-LEAD-01 FR-LEAD-02 FR-LEAD-05 FR-LEAD-06 in docs/specs/01-prd.md §7
+Story,ST-28,EP-07,به‌عنوان مسئول تیم، می‌خواهم جهش را همان ساعت ببینم و حادثه اعلام کنم,Persona P-03; screens SCR-06; flows FL-04,Highest,sheyda-crm P0,1.5,,,v1,Given/When/Then of FR-LEAD-03 FR-LEAD-04 FR-QUEUE-09 in docs/specs/01-prd.md §7
+Story,ST-29,EP-08,به‌عنوان مالک دانش، می‌خواهم پرسش و پاسخ بسازم، ویرایش کنم و نسخه‌ها را ببینم,Persona P-04; screens SCR-08; flows FL-08,Highest,sheyda-crm P0,3,,,v1,Given/When/Then of FR-KB-01 FR-KB-02 FR-KB-03 FR-KB-06 in docs/specs/01-prd.md §7
 Story,ST-30,EP-08,به‌عنوان مالک دانش، می‌خواهم حذف با تأیید و بازگرداندن باشد,Persona P-04; screens SCR-08; flows FL-08,High,sheyda-crm P1,0.5,,,v1,Given/When/Then of FR-KB-04 in docs/specs/01-prd.md §7
-Story,ST-31,EP-08,به‌عنوان مالک دانش، می‌خواهم FAQ قدیمی را پاک‌سازی و وارد کنم,Persona P-04; screens SCR-08; flows FL-08,Highest,sheyda-crm P0,3,,,v1,Given/When/Then of FR-KB-05 FR-KB-09 in docs/specs/01-prd.md §7
-Story,ST-32,EP-09,به‌عنوان مشتری، می‌خواهم با جست‌وجو و موضوع‌ها به جواب برسم,Persona P-01; screens SCR-11 SCR-12; flows FL-05,Highest,sheyda-crm P0,4.5,,,v1,Given/When/Then of FR-HC-01 FR-HC-02 FR-HC-03 FR-HC-12 FR-HC-13 FR-HC-14 in docs/specs/01-prd.md §7
-Story,ST-33,EP-09,به‌عنوان مشتری، می‌خواهم اگر جواب نگرفتم، چت یا تلفن را با زمان انتظار ببینم,Persona P-01; screens SCR-12; flows FL-05 FL-06,Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-HC-05 FR-HC-06 FR-HC-07 in docs/specs/01-prd.md §7
+Story,ST-31,EP-08,به‌عنوان مالک دانش، می‌خواهم FAQ قدیمی را پاک‌سازی و وارد کنم,Persona P-04; screens SCR-08; flows FL-08,Highest,sheyda-crm P0,2,,,v1,Given/When/Then of FR-KB-05 FR-KB-09 in docs/specs/01-prd.md §7
+Story,ST-32,EP-09,به‌عنوان مشتری، می‌خواهم با جست‌وجو و موضوع‌ها به جواب برسم,Persona P-01; screens SCR-11 SCR-12; flows FL-05,Highest,sheyda-crm P0,3,,,v1,Given/When/Then of FR-HC-01 FR-HC-02 FR-HC-03 FR-HC-12 FR-HC-13 FR-HC-14 in docs/specs/01-prd.md §7
+Story,ST-33,EP-09,به‌عنوان مشتری، می‌خواهم اگر جواب نگرفتم، چت یا تلفن را با زمان انتظار ببینم,Persona P-01; screens SCR-12; flows FL-05 FL-06,Highest,sheyda-crm P0,0.5,,,v1,Given/When/Then of FR-HC-05 FR-HC-06 FR-HC-07 in docs/specs/01-prd.md §7
 Story,ST-34,EP-09,به‌عنوان مشتری، می‌خواهم در زمان حادثه بنر ببینم,Persona P-01; screens SCR-11; flows FL-04,Highest,sheyda-crm P0,0.5,,,v1,Given/When/Then of FR-HC-08 FR-HC-09 in docs/specs/01-prd.md §7
-Story,ST-35,EP-09,به‌عنوان مشتری، می‌خواهم از مرکز راهنما با پشتیبان چت کنم,Persona P-01; screens SCR-13; flows FL-05,Highest,sheyda-crm P0,3,,,v1,Given/When/Then of FR-BOT-01 FR-BOT-10 in docs/specs/01-prd.md §7
-Story,ST-36,EP-10,به‌عنوان مدیر، می‌خواهم ساعت کاری، SLA و پاسخ‌های آماده را تنظیم کنم,Persona P-05; screens SCR-10; flows ,Highest,sheyda-crm P0,4,,,v1,Given/When/Then of FR-ADMIN-01 FR-ADMIN-04 FR-ADMIN-05 in docs/specs/01-prd.md §7
-Story,ST-37,EP-11,به‌عنوان اپراتور، می‌خواهم اشتراک پول‌داده را با OTP و دلیل فعال کنم,Persona P-02; screens SCR-02; flows FL-09,Highest,sheyda-crm P0,2,,,v2,Given/When/Then of FR-CASE-07 FR-CASE-08 in docs/specs/01-prd.md §7
-Story,ST-38,EP-11,به‌عنوان مدیر، می‌خواهم ضبط با اعلام و پوشاندن دادهٔ حساس باشد,Persona P-05; screens SCR-03; flows ,Highest,sheyda-crm P0,3,,,v2,Given/When/Then of FR-CALL-09 FR-CALL-10 in docs/specs/01-prd.md §7
-Story,ST-39,EP-11,به‌عنوان مسئول تیم، می‌خواهم گزارش‌های دوره‌ای داشته باشم,Persona P-03; screens SCR-07; flows ,High,sheyda-crm P1,3,,,v2,Given/When/Then of FR-REP-01 in docs/specs/01-prd.md §7
-Story,ST-40,EP-11,به‌عنوان مشتری، می‌خواهم تماس برگشتی بگیرم و درخواست‌هایم را ببینم,Persona P-01; screens SCR-12; flows FL-06,High,sheyda-crm P1,3,,,v2,Given/When/Then of FR-QUEUE-11 FR-HC-10 FR-HC-11 FR-AUTH-05 FR-FLM-08 FR-CASE-10 in docs/specs/01-prd.md §7
-Story,ST-41,EP-12,به‌عنوان مشتری، می‌خواهم ربات C2 و B4 را با ابزار بررسی کند,Persona P-01; screens SCR-13; flows FL-10,Highest,sheyda-crm P0,7,,,v3,Given/When/Then of FR-BOT-02 FR-BOT-03 FR-BOT-04 FR-BOT-05 FR-BOT-06 FR-BOT-09 in docs/specs/01-prd.md §7
-Story,ST-42,EP-12,به‌عنوان مشتری، می‌خواهم بدون تکرار به آدم وصل شوم,Persona P-01; screens SCR-13 SCR-02; flows FL-10,Highest,sheyda-crm P0,1.5,,,v3,Given/When/Then of FR-BOT-07 FR-BOT-08 FR-AI-05 in docs/specs/01-prd.md §7
-Story,ST-43,EP-13,به‌عنوان اپراتور، می‌خواهم پیشنهاد جواب را داخل جعبهٔ پاسخ ببینم,Persona P-02; screens SCR-02; flows ,High,sheyda-crm P1,3,,,v3,Given/When/Then of FR-AI-01 FR-AI-02 FR-AI-03 FR-AI-04 FR-AI-06 FR-AI-07 in docs/specs/01-prd.md §7
-Story,ST-44,EP-13,به‌عنوان مالک دانش، می‌خواهم یادگیری خودکار با دروازه و برگشت خودکار باشد,Persona P-04; screens SCR-08; flows FL-11,Highest,sheyda-crm P0,5,,,v3,Given/When/Then of FR-LEARN-01 FR-LEARN-02 FR-LEARN-04 FR-KB-07 FR-KB-08 in docs/specs/01-prd.md §7
-Story,ST-45,EP-13,به‌عنوان مالک دانش، می‌خواهم سطح اتوماسیون هر دسته و کلید خاموش داشته باشم,Persona P-04; screens SCR-09; flows FL-11,Highest,sheyda-crm P0,2,,,v3,Given/When/Then of FR-LEARN-03 FR-AI-08 FR-REP-02 FR-HC-04 FR-CALL-11 in docs/specs/01-prd.md §7
-Sub-task,TSK-001,ST-01,"Scaffold pnpm+Turborepo monorepo (apps/web, apps/api, packages/ui, packages/contracts), CI (lint, typecheck, test, gitleaks)",,Medium,sheyda-crm BE,2,S1,BE,v1,
-Sub-task,TSK-002,ST-01,"packages/ui: tokens.css from tokens.json, Button/IconButton/TextField/Badge/Tabs/FilterChips",,Medium,sheyda-crm FE,3,S1,FE,v1,
-Sub-task,TSK-003,ST-01,AppRail + PageHeader + Breadcrumb from a single nav config with role filtering,,Medium,sheyda-crm FE,1.5,S1,FE,v1,
-Sub-task,TSK-004,ST-02,"ResizablePanel (drag, keyboard, Alt+[ / Alt+], persisted in uiPrefs)",,Medium,sheyda-crm FE,1.5,S1,FE,v1,
-Sub-task,TSK-005,ST-03,Theme toggle stored in uiPrefs; data-theme on html,,Medium,sheyda-crm FE,0.5,S1,FE,v1,
-Sub-task,TSK-006,ST-04,i18n: next-intl with locales/fa.json; lint rules no-persian-literal and glossary check,,Medium,sheyda-crm FE,1,S1,FE,v1,
-Sub-task,TSK-007,ST-04,"Utils: normalizeDigits, normalizePhone, formatJalali, formatNumber (+ unit tests)",,Medium,sheyda-crm FE,1,S1,FE,v1,
-Sub-task,TSK-008,ST-05,Shortcuts dialog (?) and 5-step tour from Help menu,,Medium,sheyda-crm FE,1,S2,FE,v1,
-Sub-task,TSK-009,ST-06,"Auth module: argon2id, TOTP, session cookie, lockout, /me",,Medium,sheyda-crm BE,2.5,S1,BE,v1,
-Sub-task,TSK-010,ST-06,"SCR-01 login UI (two steps, OtpInput)",,Medium,sheyda-crm FE,1,S2,FE,v1,
-Sub-task,TSK-011,ST-07,RBAC guard @Can(action) with permission matrix from PRD §4.2 (+ tests per role),,Medium,sheyda-crm BE,1.5,S1,BE,v1,
-Sub-task,TSK-012,ST-08,AuditLog service (append-only grant) and interceptor for ✓ل actions,,Medium,sheyda-crm BE,1,S1,BE,v1,
-Sub-task,TSK-013,ST-09,Prisma schema + migrations from contracts/schema.prisma; seed script with synthetic data,,Medium,sheyda-crm BE,1.5,S1,BE,v1,
-Sub-task,TSK-014,ST-09,"Queue API (views, ordering, counts) + Socket.IO queue.updated",,Medium,sheyda-crm BE,2,S2,BE,v1,
-Sub-task,TSK-015,ST-09,"QueuePanel UI (filters, rows, J/K, skeleton, empty state)",,Medium,sheyda-crm FE,2,S2,FE,v1,
-Sub-task,TSK-082,ST-09,"Dashboard API (/me/today with todo and done, /me/escalations, seen)",,High,sheyda-crm BE,1.5,S2,BE,v1,
-Sub-task,TSK-083,ST-09,"Dashboard page SCR-16 (search, quick tiles, todo, done today, incident, my escalations drawer) + callback chip",,High,sheyda-crm FE,2,S2,FE,v1,
-Sub-task,TSK-016,ST-10,Take with optimistic lock (If-Match) and capacity rule,,Medium,sheyda-crm BE,1,S2,BE,v1,
-Sub-task,TSK-017,ST-11,Messages API + internal note + macros expansion,,Medium,sheyda-crm BE,1,S2,BE,v1,
-Sub-task,TSK-018,ST-11,"ConversationPane: thread, composer (reply/note tabs, # macros, draft persistence)",,Medium,sheyda-crm FE,2.5,S2,FE,v1,
-Sub-task,TSK-019,ST-12,Resolve API with WrapUp validation,,Medium,sheyda-crm BE,0.5,S1,BE,v1,
-Sub-task,TSK-020,ST-12,"WrapUp form (category, outcome, summary, UNK reason)",,Medium,sheyda-crm FE,1,S2,FE,v1,
-Sub-task,TSK-021,ST-13,"Follow-up + auto-close job (24h reminder, 48h close) + agent status API",,Medium,sheyda-crm BE,1.5,S2,BE,v1,
-Sub-task,TSK-022,ST-13,Status menu and follow-up picker (Jalali),,Medium,sheyda-crm FE,1,S2,FE,v1,
-Sub-task,TSK-023,ST-14,Search API (pg_trgm + normalized phone index),,Medium,sheyda-crm BE,1.5,S2,BE,v1,
-Sub-task,TSK-024,ST-14,CommandPalette UI (SCR-04),,Medium,sheyda-crm FE,1,S3,FE,v1,
-Sub-task,TSK-025,ST-15,Block + transfer + kb-gap APIs,,Medium,sheyda-crm BE,1,S2,BE,v1,
-Sub-task,TSK-026,ST-16,SheydaAccountAdapter interface + mock + circuit breaker,,Medium,sheyda-crm BE,2,S3,BE,v1,
-Sub-task,TSK-027,ST-16,Customer file API with diagnosis rules engine (contracts/diagnosis-rules.json),,Medium,sheyda-crm BE,1.5,S3,BE,v1,
-Sub-task,TSK-028,ST-16,"CustomerFilePanel UI (diagnosis card, sections, multi-account, unknown caller)",,Medium,sheyda-crm FE,2.5,S3,FE,v1,
-Sub-task,TSK-029,ST-17,OTP send/verify (D-26 limits) via SmsAdapter mock; phone reveal with audit,,Medium,sheyda-crm BE,1.5,S3,BE,v1,
-Sub-task,TSK-030,ST-17,"Identity badge, OTP flow and reveal UI",,Medium,sheyda-crm FE,1,S3,FE,v1,
-Sub-task,TSK-031,ST-18,"Lookup tools API (transaction, gift code, ISP) + UI",,Medium,sheyda-crm BE,1,S2,BE,v1,
-Sub-task,TSK-032,ST-19,Stale/unavailable sections and manual entry in WrapUp,,Medium,sheyda-crm FE,1,S3,FE,v1,
-Sub-task,TSK-033,ST-20,Customers page (SCR-05),,Medium,sheyda-crm FE,1.5,S3,FE,v1,
-Sub-task,TSK-034,ST-21,TelephonyAdapter interface + mock + ARI spike (Q-07),,Medium,sheyda-crm BE,2.5,S3,BE,v1,
-Sub-task,TSK-035,ST-21,RingToast + CallDock UI,,Medium,sheyda-crm FE,2,S3,FE,v1,
-Sub-task,TSK-036,ST-22,"ACW state, setReady, ACW API",,Medium,sheyda-crm BE,1,S3,BE,v1,
-Sub-task,TSK-037,ST-22,AcwForm with field-source chips,,Medium,sheyda-crm FE,1,S4,FE,v1,
-Sub-task,TSK-038,ST-23,Outbound call + end reasons,,Medium,sheyda-crm BE,0.5,S3,BE,v1,
-Sub-task,TSK-039,ST-24,FlamingoAdapter + mock + category-fields validation + similar search,,Medium,sheyda-crm BE,2,S4,BE,v1,
-Sub-task,TSK-040,ST-24,Escalation dialog (SCR-14),,Medium,sheyda-crm FE,1.5,S4,FE,v1,
-Sub-task,TSK-041,ST-25,"Flamingo webhook (HMAC, idempotent) + ticket.updated socket",,Medium,sheyda-crm BE,1,S4,BE,v1,
-Sub-task,TSK-042,ST-26,"Outbox worker (BullMQ, backoff x5) + nightly reconciliation 03:00",,Medium,sheyda-crm BE,1.5,S4,BE,v1,
-Sub-task,TSK-043,ST-27,Lead overview API + attention rules,,Medium,sheyda-crm BE,1.5,S4,BE,v1,
-Sub-task,TSK-044,ST-27,Live team UI (SCR-06),,Medium,sheyda-crm FE,2,S4,FE,v1,
-Sub-task,TSK-045,ST-28,Spike detector job + incidents API + SMS broadcast via Outbox,,Medium,sheyda-crm BE,1.5,S4,BE,v1,
-Sub-task,TSK-046,ST-28,Incident declare/resolve dialogs,,Medium,sheyda-crm FE,1,S4,FE,v1,
-Sub-task,TSK-047,ST-29,KB CRUD API with versions and soft delete,,Medium,sheyda-crm BE,1.5,S4,BE,v1,
-Sub-task,TSK-048,ST-29,KB list (responsive columns) + editor drawer + preview panel,,Medium,sheyda-crm FE,3,S4,FE,v1,
-Sub-task,TSK-049,ST-30,"RowMenu, confirm dialog, undo toast",,Medium,sheyda-crm FE,0.5,S1,FE,v1,
-Sub-task,TSK-050,ST-31,Import (CSV/XLSX) dry-run with duplicate detection (pg_trgm >= 0.9),,Medium,sheyda-crm BE,1.5,S5,BE,v1,
-Sub-task,TSK-051,ST-31,Import wizard UI + legacy FAQ cleanup report (content work with Aria),,Medium,sheyda-crm FE,1.5,S5,FE,v1,
-Sub-task,TSK-052,ST-32,"Public HC API (home, search, article, feedback)",,Medium,sheyda-crm BE,1.5,S5,BE,v1,
-Sub-task,TSK-053,ST-32,"Help center home + topic + answer pages (SCR-11, SCR-12), 375px",,Medium,sheyda-crm FE,3,S5,FE,v1,
-Sub-task,TSK-054,ST-33,"Contact status (business hours, wait estimate) + callback form",,Medium,sheyda-crm BE,1,S5,BE,v1,
-Sub-task,TSK-055,ST-34,Incident banner + pinned questions,,Medium,sheyda-crm FE,0.5,S2,FE,v1,
-Sub-task,TSK-056,ST-35,"Public chat sessions to queue + /public socket (no internal messages, contract test)",,Medium,sheyda-crm BE,1.5,S5,BE,v1,
-Sub-task,TSK-057,ST-35,Chat widget (SCR-13) without bot,,Medium,sheyda-crm FE,1.5,S5,FE,v1,
-Sub-task,TSK-058,ST-36,"Settings pages (hours, users, SLA, macros, audit)",,Medium,sheyda-crm FE,2.5,S5,FE,v1,
-Sub-task,TSK-059,ST-36,Settings APIs,,Medium,sheyda-crm BE,1.5,S5,BE,v1,
-Sub-task,TSK-060,ST-37,"Activation API (idempotent, 20/day, audit) + dialog",,Medium,sheyda-crm BE,2,S6,BE,v2,
-Sub-task,TSK-061,ST-38,Recording announce + retention job + transcript masking,,Medium,sheyda-crm BE,3,S6,BE,v2,
-Sub-task,TSK-062,ST-39,Reports API + SCR-07 charts + CSV,,Medium,sheyda-crm FE,3,S7,FE,v2,
-Sub-task,TSK-063,ST-40,Callback queue + My requests (OTP) + two-way notes + category guide,,Medium,sheyda-crm BE,3,S7,BE,v2,
-Sub-task,TSK-064,ST-41,"AiProvider + PII masking + bot orchestration (C2, B4, gift)",,Medium,sheyda-crm BE,5,S8,BE,v3,
-Sub-task,TSK-065,ST-41,Bot UI with tool cards,,Medium,sheyda-crm FE,2,S8,FE,v3,
-Sub-task,TSK-066,ST-42,Handoff card + SMS on reply,,Medium,sheyda-crm BE,1.5,S9,BE,v3,
-Sub-task,TSK-067,ST-43,Suggestion pipeline + composer ghost text + outcome buttons,,Medium,sheyda-crm FE,3,S9,FE,v3,
-Sub-task,TSK-068,ST-44,"Learning jobs (collect, cluster, compare, promote, retire, expire)",,Medium,sheyda-crm BE,5,S9,BE,v3,
-Sub-task,TSK-069,ST-45,Assistant quality page + kill switch + gate auto-downgrade,,Medium,sheyda-crm FE,2,S10,FE,v3,
-Epic,EP-14,,EP-14 Admin panel lookups & links,دادهٔ تکمیلی تراکنش، لینک پنل با لاگ، استعلام، کد هدیه، کاتالوگ، کانال زنده,High,sheyda-crm,12.5,,,v1,
-Story,ST-46,EP-14,به‌عنوان اپراتور، می‌خواهم کد پیگیری درگاه، روش پرداخت و پرداخت‌های در حال انجام را در پرونده ببینم,"Persona P-02; screens SCR-02; flows FL-01, FL-13",Highest,sheyda-crm P0,1.5,,,v1,Given/When/Then of FR-CASE-01 FR-CASE-06 in docs/specs/01-prd.md §7
-Sub-task,TSK-070,ST-46,"Extend SheydaAccountAdapter: gatewayRef, paymentMethod, pending, account email/status, Rial→Toman; mock data",,Medium,sheyda-crm BE,1.5,S5,BE,v1,
+Story,ST-35,EP-09,به‌عنوان مشتری، می‌خواهم از مرکز راهنما با پشتیبان چت کنم,Persona P-01; screens SCR-13; flows FL-05,Highest,sheyda-crm P0,2,,,v1,Given/When/Then of FR-BOT-01 FR-BOT-10 in docs/specs/01-prd.md §7
+Story,ST-36,EP-10,به‌عنوان مدیر، می‌خواهم ساعت کاری، SLA و پاسخ‌های آماده را تنظیم کنم,Persona P-05; screens SCR-10; flows ,Highest,sheyda-crm P0,2.5,,,v1,Given/When/Then of FR-ADMIN-01 FR-ADMIN-04 FR-ADMIN-05 in docs/specs/01-prd.md §7
+Story,ST-37,EP-11,به‌عنوان اپراتور، می‌خواهم اشتراک پول‌داده را با OTP و دلیل فعال کنم,Persona P-02; screens SCR-02; flows FL-09,Highest,sheyda-crm P0,1,,,v2,Given/When/Then of FR-CASE-07 FR-CASE-08 in docs/specs/01-prd.md §7
+Story,ST-38,EP-11,به‌عنوان مدیر، می‌خواهم ضبط با اعلام و پوشاندن دادهٔ حساس باشد,Persona P-05; screens SCR-03; flows ,Highest,sheyda-crm P0,2,,,v2,Given/When/Then of FR-CALL-09 FR-CALL-10 in docs/specs/01-prd.md §7
+Story,ST-39,EP-11,به‌عنوان مسئول تیم، می‌خواهم گزارش‌های دوره‌ای داشته باشم,Persona P-03; screens SCR-07; flows ,High,sheyda-crm P1,2,,,v2,Given/When/Then of FR-REP-01 in docs/specs/01-prd.md §7
+Story,ST-40,EP-11,به‌عنوان مشتری، می‌خواهم تماس برگشتی بگیرم و درخواست‌هایم را ببینم,Persona P-01; screens SCR-12; flows FL-06,High,sheyda-crm P1,2,,,v2,Given/When/Then of FR-QUEUE-11 FR-HC-10 FR-HC-11 FR-AUTH-05 FR-FLM-08 FR-CASE-10 in docs/specs/01-prd.md §7
+Story,ST-41,EP-12,به‌عنوان مشتری، می‌خواهم ربات C2 و B4 را با ابزار بررسی کند,Persona P-01; screens SCR-13; flows FL-10,Highest,sheyda-crm P0,4,,,v3,Given/When/Then of FR-BOT-02 FR-BOT-03 FR-BOT-04 FR-BOT-05 FR-BOT-06 FR-BOT-09 in docs/specs/01-prd.md §7
+Story,ST-42,EP-12,به‌عنوان مشتری، می‌خواهم بدون تکرار به آدم وصل شوم,Persona P-01; screens SCR-13 SCR-02; flows FL-10,Highest,sheyda-crm P0,1,,,v3,Given/When/Then of FR-BOT-07 FR-BOT-08 FR-AI-05 in docs/specs/01-prd.md §7
+Story,ST-43,EP-13,به‌عنوان اپراتور، می‌خواهم پیشنهاد جواب را داخل جعبهٔ پاسخ ببینم,Persona P-02; screens SCR-02; flows ,High,sheyda-crm P1,2,,,v3,Given/When/Then of FR-AI-01 FR-AI-02 FR-AI-03 FR-AI-04 FR-AI-06 FR-AI-07 in docs/specs/01-prd.md §7
+Story,ST-44,EP-13,به‌عنوان مالک دانش، می‌خواهم یادگیری خودکار با دروازه و برگشت خودکار باشد,Persona P-04; screens SCR-08; flows FL-11,Highest,sheyda-crm P0,3,,,v3,Given/When/Then of FR-LEARN-01 FR-LEARN-02 FR-LEARN-04 FR-KB-07 FR-KB-08 in docs/specs/01-prd.md §7
+Story,ST-45,EP-13,به‌عنوان مالک دانش، می‌خواهم سطح اتوماسیون هر دسته و کلید خاموش داشته باشم,Persona P-04; screens SCR-09; flows FL-11,Highest,sheyda-crm P0,1,,,v3,Given/When/Then of FR-LEARN-03 FR-AI-08 FR-REP-02 FR-HC-04 FR-CALL-11 in docs/specs/01-prd.md §7
+Story,ST-46,EP-14,به‌عنوان اپراتور، می‌خواهم کد پیگیری درگاه، روش پرداخت و پرداخت‌های در حال انجام را در پرونده ببینم,"Persona P-02; screens SCR-02; flows FL-01, FL-13",Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-CASE-01 FR-CASE-06 in docs/specs/01-prd.md §7
 Story,ST-47,EP-14,به‌عنوان اپراتور، می‌خواهم از هر رکورد به همان صفحه در پنل مدیریت بروم تا دادهٔ کامل را ببینم,"Persona P-02; screens SCR-02, SCR-05, SCR-15; flows FL-13",Highest,sheyda-crm P0,1,,,v1,Given/When/Then of FR-CASE-14 in docs/specs/01-prd.md §7
-Sub-task,TSK-075,ST-47,POST /audit/admin-link + SHEYDA_ADMIN_URL/SHEYDA_ADMIN_PATHS config (D-41),,Medium,sheyda-crm BE,0.5,S5,BE,v1,
-Sub-task,TSK-076,ST-47,"AdminLink component (new tab, audit call, hidden when unset) in file and customers",,Medium,sheyda-crm FE,0.5,S5,FE,v1,
-Story,ST-48,EP-14,به‌عنوان اپراتور، می‌خواهم جزئیات تراکنش و کدهای هدیهٔ مشتری را در پرونده ببینم,"Persona P-02; screens SCR-02, SCR-15; flows FL-13",Highest,sheyda-crm P0,2,,,v2,Given/When/Then of FR-CASE-12 FR-CASE-13 FR-CASE-02 in docs/specs/01-prd.md §7
-Sub-task,TSK-071,ST-48,"File sections (account, gift codes) + transaction drawer with copy buttons",,Medium,sheyda-crm FE,1.5,S6,FE,v2,
-Sub-task,TSK-072,ST-48,Diagnosis rule paymentPending + customer gift-codes API,,Medium,sheyda-crm BE,0.5,S6,BE,v2,
-Story,ST-49,EP-14,به‌عنوان اپراتور، می‌خواهم تراکنش یا کد هدیه را بدون مشتری مشخص استعلام کنم,Persona P-02; screens SCR-15; flows FL-13,Highest,sheyda-crm P0,3.5,,,v2,Given/When/Then of FR-LOOK-01 FR-LOOK-02 FR-LOOK-03 FR-LOOK-06 in docs/specs/01-prd.md §7
-Sub-task,TSK-073,ST-49,"Lookup API: transactions and gift codes with filters, cursor, 60s cache",,Medium,sheyda-crm BE,1.5,S6,BE,v2,
-Sub-task,TSK-074,ST-49,"Lookup page (SCR-15): tabs, live filters, table, drawer, states",,Medium,sheyda-crm FE,2,S6,FE,v2,
-Story,ST-50,EP-14,به‌عنوان اپراتور، می‌خواهم با کد درگاه، ایمیل، کد هدیه و عنوان محتوا جست‌وجو کنم,"Persona P-02; screens SCR-04; flows FL-13, FL-14",Highest,sheyda-crm P0,1.5,,,v2,Given/When/Then of FR-CONV-07 in docs/specs/01-prd.md §7
-Sub-task,TSK-077,ST-50,"Search: transactions, gift codes, content groups + email",,Medium,sheyda-crm BE,1,S6,BE,v2,
-Sub-task,TSK-078,ST-50,Palette groups and drawer routing,,Medium,sheyda-crm FE,0.5,S6,FE,v2,
-Story,ST-51,EP-14,به‌عنوان اپراتور، می‌خواهم وضعیت یک فیلم یا سریال را ببینم و ارجاع B1 با عنوان درست بدهم,"Persona P-02; screens SCR-15, SCR-14; flows FL-14",High,sheyda-crm P1,2.5,,,v2,Given/When/Then of FR-LOOK-04 FR-FLM-02 in docs/specs/01-prd.md §7
-Sub-task,TSK-079,ST-51,SheydaCatalogAdapter interface + mock + live + lookup/content API,,Medium,sheyda-crm BE,1.5,S7,BE,v2,
-Sub-task,TSK-080,ST-51,Content tab + contentTitle suggestions in escalation,,Medium,sheyda-crm FE,1,S7,FE,v2,
-Story,ST-52,EP-14,به‌عنوان اپراتور، می‌خواهم وضعیت کانال‌های زنده را ببینم,Persona P-02; screens SCR-15; flows —,High,sheyda-crm P1,1,,,v2,Given/When/Then of FR-LOOK-05 in docs/specs/01-prd.md §7
-Sub-task,TSK-081,ST-52,Live channels lookup + contract test: no stream key (D-39),,Medium,sheyda-crm BE,1,S7,BE,v2,
+Story,ST-48,EP-14,به‌عنوان اپراتور، می‌خواهم جزئیات تراکنش و کدهای هدیهٔ مشتری را در پرونده ببینم,"Persona P-02; screens SCR-02, SCR-15; flows FL-13",Highest,sheyda-crm P0,1.5,,,v2,Given/When/Then of FR-CASE-12 FR-CASE-13 FR-CASE-02 in docs/specs/01-prd.md §7
+Story,ST-49,EP-14,به‌عنوان اپراتور، می‌خواهم تراکنش یا کد هدیه را بدون مشتری مشخص استعلام کنم,Persona P-02; screens SCR-15; flows FL-13,Highest,sheyda-crm P0,2,,,v2,Given/When/Then of FR-LOOK-01 FR-LOOK-02 FR-LOOK-03 FR-LOOK-06 in docs/specs/01-prd.md §7
+Story,ST-50,EP-14,به‌عنوان اپراتور، می‌خواهم با کد درگاه، ایمیل، کد هدیه و عنوان محتوا جست‌وجو کنم,"Persona P-02; screens SCR-04; flows FL-13, FL-14",Highest,sheyda-crm P0,1,,,v2,Given/When/Then of FR-CONV-07 in docs/specs/01-prd.md §7
+Story,ST-51,EP-14,به‌عنوان اپراتور، می‌خواهم وضعیت یک فیلم یا سریال را ببینم و ارجاع B1 با عنوان درست بدهم,"Persona P-02; screens SCR-15, SCR-14; flows FL-14",High,sheyda-crm P1,1.5,,,v2,Given/When/Then of FR-LOOK-04 FR-FLM-02 in docs/specs/01-prd.md §7
+Story,ST-52,EP-14,به‌عنوان اپراتور، می‌خواهم وضعیت کانال‌های زنده را ببینم,Persona P-02; screens SCR-15; flows —,High,sheyda-crm P1,0.5,,,v2,Given/When/Then of FR-LOOK-05 in docs/specs/01-prd.md §7
+Story,ST-53,EP-15,به‌عنوان تیم، می‌خواهم هر سناریوی v1 پیش از بستن اسپرینت خودکار و سبز باشد تا ایراد به پایلوت نرسد,Persona P-02..P-05; docs/specs/10-test-scenarios.md,Highest,sheyda-crm P0,12,,,v1,Every TS-* scenario mapped to a story of the sprint passes in CI; negative cases included
+Story,ST-54,EP-15,به‌عنوان تیم، می‌خواهم هر سناریوی v2 پیش از بستن اسپرینت خودکار و سبز باشد تا ایراد به پایلوت نرسد,Persona P-02..P-05; docs/specs/10-test-scenarios.md,Highest,sheyda-crm P0,6,,,v2,Every TS-* scenario mapped to a story of the sprint passes in CI; negative cases included
+Story,ST-55,EP-15,به‌عنوان تیم، می‌خواهم هر سناریوی v3 پیش از بستن اسپرینت خودکار و سبز باشد تا ایراد به پایلوت نرسد,Persona P-02..P-05; docs/specs/10-test-scenarios.md,Highest,sheyda-crm P0,6,,,v3,Every TS-* scenario mapped to a story of the sprint passes in CI; negative cases included
+Sub-task,TSK-001,ST-01,"Scaffold pnpm+Turborepo monorepo (apps/web, apps/api, packages/ui, packages/contracts), CI (lint, typecheck, test, gitleaks)",,Medium,sheyda-crm BE,1,S1,BE,v1,
+Sub-task,TSK-002,ST-01,"packages/ui: tokens.css from tokens.json, Button/IconButton/TextField/Badge/Tabs/FilterChips",,Medium,sheyda-crm FE,2,S1,FE,v1,
+Sub-task,TSK-003,ST-01,AppRail + PageHeader + Breadcrumb from a single nav config with role filtering,,Medium,sheyda-crm FE,1,S1,FE,v1,
+Sub-task,TSK-004,ST-02,"ResizablePanel (drag, keyboard, Alt+[ / Alt+], persisted in uiPrefs)",,Medium,sheyda-crm FE,1,S1,FE,v1,
+Sub-task,TSK-005,ST-03,Theme toggle stored in uiPrefs; data-theme on html,,Medium,sheyda-crm FE,0.5,S1,FE,v1,
+Sub-task,TSK-006,ST-04,i18n: next-intl with locales/fa.json; lint rules no-persian-literal and glossary check,,Medium,sheyda-crm FE,0.5,S1,FE,v1,
+Sub-task,TSK-007,ST-04,"Utils: normalizeDigits, normalizePhone, formatJalali, formatNumber (+ unit tests)",,Medium,sheyda-crm FE,0.5,S1,FE,v1,
+Sub-task,TSK-008,ST-05,Shortcuts dialog (?) and 5-step tour from Help menu,,Medium,sheyda-crm FE,0.5,S1,FE,v1,
+Sub-task,TSK-009,ST-06,"Auth module: argon2id, TOTP, session cookie, lockout, /me",,Medium,sheyda-crm BE,1.5,S1,BE,v1,
+Sub-task,TSK-010,ST-06,"SCR-01 login UI (two steps, OtpInput)",,Medium,sheyda-crm FE,0.5,S1,FE,v1,
+Sub-task,TSK-011,ST-07,RBAC guard @Can(action) with permission matrix from PRD §4.2 (+ tests per role),,Medium,sheyda-crm BE,1,S1,BE,v1,
+Sub-task,TSK-012,ST-08,AuditLog service (append-only grant) and interceptor for ✓ل actions,,Medium,sheyda-crm BE,0.5,S1,BE,v1,
+Sub-task,TSK-013,ST-09,Prisma schema + migrations from contracts/schema.prisma; seed script with synthetic data,,Medium,sheyda-crm BE,1,S1,BE,v1,
+Sub-task,TSK-014,ST-09,"Queue API (views, ordering, counts) + Socket.IO queue.updated",,Medium,sheyda-crm BE,1,S1,BE,v1,
+Sub-task,TSK-015,ST-09,"QueuePanel UI (filters, rows, J/K, skeleton, empty state)",,Medium,sheyda-crm FE,1,S2,FE,v1,
+Sub-task,TSK-082,ST-09,"Dashboard API (/me/today with todo and done, /me/escalations, seen)",,High,sheyda-crm BE,1,S1,BE,v1,
+Sub-task,TSK-083,ST-09,"Dashboard page SCR-16 (search, quick tiles, todo, done today, incident, my escalations drawer) + callback chip",,High,sheyda-crm FE,1,S2,FE,v1,
+Sub-task,TSK-016,ST-10,Take with optimistic lock (If-Match) and capacity rule,,Medium,sheyda-crm BE,0.5,S2,BE,v1,
+Sub-task,TSK-017,ST-11,Messages API + internal note + macros expansion,,Medium,sheyda-crm BE,0.5,S2,BE,v1,
+Sub-task,TSK-018,ST-11,"ConversationPane: thread, composer (reply/note tabs, # macros, draft persistence)",,Medium,sheyda-crm FE,1.5,S2,FE,v1,
+Sub-task,TSK-019,ST-12,Resolve API with WrapUp validation,,Medium,sheyda-crm BE,0.5,S1,BE,v1,
+Sub-task,TSK-020,ST-12,"WrapUp form (category, outcome, summary, UNK reason)",,Medium,sheyda-crm FE,0.5,S2,FE,v1,
+Sub-task,TSK-021,ST-13,"Follow-up + auto-close job (24h reminder, 48h close) + agent status API",,Medium,sheyda-crm BE,1,S2,BE,v1,
+Sub-task,TSK-022,ST-13,Status menu and follow-up picker (Jalali),,Medium,sheyda-crm FE,0.5,S2,FE,v1,
+Sub-task,TSK-023,ST-14,Search API (pg_trgm + normalized phone index),,Medium,sheyda-crm BE,1,S2,BE,v1,
+Sub-task,TSK-024,ST-14,CommandPalette UI (SCR-04),,Medium,sheyda-crm FE,0.5,S2,FE,v1,
+Sub-task,TSK-025,ST-15,Block + transfer + kb-gap APIs,,Medium,sheyda-crm BE,0.5,S2,BE,v1,
+Sub-task,TSK-026,ST-16,SheydaAccountAdapter interface + mock + circuit breaker,,Medium,sheyda-crm BE,1,S2,BE,v1,
+Sub-task,TSK-027,ST-16,Customer file API with diagnosis rules engine (contracts/diagnosis-rules.json),,Medium,sheyda-crm BE,1,S2,BE,v1,
+Sub-task,TSK-028,ST-16,"CustomerFilePanel UI (diagnosis card, sections, multi-account, unknown caller)",,Medium,sheyda-crm FE,1.5,S2,FE,v1,
+Sub-task,TSK-029,ST-17,OTP send/verify (D-26 limits) via SmsAdapter mock; phone reveal with audit,,Medium,sheyda-crm BE,1,S2,BE,v1,
+Sub-task,TSK-030,ST-17,"Identity badge, OTP flow and reveal UI",,Medium,sheyda-crm FE,0.5,S2,FE,v1,
+Sub-task,TSK-031,ST-18,"Lookup tools API (transaction, gift code, ISP) + UI",,Medium,sheyda-crm BE,0.5,S2,BE,v1,
+Sub-task,TSK-032,ST-19,Stale/unavailable sections and manual entry in WrapUp,,Medium,sheyda-crm FE,0.5,S3,FE,v1,
+Sub-task,TSK-033,ST-20,"Lookup customers tab (merged page SCR-15, D-53): search, filters, table, open file",,Medium,sheyda-crm FE,1,S5,FE,v2,
+Sub-task,TSK-034,ST-21,TelephonyAdapter interface + mock + ARI spike (Q-07),,Medium,sheyda-crm BE,1.5,S3,BE,v1,
+Sub-task,TSK-035,ST-21,RingToast + CallDock UI,,Medium,sheyda-crm FE,1,S3,FE,v1,
+Sub-task,TSK-036,ST-22,"ACW state, setReady, ACW API",,Medium,sheyda-crm BE,0.5,S3,BE,v1,
+Sub-task,TSK-037,ST-22,AcwForm with field-source chips,,Medium,sheyda-crm FE,0.5,S3,FE,v1,
+Sub-task,TSK-038,ST-23,Outbound call + end reasons,,Medium,sheyda-crm BE,0.5,S3,BE,v1,
+Sub-task,TSK-039,ST-24,FlamingoAdapter + mock + category-fields validation + similar search,,Medium,sheyda-crm BE,1,S3,BE,v1,
+Sub-task,TSK-040,ST-24,Escalation dialog (SCR-14),,Medium,sheyda-crm FE,1,S3,FE,v1,
+Sub-task,TSK-041,ST-25,"Flamingo webhook (HMAC, idempotent) + ticket.updated socket",,Medium,sheyda-crm BE,0.5,S3,BE,v1,
+Sub-task,TSK-042,ST-26,"Outbox worker (BullMQ, backoff x5) + nightly reconciliation 03:00",,Medium,sheyda-crm BE,1,S3,BE,v1,
+Sub-task,TSK-043,ST-27,Lead overview API + attention rules,,Medium,sheyda-crm BE,1,S3,BE,v1,
+Sub-task,TSK-044,ST-27,Live team UI (SCR-06),,Medium,sheyda-crm FE,1,S3,FE,v1,
+Sub-task,TSK-045,ST-28,Spike detector job + incidents API + SMS broadcast via Outbox,,Medium,sheyda-crm BE,1,S3,BE,v1,
+Sub-task,TSK-046,ST-28,Incident declare/resolve dialogs,,Medium,sheyda-crm FE,0.5,S3,FE,v1,
+Sub-task,TSK-047,ST-29,KB CRUD API with versions and soft delete,,Medium,sheyda-crm BE,1,S4,BE,v1,
+Sub-task,TSK-048,ST-29,KB list (responsive columns) + editor drawer + preview panel,,Medium,sheyda-crm FE,2,S3,FE,v1,
+Sub-task,TSK-049,ST-30,"RowMenu, confirm dialog, undo toast",,Medium,sheyda-crm FE,0.5,S1,FE,v1,
+Sub-task,TSK-050,ST-31,Import (CSV/XLSX) dry-run with duplicate detection (pg_trgm >= 0.9),,Medium,sheyda-crm BE,1,S4,BE,v1,
+Sub-task,TSK-051,ST-31,Import wizard UI + legacy FAQ cleanup report (content work with Aria),,Medium,sheyda-crm FE,1,S3,FE,v1,
+Sub-task,TSK-052,ST-32,"Public HC API (home, search, article, feedback)",,Medium,sheyda-crm BE,1,S4,BE,v1,
+Sub-task,TSK-053,ST-32,"Help center home + topic + answer pages (SCR-11, SCR-12), 375px",,Medium,sheyda-crm FE,2,S4,FE,v1,
+Sub-task,TSK-054,ST-33,"Contact status (business hours, wait estimate) + callback form",,Medium,sheyda-crm BE,0.5,S4,BE,v1,
+Sub-task,TSK-055,ST-34,Incident banner + pinned questions,,Medium,sheyda-crm FE,0.5,S2,FE,v1,
+Sub-task,TSK-056,ST-35,"Public chat sessions to queue + /public socket (no internal messages, contract test)",,Medium,sheyda-crm BE,1,S4,BE,v1,
+Sub-task,TSK-057,ST-35,Chat widget (SCR-13) without bot,,Medium,sheyda-crm FE,1,S4,FE,v1,
+Sub-task,TSK-058,ST-36,"Settings pages (hours, users, SLA, macros, audit)",,Medium,sheyda-crm FE,1.5,S4,FE,v1,
+Sub-task,TSK-059,ST-36,Settings APIs,,Medium,sheyda-crm BE,1,S4,BE,v1,
+Sub-task,TSK-060,ST-37,"Activation API (idempotent, 20/day, audit) + dialog",,Medium,sheyda-crm BE,1,S5,BE,v2,
+Sub-task,TSK-061,ST-38,Recording announce + retention job + transcript masking,,Medium,sheyda-crm BE,2,S5,BE,v2,
+Sub-task,TSK-062,ST-39,Reports API + SCR-07 charts + CSV,,Medium,sheyda-crm FE,2,S5,FE,v2,
+Sub-task,TSK-063,ST-40,Callback queue + My requests (OTP) + two-way notes + category guide,,Medium,sheyda-crm BE,2,S5,BE,v2,
+Sub-task,TSK-064,ST-41,"AiProvider + PII masking + bot orchestration (C2, B4, gift)",,Medium,sheyda-crm BE,3,S7,BE,v3,
+Sub-task,TSK-065,ST-41,Bot UI with tool cards,,Medium,sheyda-crm FE,1,S7,FE,v3,
+Sub-task,TSK-066,ST-42,Handoff card + SMS on reply,,Medium,sheyda-crm BE,1,S7,BE,v3,
+Sub-task,TSK-067,ST-43,Suggestion pipeline + composer ghost text + outcome buttons,,Medium,sheyda-crm FE,2,S7,FE,v3,
+Sub-task,TSK-068,ST-44,"Learning jobs (collect, cluster, compare, promote, retire, expire)",,Medium,sheyda-crm BE,3,S7,BE,v3,
+Sub-task,TSK-069,ST-45,Assistant quality page + kill switch + gate auto-downgrade,,Medium,sheyda-crm FE,1,S7,FE,v3,
+Sub-task,TSK-070,ST-46,"Extend SheydaAccountAdapter: gatewayRef, paymentMethod, pending, account email/status, Rial→Toman; mock data",,Medium,sheyda-crm BE,1,S4,BE,v1,
+Sub-task,TSK-075,ST-47,POST /audit/admin-link + SHEYDA_ADMIN_URL/SHEYDA_ADMIN_PATHS config (D-41),,Medium,sheyda-crm BE,0.5,S4,BE,v1,
+Sub-task,TSK-076,ST-47,"AdminLink component (new tab, audit call, hidden when unset) in file; lookup rows in v2",,Medium,sheyda-crm FE,0.5,S4,FE,v1,
+Sub-task,TSK-071,ST-48,"File sections (account, gift codes) + transaction drawer with copy buttons",,Medium,sheyda-crm FE,1,S5,FE,v2,
+Sub-task,TSK-072,ST-48,Diagnosis rule paymentPending + customer gift-codes API,,Medium,sheyda-crm BE,0.5,S5,BE,v2,
+Sub-task,TSK-073,ST-49,"Lookup API: transactions and gift codes with filters, cursor, 60s cache",,Medium,sheyda-crm BE,1,S5,BE,v2,
+Sub-task,TSK-074,ST-49,"Lookup page (SCR-15): tabs customers/transactions/gift codes/content/live, live filters, table, drawer, states",,Medium,sheyda-crm FE,1,S5,FE,v2,
+Sub-task,TSK-077,ST-50,"Search: transactions, gift codes, content groups + email",,Medium,sheyda-crm BE,0.5,S5,BE,v2,
+Sub-task,TSK-078,ST-50,Palette groups and drawer routing,,Medium,sheyda-crm FE,0.5,S5,FE,v2,
+Sub-task,TSK-079,ST-51,SheydaCatalogAdapter interface + mock + live + lookup/content API,,Medium,sheyda-crm BE,1,S6,BE,v2,
+Sub-task,TSK-080,ST-51,Content tab + contentTitle suggestions in escalation,,Medium,sheyda-crm FE,0.5,S5,FE,v2,
+Sub-task,TSK-081,ST-52,Live channels lookup + contract test: no stream key (D-39),,Medium,sheyda-crm BE,0.5,S6,BE,v2,
+Sub-task,TSK-084,ST-53,"S1 scenario suite: Playwright + axe scenarios (UI flows, states, RTL, mobile) for stories closed in this sprint",,Highest,sheyda-crm FE QA,1.5,S1,FE,v1,
+Sub-task,TSK-085,ST-53,"S1 scenario suite: API, contract and integration scenarios (RBAC negative, audit row, PII mask, idempotency, outage) for stories closed in this sprint",,Highest,sheyda-crm BE QA,1.5,S1,BE,v1,
+Sub-task,TSK-086,ST-53,"S2 scenario suite: Playwright + axe scenarios (UI flows, states, RTL, mobile) for stories closed in this sprint",,Highest,sheyda-crm FE QA,1.5,S2,FE,v1,
+Sub-task,TSK-087,ST-53,"S2 scenario suite: API, contract and integration scenarios (RBAC negative, audit row, PII mask, idempotency, outage) for stories closed in this sprint",,Highest,sheyda-crm BE QA,1.5,S2,BE,v1,
+Sub-task,TSK-088,ST-53,"S3 scenario suite: Playwright + axe scenarios (UI flows, states, RTL, mobile) for stories closed in this sprint",,Highest,sheyda-crm FE QA,1.5,S3,FE,v1,
+Sub-task,TSK-089,ST-53,"S3 scenario suite: API, contract and integration scenarios (RBAC negative, audit row, PII mask, idempotency, outage) for stories closed in this sprint",,Highest,sheyda-crm BE QA,1.5,S3,BE,v1,
+Sub-task,TSK-090,ST-53,"S4 scenario suite: Playwright + axe scenarios (UI flows, states, RTL, mobile) for stories closed in this sprint",,Highest,sheyda-crm FE QA,1.5,S4,FE,v1,
+Sub-task,TSK-091,ST-53,"S4 scenario suite: API, contract and integration scenarios (RBAC negative, audit row, PII mask, idempotency, outage) for stories closed in this sprint",,Highest,sheyda-crm BE QA,1.5,S4,BE,v1,
+Sub-task,TSK-092,ST-54,"S5 scenario suite: Playwright + axe scenarios (UI flows, states, RTL, mobile) for stories closed in this sprint",,Highest,sheyda-crm FE QA,1.5,S5,FE,v2,
+Sub-task,TSK-093,ST-54,"S5 scenario suite: API, contract and integration scenarios (RBAC negative, audit row, PII mask, idempotency, outage) for stories closed in this sprint",,Highest,sheyda-crm BE QA,1.5,S5,BE,v2,
+Sub-task,TSK-094,ST-54,"S6 scenario suite: Playwright + axe scenarios (UI flows, states, RTL, mobile) for stories closed in this sprint",,Highest,sheyda-crm FE QA,1.5,S6,FE,v2,
+Sub-task,TSK-095,ST-54,"S6 scenario suite: API, contract and integration scenarios (RBAC negative, audit row, PII mask, idempotency, outage) for stories closed in this sprint",,Highest,sheyda-crm BE QA,1.5,S6,BE,v2,
+Sub-task,TSK-096,ST-55,"S7 scenario suite: Playwright + axe scenarios (UI flows, states, RTL, mobile) for stories closed in this sprint",,Highest,sheyda-crm FE QA,1.5,S7,FE,v3,
+Sub-task,TSK-097,ST-55,"S7 scenario suite: API, contract and integration scenarios (RBAC negative, audit row, PII mask, idempotency, outage) for stories closed in this sprint",,Highest,sheyda-crm BE QA,1.5,S7,BE,v3,
+Sub-task,TSK-098,ST-55,"S8 scenario suite: Playwright + axe scenarios (UI flows, states, RTL, mobile) for stories closed in this sprint",,Highest,sheyda-crm FE QA,1.5,S8,FE,v3,
+Sub-task,TSK-099,ST-55,"S8 scenario suite: API, contract and integration scenarios (RBAC negative, audit row, PII mask, idempotency, outage) for stories closed in this sprint",,Highest,sheyda-crm BE QA,1.5,S8,BE,v3,

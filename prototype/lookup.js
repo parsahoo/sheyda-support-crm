@@ -1,4 +1,4 @@
-// Lookup (SCR-15) + admin panel links (D-41) + record drawer, file sections and search groups built on the same data.
+// Lookup (SCR-15, merged with customers per D-53) + admin panel links (D-41) + record drawer, file sections and search groups built on the same data.
 // Read-only by design (D-37). Wired from app.js through initLookup(ctx) to avoid a circular import.
 let X = null; // { t, fa, esc, icon, D, state, render, toast, dialog, $, $$ }
 
@@ -11,12 +11,13 @@ export const norm = (s) => String(s ?? '').replace(/[۰-۹]/g, (d) => DIGITS.ind
 const has = (hay, q) => norm(hay).includes(norm(q));
 
 export const TABS = [
+  ['customers', 'customers', 'lookup.tabs.customers'],
   ['transactions', 'transactions', 'lookup.tabs.transactions'],
   ['giftCodes', 'gift-codes', 'lookup.tabs.giftCodes'],
   ['content', 'content', 'lookup.tabs.content'],
   ['live', 'live-channels', 'lookup.tabs.live'],
 ];
-const TAB_KEYS = { transactions: ['cust', 'ref', 'phone', 'method', 'status'], giftCodes: ['code', 'partner', 'gstatus'], content: ['title', 'type', 'screening'], live: ['ltitle', 'publish'] };
+const TAB_KEYS = { customers: [], transactions: ['cust', 'ref', 'phone', 'method', 'status'], giftCodes: ['code', 'partner', 'gstatus'], content: ['title', 'type', 'screening'], live: ['ltitle', 'publish'] };
 const isActive = (tab) => TAB_KEYS[tab].some((k) => X.state.lk.f[k] && X.state.lk.f[k] !== 'all');
 const TONE = { success: 'success', pending: 'warning', failed: 'danger', active: 'success', used: '', expired: 'warning', inactive: '', published: 'success', unpublished: '', blocked: 'danger' };
 
@@ -116,7 +117,7 @@ function row(tab, x) {
 export function lookupView(header) {
   const { t, state, icon, esc } = X;
   const tab = tabFromRoute(state.route);
-  const list = rows(tab);
+  const list = tab === 'customers' ? [] : rows(tab);
   const f = state.lk.f;
   const active = isActive(tab);
   const custChip = tab === 'transactions' && f.cust ? `<button type="button" class="chip" aria-pressed="true" data-lkc="cust:" id="lkc-cust">${esc(custName(f.cust))} ${icon('x', 16)}</button>` : '';
@@ -125,12 +126,12 @@ export function lookupView(header) {
     <div class="tabs" role="tablist" aria-label="${t('lookup.title')}">
       ${TABS.map(([k, slug, key]) => `<a class="tab" role="tab" href="#/lookup/${slug}" aria-selected="${k === tab}">${t(key)}</a>`).join('')}
     </div>
-    <div class="lk-bar">${filters(tab)}${custChip}${active ? `<button type="button" class="btn ghost sm" data-lkclear>${t('lookup.clear')}</button>` : ''}</div>
+    ${tab === 'customers' ? X.customersBody() : `<div class="lk-bar">${filters(tab)}${custChip}${active ? `<button type="button" class="btn ghost sm" data-lkclear>${t('lookup.clear')}</button>` : ''}</div>
     <div class="panel list-wrap">
       <div class="lk-count hint" aria-live="polite">${!active && tab === 'transactions' ? `${t('lookup.recent')} · ` : ''}${t('lookup.count', { n: list.length })}</div>
       ${list.length ? `<table class="tbl"><thead>${head(tab)}</thead><tbody>${list.map((x) => row(tab, x)).join('')}</tbody></table>`
         : `<div class="empty">${icon('fileSearch')}<p>${t('lookup.empty')}</p>${active ? `<button type="button" class="btn secondary sm" data-lkclear>${t('lookup.clear')}</button>` : ''}</div>`}
-    </div>
+    </div>`}
   </div>`;
 }
 

@@ -61,7 +61,7 @@
   <section aria-labelledby="h-open">
     <h2 id="h-open">پروتوتایپ</h2>
     <div class="open">
-      <a href="prototype/"><b>پنل کارمندان</b><span>میز کار، نمای تماس، مشتری‌ها، استعلام، تیم زنده، پایگاه دانش، تنظیمات</span></a>
+      <a href="prototype/"><b>پنل کارمندان</b><span>داشبورد، میز کار، نمای تماس، استعلام، تیم زنده، پایگاه دانش، تنظیمات</span></a>
       <a href="prototype/help.html"><b>مرکز راهنما</b><span>صفحهٔ عمومی مشتری، جواب‌ها، دستیار چت</span></a>
     </div>
   </section>
@@ -72,8 +72,8 @@
       <li><b>پروتوتایپ را کار کنید</b><span>۲۰ دقیقه. پاسخ به چت با پیشنهاد دستیار، ارجاع به فلامینگو، زنگ آزمایشی و نمای تماس.</span></li>
       <li><b>پنج سند پایه را بخوانید</b><span>CLAUDE.md ← DECISIONS ← PRD ← فلوها ← برنامهٔ پیاده‌سازی. حدود ۳ ساعت.</span></li>
       <li><b>پایه را بسازید (اسپرینت ۱)</b><span>مونوریپو، UI از توکن‌ها، ورود، دسترسی، لاگ ممیزی، دیتابیس از <code>schema.prisma</code>.</span></li>
-      <li><b>هر تسک در ۷ مرحله</b><span>پیدا کردن ← فهمیدن FR ← دیدن صفحه ← تست اول ← کد ← چک‌لیست «انجام شد» ← ثبت.</span></li>
-      <li><b>هر اسپرینت با شرط خروج بسته می‌شود</b><span>ن۱ تا ۳۰ بهمن، پایلوت و ن۲ در اسفند، ن۳ تا ۲۴ اردیبهشت.</span></li>
+      <li><b>هر تسک در ۷ مرحله</b><span>پیدا کردن ← فهمیدن FR ← دیدن صفحه ← سناریوی تست اول ← کد ← چک‌لیست «انجام شد» ← ثبت.</span></li>
+      <li><b>هر اسپرینت با شرط خروج بسته می‌شود</b><span>ن۱ تا ۱۶ بهمن، پایلوت و ن۲ تا ۱۴ اسفند، ن۳ تا ۱۰ اردیبهشت. هیچ اسپرینتی با سناریوی قرمز بسته نمی‌شود.</span></li>
     </ol>
   </section>
 
@@ -82,16 +82,17 @@
     <dl class="docs">
       <div><dt><a data-doc href="CLAUDE.md">CLAUDE.md</a></dt><dd><b>قاعده‌های سخت پیاده‌سازی.</b> تا هر توسعه‌دهنده یا ایجنت AI یک‌جور کد بنویسد؛ هر PR با این‌ها سنجیده می‌شود.</dd></div>
       <div><dt><a data-doc href="DECISIONS.md">DECISIONS.md</a></dt><dd><b>تصمیم‌های گرفته‌شده.</b> وقتی دو سند با هم نمی‌خوانند، این برنده است.</dd></div>
-      <div><dt><a data-doc href="IMPLEMENTATION_PLAN.md">برنامهٔ پیاده‌سازی</a></dt><dd><b>تسک‌ها به ترتیب، ۱۰ اسپرینت.</b> تا ترتیب ساخت و شرط خروج هر اسپرینت روشن باشد.</dd></div>
+      <div><dt><a data-doc href="IMPLEMENTATION_PLAN.md">برنامهٔ پیاده‌سازی</a></dt><dd><b>تسک‌ها به ترتیب، ۸ اسپرینت.</b> تا ترتیب ساخت و شرط خروج هر اسپرینت روشن باشد.</dd></div>
       <div><dt><a data-doc href="docs/specs/01-prd.md">PRD</a></dt><dd><b>چه می‌سازیم و کی درست است.</b> نیازها با معیار پذیرش، نقش‌ها و ماتریس دسترسی، و فهرست «نمی‌سازیم».</dd></div>
-      <div><dt><a data-doc href="docs/specs/02-flows.md">فلوها</a></dt><dd><b>۱۲ مسیر کاربر، قدم به قدم.</b> پایهٔ تست‌های E2E.</dd></div>
-      <div><dt><a data-doc href="docs/specs/03-screens/SCR-02-workspace.md">مشخصات صفحه‌ها</a></dt><dd><b>۱۵ صفحه: اجزا، داده، حالت‌ها، میان‌بر.</b> تا فرانت‌اند حدس نزند.</dd></div>
+      <div><dt><a data-doc href="docs/specs/02-flows.md">فلوها</a></dt><dd><b>۱۴ مسیر کاربر، قدم به قدم.</b> پایهٔ تست‌های E2E.</dd></div>
+      <div><dt><a data-doc href="docs/specs/03-screens/SCR-02-workspace.md">مشخصات صفحه‌ها</a></dt><dd><b>۱۶ صفحه: اجزا، داده، حالت‌ها، میان‌بر.</b> تا فرانت‌اند حدس نزند.</dd></div>
       <div><dt><a data-doc href="docs/specs/04-design-system.md">سیستم طراحی</a></dt><dd><b>رنگ، تایپ، فاصله، حرکت.</b> تا ظاهر در همهٔ صفحه‌ها یکدست بماند.</dd></div>
       <div><dt><a data-doc href="docs/specs/05-backlog.md">بک‌لاگ</a></dt><dd><b>اپیک، داستان، تسک، تخمین، تعریف «انجام شد».</b> پیوند هر تسک به نیازش.</dd></div>
       <div><dt><a data-doc href="docs/specs/06-traceability.md">ردیابی</a></dt><dd><b>نیاز ← تسک ← صفحه ← تست.</b> تا هیچ نیازی بی‌تست نماند.</dd></div>
       <div><dt><a data-doc href="docs/specs/07-open-questions-and-decisions.md">سؤال‌های باز</a></dt><dd><b>صاحب، مهلت، تصمیم پیش‌فرض.</b> تا کار منتظر جواب نماند.</dd></div>
       <div><dt><a data-doc href="docs/specs/08-glossary.md">واژه‌نامه</a></dt><dd><b>واژهٔ رابط و نام در کد.</b> تا یک چیز دو اسم نداشته باشد.</dd></div>
       <div><dt><a data-doc href="docs/specs/09-admin-panel-merge.md">ادغام پنل مدیریت</a></dt><dd><b>کدام بخش پنل قدیمی کجای CRM آمد و کدام بیرون ماند.</b> تا تیم بداند CRM فقط می‌خواند و برای دادهٔ کامل به پنل لینک می‌دهد.</dd></div>
+      <div><dt><a data-doc href="docs/specs/10-test-scenarios.md">سناریوهای تست</a></dt><dd><b>سناریوهای مثبت و منفی هر نیاز، با دروازهٔ کیفیت.</b> تا تست پیش از کد نوشته شود و هیچ اسپرینتی با سناریوی قرمز بسته نشود.</dd></div>
       <div><dt><a data-doc href="contracts/openapi.yaml">contracts/</a></dt><dd><b>API، مدل داده، رویدادهای زنده، رابط AI.</b> قرارداد مشترک فرانت و بک.</dd></div>
       <div><dt><a data-doc href="design-tokens/tokens.json">توکن‌ها و متن‌ها</a></dt><dd><b>tokens.json و fa.json.</b> منبع واحد رنگ، اندازه و همهٔ متن‌های رابط.</dd></div>
       <div><dt><a data-doc href="docs/backlog.csv">backlog.csv</a></dt><dd><b>برای ورود به ابزار تسک.</b> مدیر محصول وارد می‌کند تا شناسه‌ها با سندها یکی بمانند.</dd></div>

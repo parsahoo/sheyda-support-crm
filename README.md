@@ -107,13 +107,14 @@ sheyda-support-crm/
 │       ├── 00-audit.md        ممیزی وضع موجود
 │       ├── 01-prd.md          PRD (نیازمندی‌ها، نقش‌ها، ماتریس دسترسی)
 │       ├── 02-flows.md        فلوهای اصلی
-│       ├── 03-screens/        مشخصات ۱۵ صفحه (SCR-01..15)
+│       ├── 03-screens/        مشخصات ۱۶ صفحه (SCR-01..16)
 │       ├── 04-design-system.md
 │       ├── 05-backlog.md      اپیک‌ها، استوری‌ها، تسک‌ها، Definition of Done
 │       ├── 06-traceability.md نیازمندی ← صفحه ← تسک ← تست
 │       ├── 07-open-questions-and-decisions.md
 │       ├── 08-glossary.md     واژه‌نامه و نام‌های کد
 │       ├── 09-admin-panel-merge.md  ادغام پنل مدیریت قدیمی
+│       ├── 10-test-scenarios.md  سناریوهای تست و دروازه‌های کیفیت
 │       └── 99-as-is-inventory.md
 │
 ├── contracts/                 قراردادهای فنی

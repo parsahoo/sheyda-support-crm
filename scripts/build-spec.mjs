@@ -20,6 +20,7 @@ const ORDER = [
   'docs/specs/07-open-questions-and-decisions.md',
   'docs/specs/08-glossary.md',
   'docs/specs/09-admin-panel-merge.md',
+  'docs/specs/10-test-scenarios.md',
   'docs/specs/00-audit.md',
   'docs/specs/99-as-is-inventory.md',
 ];
