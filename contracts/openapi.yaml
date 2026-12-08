@@ -275,14 +275,14 @@ paths:
   /api/v1/me/today:
     get:
       tags: [conversations]
-      description: '"Today" strip numbers for the signed-in agent (FR-QUEUE-13..15). No ranking, no per-agent CSAT.'
+      description: 'Operator dashboard data for the signed-in agent (SCR-16, FR-DASH-01..06). No ranking, no per-agent CSAT.'
       responses:
-        '200': { description: Today summary, content: { application/json: { schema: { type: object, required: [resolvedToday, slaNear, waiting, longestWaitSec, escalationsOpen, escalationsUpdated], properties: { resolvedToday: { type: integer }, slaNear: { type: integer }, waiting: { type: integer }, longestWaitSec: { type: integer }, escalationsOpen: { type: integer }, escalationsUpdated: { type: integer }, incident: { type: object, nullable: true, properties: { flamingoId: { type: string }, category: { type: string }, title: { type: string }, conversationCount: { type: integer }, since: { type: string, format: date-time } } } } } } } }
+        '200': { description: Today summary, content: { application/json: { schema: { type: object, required: [resolvedToday, escalatedToday, callsToday, medianHandleSec, mineOpen, slaNear, waiting, longestWaitSec, callbacks, escalationsOpen, escalationsUpdated, byCategory, recent, todo], properties: { resolvedToday: { type: integer }, escalatedToday: { type: integer }, callsToday: { type: integer }, medianHandleSec: { type: integer }, mineOpen: { type: integer }, callbacks: { type: integer }, byCategory: { type: array, items: { type: object, properties: { category: { type: string }, count: { type: integer } } } }, recent: { type: array, maxItems: 3, items: { type: object, properties: { conversationId: { type: string }, category: { type: string }, outcome: { type: string }, closedAt: { type: string, format: date-time } } } }, todo: { type: array, items: { type: object, required: [kind, ref], properties: { kind: { type: string, enum: [sla_breach, sla_near, needs_info, fixed_notify, callback] }, ref: { type: string }, category: { type: string }, since: { type: string, format: date-time } } } }, slaNear: { type: integer }, waiting: { type: integer }, longestWaitSec: { type: integer }, escalationsOpen: { type: integer }, escalationsUpdated: { type: integer }, incident: { type: object, nullable: true, properties: { flamingoId: { type: string }, category: { type: string }, title: { type: string }, conversationCount: { type: integer }, since: { type: string, format: date-time } } } } } } } }
         '401': { $ref: '#/components/responses/Error' }
   /api/v1/me/escalations:
     get:
       tags: [conversations]
-      description: Open escalations created by the signed-in agent, newest change first (FR-QUEUE-14).
+      description: Open escalations created by the signed-in agent, newest change first (FR-DASH-04).
       responses:
         '200': { description: My escalations, content: { application/json: { schema: { type: array, items: { type: object, required: [flamingoId, conversationId, status, updatedAt, unseen], properties: { flamingoId: { type: string }, conversationId: { type: string }, title: { type: string }, status: { $ref: '#/components/schemas/FlamingoStatus' }, updatedAt: { type: string, format: date-time }, unseen: { type: boolean } } } } } } }
         '401': { $ref: '#/components/responses/Error' }

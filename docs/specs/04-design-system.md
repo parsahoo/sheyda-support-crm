@@ -229,8 +229,8 @@
 | `PageHeader` | — | FR-UI-02 |
 | `Breadcrumb` | — | `nav aria-label="مسیر"`، `ol`، جداکنندهٔ «/» با `aria-hidden` |
 | `AppRail` | — | FR-UI-01؛ زمینهٔ `nav.bg`، hover `nav.hover`، فعال `accent.solid`، آیکن ۲۰ پیکسل و برچسب ۱۱ پیکسل زیر آن، موردها ۴ پیکسل از لبه، گوشهٔ ۸ (D-50) |
-| `TodayStrip` | — | FR-QUEUE-13..15؛ بالای صف: سطر عنوان، سه `Stat` هم‌عرض، کارت حادثه با زمینهٔ `status.warningBg` (D-51) |
-| `Stat` | — | دکمهٔ عدد: عدد `font.size.lg` وزن ۸۰۰، برچسب ۱۲ پیکسل تک‌خطی، زیرنویس ۱۱ پیکسل `text.muted`؛ گوشهٔ ۸، خط `border.subtle`؛ فعال `bg.selected`؛ عدد خطر `status.danger` |
+| `DashSearch` | — | FR-DASH-02؛ فیلد ۵۲ پیکسلی، خط `border.strong`، فوکوس `focus.ring` با هالهٔ ۲۵٪؛ نتیجه‌ها در کارت زیر آن با گروه |
+| `QuickTile` | — | FR-DASH-03؛ آیکن ۲۰ در مربع ۳۶ با زمینهٔ `bg.raised`، عدد `font.size.xl` وزن ۸۰۰ در گوشهٔ مقابل، عنوان ۱۴ و زیرنویس ۱۲ `text.muted`؛ گوشهٔ ۱۲؛ hover `bg.raised` و خط `border.strong`؛ عدد خطر `status.danger` |
 | `CommandPalette` | — | SCR-04 |
 | `KbdHint` | — | نمایش میانبر |
 

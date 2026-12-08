@@ -40,7 +40,7 @@ if (localStorage.getItem('proto.prefs') !== PREFS_VERSION) {
 }
 
 const state = {
-  route: '#/work',
+  route: '#/dash',
   conv: 'CNV-20481',
   queueFilter: 'mine',
   myEsc: D.MY_ESC,
@@ -70,7 +70,7 @@ const state = {
 
 /* ---------------- Shell ---------------- */
 const NAV = [
-  ['#/work', 'inbox', 'nav.work'], ['#/customers', 'users', 'nav.customers'], ['#/lookup', 'fileSearch', 'nav.lookup'], ['#/lead', 'activity', 'nav.lead'],
+  ['#/dash', 'grid', 'nav.dash'], ['#/work', 'inbox', 'nav.work'], ['#/customers', 'users', 'nav.customers'], ['#/lookup', 'fileSearch', 'nav.lookup'], ['#/lead', 'activity', 'nav.lead'],
   ['#/kb', 'book', 'nav.knowledge'], ['#/settings', 'settings', 'nav.settings'],
 ];
 
@@ -114,7 +114,8 @@ function view() {
     case '#/kb': return kbView();
     case '#/kb/quality': return qualityView();
     case '#/settings': return settingsView();
-    default: return workView();
+    case '#/work': return workView();
+    default: return dashView();
   }
 }
 
@@ -167,6 +168,88 @@ function togglePanel(id) {
   render();
 }
 
+/* ---------------- Dashboard (SCR-16) ---------------- */
+// The operator's home: search first, then quick access, then what is due and what is done today (D-51).
+function dashView() {
+  const all = allQueue();
+  const mine = all.filter((x) => x.mine && !x.live);
+  const waiting = all.filter((x) => !x.mine && !x.live);
+  const callbacks = all.filter((x) => x.channel === 'callback');
+  const slaMine = mine.filter((x) => x.sla);
+  const unseen = state.myEsc.filter((x) => x.unseen).length;
+  const escTotal = state.myEsc.length + Object.values(state.flm).filter((x) => x.id).length;
+  const longest = Math.max(0, ...waiting.map((x) => x.wait));
+  const tile = (attrs, ic, title, sub, n, hot) => `<button class="qa-i" ${attrs}><span class="ic">${icon(ic, 20)}</span><span class="v num${hot ? ' hot' : ''}">${fa(n)}</span><b>${title}</b><small class="num">${sub}</small></button>`;
+  const todo = [
+    ...slaMine.map((x) => ({ sev: x.sla === 'breach' ? 'danger' : 'warning', ico: 'clock', text: t(x.sla === 'breach' ? 'dash.tBreach' : 'dash.tNear', { name: esc(x.name) }), meta: `${t(`category.${x.cat}`)} · ${t('queue.waiting', { time: t('common.minutes', { n: x.wait }) })}`, act: `data-goconv="${x.id}"`, label: t('dash.open') })),
+    ...state.myEsc.filter((x) => x.status === 'needs_info').map((x) => ({ sev: 'warning', ico: 'link', text: t('dash.tNeedsInfo', { id: x.id }), meta: esc(x.title), act: 'data-act="myEsc"', label: t('dash.openList') })),
+    ...state.myEsc.filter((x) => x.status === 'fixed').map((x) => ({ sev: 'info', ico: 'checkCircle', text: t('dash.tFixed', { id: x.id, name: esc(x.name) }), meta: esc(x.title), act: 'data-act="myEsc"', label: t('dash.openList') })),
+    ...callbacks.map((x) => ({ sev: 'info', ico: 'phoneIn', text: t('dash.tCallback', { name: `<bdi dir="ltr">${esc(x.name)}</bdi>` }), meta: `${t(`category.${x.cat}`)} · ${t('queue.waiting', { time: t('common.minutes', { n: x.wait }) })}`, act: `data-goconv="${x.id}"`, label: t('dash.open') })),
+  ];
+  const inc = D.INCIDENT;
+  const openConvFlm = state.flm[state.conv];
+  const canLink = D.ESC[state.conv]?.cat === inc.cat && !openConvFlm;
+  const incCount = inc.count + Object.values(state.flm).filter((x) => x.linked).length;
+  const done = D.DASH.done;
+  const maxMix = Math.max(...D.DASH.mix.map((m) => m.n));
+  return `${header(t('dash.title'), null, `<span class="badge success"><span class="dot"></span>${t(`status.${state.status}`)}</span>`, `<button class="btn primary" data-act="next">${icon('inbox', 16)}${t('dash.next')}</button>`)}
+  <div class="page dash">
+    <section class="dsearch" aria-labelledby="ds-h">
+      <h2 id="ds-h" class="sr-only">${t('dash.searchLabel')}</h2>
+      <div class="dsearch-f">${icon('search')}<label class="sr-only" for="dash-q">${t('dash.searchLabel')}</label>
+        <input id="dash-q" type="search" autocomplete="off" placeholder="${t('search.placeholder')}" aria-describedby="ds-hint" aria-controls="dash-r"><span class="kbd">⌘K</span></div>
+      <p class="hint" id="ds-hint">${t('dash.searchHint')}</p>
+      <div id="dash-r" class="dres" role="region" aria-live="polite" hidden></div>
+    </section>
+    <div class="incident wide" role="status">
+      <b>${icon('alertCircle', 16)}${t('dash.incident')} · <span class="num">${inc.id}</span></b>
+      <p>${esc(inc.title)} · <span class="num">${t('dash.incidentBody', { n: fa(incCount), since: inc.since })}</span></p>
+      ${canLink ? `<button class="btn secondary sm" data-act="linkSimilar">${t('dash.incidentLink')}</button>` : openConvFlm?.linked ? `<span class="badge success">${t('dash.incidentLinked')}</span>` : ''}
+    </div>
+    <section class="blk" aria-labelledby="qa-h"><h2 id="qa-h">${t('dash.quick')}</h2>
+      <div class="qa">
+        ${tile('data-qf="mine"', 'inbox', t('dash.qMine'), t('dash.qMineSub', { n: fa(mine.length), sla: fa(slaMine.length) }), mine.length)}
+        ${tile('data-qf="unassigned"', 'users', t('dash.qWaiting'), t('dash.qWaitingSub', { n: fa(waiting.length), time: t('common.minutes', { n: longest }) }), waiting.length)}
+        ${tile('data-act="myEsc" aria-haspopup="dialog"', 'link', t('dash.qEsc'), t('dash.qEscSub', { n: fa(unseen), total: fa(escTotal) }), unseen, unseen > 0)}
+        ${tile('data-qf="callback"', 'phoneIn', t('dash.qCallback'), t('dash.qCallbackSub', { n: fa(callbacks.length) }), callbacks.length)}
+        <a class="qa-i" href="#/lookup"><span class="ic">${icon('fileSearch', 20)}</span><span class="v"></span><b>${t('dash.qLookup')}</b><small>${t('dash.qLookupSub')}</small></a>
+      </div>
+    </section>
+    <div class="dgrid">
+      <section class="blk" aria-labelledby="todo-h"><h2 id="todo-h">${t('dash.todo')} <span class="badge">${fa(todo.length)}</span></h2>
+        ${todo.length ? `<ul class="att panel">${todo.map((x) => `<li><span class="sev-${x.sev}">${icon(x.ico)}</span><p>${x.text}<br><small>${x.meta}</small></p><button class="btn secondary sm" ${x.act}>${x.label}</button></li>`).join('')}</ul>` : `<p class="panel empty-s">${t('dash.todoEmpty')}</p>`}
+      </section>
+      <section class="blk" aria-labelledby="done-h"><h2 id="done-h">${t('dash.done')}</h2>
+        <div class="strip">
+          <div><b class="num">${fa(done.resolved)}</b><span>${t('dash.dResolved')}</span></div>
+          <div><b class="num">${fa(done.escalated)}</b><span>${t('dash.dEscalated')}</span></div>
+          <div><b class="num">${fa(done.calls)}</b><span>${t('dash.dCalls')}</span></div>
+          <div><b class="num">${done.aht}</b><span>${t('dash.dAht')}</span></div>
+        </div>
+        <div class="panel vol"><p class="hint" style="margin:0">${t('dash.byCat')}</p>
+          ${D.DASH.mix.map((m) => `<div class="vol-row"><span>${cat(m.cat)}</span><span class="vol-bar" role="img" aria-label="${t(`category.${m.cat}`)}: ${fa(m.n)}"><i style="--c: var(--color-category-${m.cat}); width:${(m.n / maxMix) * 100}%"></i></span><span class="num">${fa(m.n)}</span></div>`).join('')}
+        </div>
+        <h3 class="sub-h">${t('dash.recent')}</h3>
+        <ul class="att panel">${D.DASH.recent.map((r) => `<li><span class="sev-${r.outcome === 'resolved' ? 'ok' : 'info'}">${icon(r.outcome === 'resolved' ? 'check' : 'link')}</span><p>${esc(r.name)}<br><small class="num">${t(`category.${r.cat}`)} · ${t(`outcome.${r.outcome}`)} · ${r.at}</small></p><span class="num muted">${r.id}</span></li>`).join('')}</ul>
+      </section>
+    </div>
+  </div>`;
+}
+function initDashSearch() {
+  const input = document.getElementById('dash-q');
+  if (!input) return;
+  const out = document.getElementById('dash-r');
+  input.addEventListener('input', () => {
+    const q = input.value.trim();
+    out.hidden = !q;
+    if (!q) { out.innerHTML = ''; return; }
+    const groups = searchGroups(q);
+    out.innerHTML = groups.length
+      ? groups.map(([k, items]) => `<div class="grp"><h3>${t(k)}</h3>${items.map((x) => `<button class="opt" data-goresult="${x.go}">${x.ic}<span class="a">${x.a}</span>${x.b}</button>`).join('')}</div>`).join('')
+      : `<p class="empty-s">${t('search.empty')}</p>`;
+  });
+}
+
 /* ---------------- Work (SCR-02) ---------------- */
 function allQueue() {
   if (!state.call || state.call === 'ringing') return D.QUEUE;
@@ -178,40 +261,14 @@ function queueRows() {
   const keep = { mine: (q) => q.mine, unassigned: (q) => !q.mine, callback: (q) => q.channel === 'callback', sla: (q) => q.mine && q.sla, all: () => true };
   return allQueue().filter(keep[f] ?? keep.all);
 }
-// "Today" strip on top of the queue (FR-QUEUE-13..15): three numbers that each open their list, plus the active incident.
-function todayStrip(all) {
-  const sla = all.filter((x) => x.mine && x.sla).length;
-  const waiting = all.filter((x) => !x.mine && !x.live);
-  const longest = Math.max(0, ...waiting.map((x) => x.wait));
-  const answered = state.myEsc.filter((x) => x.unseen).length;
-  const open = state.myEsc.length + Object.values(state.flm).filter((x) => x.id).length;
-  const inc = D.INCIDENT;
-  const cur = state.flm[state.conv];
-  const canLink = D.ESC[state.conv]?.cat === inc.cat && !cur;
-  const incCount = inc.count + Object.values(state.flm).filter((x) => x.linked).length;
-  const stat = (attrs, v, k, sub, hot) => `<button class="stat${hot ? ' is-hot' : ''}" ${attrs}><span class="v num">${fa(v)}</span><span class="k">${k}</span><span class="s num">${sub}</span></button>`;
-  return `<section class="today" aria-label="${t('today.title')}">
-    <div class="today-h"><b>${t('today.title')}</b><span class="muted num">${t('today.resolved', { n: fa(D.TODAY.resolved) })}</span></div>
-    <div class="stats">
-      ${stat(`data-qf="sla" aria-pressed="${state.queueFilter === 'sla'}"`, sla, t('today.sla'), t('today.slaHint'), sla > 0)}
-      ${stat(`data-qf="unassigned" aria-pressed="${state.queueFilter === 'unassigned'}"`, waiting.length, t('today.waiting'), t('today.longest', { time: t('common.minutes', { n: longest }) }))}
-      ${stat('data-act="myEsc" aria-haspopup="dialog"', answered, t('today.escAnswered'), t('today.escTotal', { n: fa(open) }))}
-    </div>
-    <div class="incident" role="status">
-      <b>${icon('alertCircle', 16)}${t('today.incident')} · <span class="num">${inc.id}</span></b>
-      <p>${esc(inc.title)}</p>
-      <div class="inc-f"><span class="num">${t('today.incidentBody', { n: fa(incCount), since: inc.since })}</span>
-        ${canLink ? `<button class="btn secondary sm" data-act="linkSimilar">${t('today.incidentLink')}</button>` : cur?.linked ? `<span class="badge success">${t('today.incidentLinked')}</span>` : ''}</div></div>
-  </section>`;
-}
 function myEscDrawer() {
   const fresh = Object.entries(state.flm).filter(([, x]) => x.id).map(([conv, x]) => ({ id: x.id, conv, name: allQueue().find((q) => q.id === conv)?.name ?? '', title: x.title ?? '', status: x.status, at: x.at, unseen: false }));
   const rows = [...fresh, ...state.myEsc].map((x) => `<li class="esc-row">
-      <div class="flm-top"><span class="num">${x.id}</span>${x.unseen ? `<span class="badge accent">${t('today.new')}</span>` : ''}<span class="ph-sp"></span>${flmBadge(x.status)}</div>
+      <div class="flm-top"><span class="num">${x.id}</span>${x.unseen ? `<span class="badge accent">${t('dash.new')}</span>` : ''}<span class="ph-sp"></span>${flmBadge(x.status)}</div>
       <p>${esc(x.title)}</p>
       <span class="hint">${esc(x.name)} · <span class="num">${x.conv} · ${x.at}</span></span></li>`).join('');
-  const d = dialog('dlg-myesc', t('today.myEsc'), rows ? `<ul class="esc-list">${rows}</ul>` : `<p class="muted">${t('today.escEmpty')}</p>`, `<button class="btn ghost" value="cancel">${t('common.close')}</button>`, 'drawer');
-  // Opening the list marks every answer as seen (FR-QUEUE-14).
+  const d = dialog('dlg-myesc', t('dash.myEsc'), rows ? `<ul class="esc-list">${rows}</ul>` : `<p class="muted">${t('dash.escEmpty')}</p>`, `<button class="btn ghost" value="cancel">${t('common.close')}</button>`, 'drawer');
+  // Opening the list marks every answer as seen (FR-DASH-04).
   d.addEventListener('close', () => { state.myEsc = state.myEsc.map((x) => ({ ...x, unseen: false })); render(); });
 }
 function workView() {
@@ -222,7 +279,6 @@ function workView() {
   const counts = { mine: all.filter((x) => x.mine).length, unassigned: all.filter((x) => !x.mine).length, callback: all.filter((x) => x.channel === 'callback').length, all: all.length };
   const queue = `
     <div class="pnl-h"><h2>${t('queue.title')}</h2><span class="badge">${fa(all.length)}</span></div>
-    ${todayStrip(all)}
     <div class="q-filters"><div class="chips" role="group" aria-label="${t('queue.title')}">
       ${['mine', 'unassigned', 'callback', 'all'].map((k) => `<button class="chip" data-qf="${k}" aria-pressed="${state.queueFilter === k}">${t(`queue.filters.${k}`)} <span class="n num">${fa(counts[k])}</span></button>`).join('')}
     </div></div>
@@ -720,6 +776,16 @@ function settingsView() {
 }
 
 /* ---------------- Palette (SCR-04) ---------------- */
+function goResult(target) {
+  const [kind, id] = target.split(':');
+  if (kind === 'conv') { openConv(id); return; }
+  if (kind === 'cust') { if (id === D.CUSTOMER.id) openConv('CNV-20481'); else { state.custSel = id; location.hash = '#/customers'; render(); } return; }
+  openRecord(kind, id);
+}
+function openConv(id) {
+  state.conv = id;
+  if (location.hash === '#/work') render(); else location.hash = '#/work';
+}
 function palette() {
   document.getElementById('dlg-pal')?.remove();
   document.body.insertAdjacentHTML('beforeend', `<dialog id="dlg-pal" class="palette" aria-label="${t('nav.search')}"><div class="pi">${icon('search')}<input id="pal-q" role="combobox" aria-expanded="true" aria-controls="pal-l" autocomplete="off" placeholder="${t('search.placeholder')}"><span class="kbd">Esc</span></div><div id="pal-l" role="listbox"></div><div class="ft"><span><span class="kbd">↑↓</span></span><span><span class="kbd">Enter</span></span><span>${t('shortcuts.open')}</span></div></dialog>`);
@@ -737,11 +803,8 @@ function palette() {
   };
   const go = (el) => {
     if (!el) return;
-    const [kind, id] = el.dataset.go.split(':');
     d.close();
-    if (kind === 'conv') { state.conv = id; location.hash = '#/work'; if (state.route === '#/work') render(); return; }
-    if (kind === 'cust') { if (id === D.CUSTOMER.id) { state.conv = 'CNV-20481'; location.hash = '#/work'; render(); } else { state.custSel = id; location.hash = '#/customers'; render(); } return; }
-    openRecord(kind, id);
+    goResult(el.dataset.go);
   };
   input.addEventListener('input', draw);
   input.addEventListener('keydown', (e) => {
@@ -794,6 +857,7 @@ const ACTIONS = {
   followup: () => toast(t('conv.followUp')),
   convMenu: (el) => menu(el, [[t('conv.transfer'), 'forward', () => {}], [t('conv.call'), 'phone', () => {}], [t('conv.kbGap'), 'book', () => toast(t('conv.kbGap'))], [t('conv.block'), 'lock', () => {}, 'danger']]),
   myEsc: myEscDrawer,
+  next: () => { const q = allQueue().find((x) => x.mine && !x.live); if (q) openConv(q.id); else toast(t('dash.nextEmpty')); },
   linkSimilar: () => {
     const conv = state.conv;
     document.getElementById('dlg-flm')?.close();
@@ -841,7 +905,9 @@ document.addEventListener('click', (e) => {
   const lkc = e.target.closest('[data-lkc]'); if (lkc) { const [k, v] = lkc.dataset.lkc.split(':'); state.lk = { f: { ...state.lk.f, [k]: v || undefined } }; render(); return; }
   if (e.target.closest('[data-lkclear]')) { state.lk = { f: {} }; render(); $('.lk-bar input')?.focus(); return; }
   const rec = e.target.closest('[data-rec]'); if (rec) { const [k, ...rest] = rec.dataset.rec.split(':'); openRecord(k, rest.join(':')); return; }
-  const qf = e.target.closest('[data-qf]'); if (qf) { state.queueFilter = qf.dataset.qf; render(); return; }
+  const qf = e.target.closest('[data-qf]'); if (qf) { state.queueFilter = qf.dataset.qf; if (state.route === '#/work') render(); else location.hash = '#/work'; return; }
+  const gc = e.target.closest('[data-goconv]'); if (gc) { openConv(gc.dataset.goconv); return; }
+  const gr = e.target.closest('[data-goresult]'); if (gr) { goResult(gr.dataset.goresult); return; }
   const cf = e.target.closest('[data-cf]'); if (cf) { state.custFilter = cf.dataset.cf; render(); return; }
   const kf = e.target.closest('[data-kf]'); if (kf) { state.kbFilter = kf.dataset.kf; render(); return; }
   const out = e.target.closest('#acw-form [data-out]'); if (out) { $$('#acw-form [data-out]').forEach((x) => x.setAttribute('aria-pressed', x === out)); return; }
@@ -895,14 +961,15 @@ document.addEventListener('keydown', (e) => {
   const tr = document.activeElement?.closest?.('tr[data-rec]');
   if (tr && e.key === 'Enter') { e.preventDefault(); tr.click(); return; }
   if (tr && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); (e.key === 'ArrowDown' ? tr.nextElementSibling : tr.previousElementSibling)?.focus(); return; }
-  if (e.key === '/') { e.preventDefault(); palette(); }
+  if (e.key === '/') { e.preventDefault(); const dq = document.getElementById('dash-q'); if (dq) dq.focus(); else palette(); }
+  if (state.route === '#/dash' && (e.key === 'n' || e.key === 'N')) { e.preventDefault(); ACTIONS.next(); return; }
   if (state.route === '#/work' && (e.key === 'j' || e.key === 'k')) {
     const rows = queueRows(); const i = rows.findIndex((r) => r.id === state.conv);
     const n = rows[Math.max(0, Math.min(rows.length - 1, i + (e.key === 'j' ? 1 : -1)))];
     if (n) { state.conv = n.id; render(); $(`[data-conv="${n.id}"]`)?.focus(); }
   }
 });
-window.addEventListener('hashchange', () => { state.route = location.hash || '#/work'; render(); $('#main')?.focus(); });
+window.addEventListener('hashchange', () => { state.route = location.hash || '#/dash'; render(); $('#main')?.focus(); });
 
 function render() {
   const ae = document.activeElement;
@@ -913,6 +980,7 @@ function render() {
   document.body.classList.toggle('has-dock', state.call === 'active' || state.call === 'acw');
   bind();
   const th = $('.thread'); if (th) th.scrollTop = th.scrollHeight;
+  initDashSearch();
   if (keep) $(`[data-act="${keep}"]`)?.focus();
   if (keepId) { const el = document.getElementById(keepId); el?.focus(); if (sel && el?.setSelectionRange) el.setSelectionRange(...sel); }
 }
@@ -927,8 +995,8 @@ async function boot() {
     $('#app').textContent = 'locales/fa.json'; // cannot translate without the file itself
     throw err;
   }
-  document.title = `${t('nav.work')} · ${t('app.name')}`;
-  state.route = location.hash || '#/work';
+  document.title = `${t('nav.dash')} · ${t('app.name')}`;
+  state.route = location.hash || '#/dash';
   render();
 }
 boot();

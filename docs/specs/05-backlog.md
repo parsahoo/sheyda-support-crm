@@ -134,8 +134,8 @@
 
 **ST-09** · P0 · P-02 — به‌عنوان اپراتور، می‌خواهم همهٔ کانال‌ها در یک صف با ترتیب درست باشند
 
-- نیازها: FR-QUEUE-01, FR-QUEUE-02, FR-QUEUE-03, FR-QUEUE-13, FR-QUEUE-14, FR-QUEUE-15, FR-QUEUE-16
-- صفحه‌ها: SCR-02 · جریان‌ها: FL-01
+- نیازها: FR-QUEUE-01, FR-QUEUE-02, FR-QUEUE-03, FR-QUEUE-16, FR-DASH-01..06
+- صفحه‌ها: SCR-02, SCR-16 · جریان‌ها: FL-01
 - معیار پذیرش: همهٔ Given/When/Then نیازهای بالا در `01-prd.md` §۷ و صفحه‌ها در `03-screens/` + تست E2E جریان‌های بالا سبز + axe بدون خطای serious.
 
 | تسک | شرح | نقش | روز | اسپرینت |
@@ -143,8 +143,8 @@
 | TSK-013 | Prisma schema + migrations from contracts/schema.prisma; seed script with synthetic data | BE | 1.5 | S1 |
 | TSK-014 | Queue API (views, ordering, counts) + Socket.IO queue.updated | BE | 2 | S2 |
 | TSK-015 | QueuePanel UI (filters, rows, J/K, skeleton, empty state) | FE | 2 | S2 |
-| TSK-082 | Today summary + my escalations API (`/me/today`, `/me/escalations`, seen) | BE | 1 | S2 |
-| TSK-083 | TodayStrip UI (3 stats as filters, incident card, my escalations drawer, callback chip) | FE | 1.5 | S2 |
+| TSK-082 | Dashboard API (`/me/today` with todo and done, `/me/escalations`, seen) | BE | 1.5 | S2 |
+| TSK-083 | Dashboard page SCR-16 (search, quick tiles, todo, done today, incident, my escalations drawer) + callback chip | FE | 2 | S2 |
 
 **ST-10** · P0 · P-02 — به‌عنوان اپراتور، می‌خواهم دو نفر یک گفتگو را هم‌زمان برندارند و سقف هم‌زمانی رعایت شود
 
