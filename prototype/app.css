@@ -382,6 +382,8 @@ dialog[open] { animation: rise var(--motion-duration-slow) var(--motion-ease-out
 @media (max-width: 1199px) {
   .conv { min-width: 0; }
   .pnl.end { position: absolute; inset-block: 0; inset-inline-end: 0; z-index: var(--z-drawer); box-shadow: var(--shadow-overlay); }
+  /* Where the page header sits inside the body (knowledge, settings), the floating panel starts below it so header actions stay reachable. */
+  .body:has(> .list-wrap > .ph) > .pnl.end { inset-block-start: var(--size-header); }
 }
 
 /* ---- Assistant suggestion (FR-AI-01..06): a card attached above the composer, never typed into the operator's text ---- */
