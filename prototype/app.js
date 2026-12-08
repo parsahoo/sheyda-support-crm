@@ -205,12 +205,15 @@ function workView() {
 }
 
 function conversation(q) {
+  // Thread layout follows the Intercom/Aircall pattern: avatar on the outer side, time inside the bubble, system events as centered dividers.
+  const av = (name) => `<span class="av" aria-hidden="true">${esc([...name][0] ?? '')}</span>`;
   const msgs = D.THREAD.map((m) => {
-    if (m.kind === 'sys') return `<p class="sysline">${esc(m.text)}</p>`;
-    if (m.kind === 'handoff') return `<section class="handoff" aria-label="${t('conv.handoffCard')}"><b>${icon('sparkle', 16)} ${t('conv.handoffCard')}</b><dl>
+    if (m.kind === 'sys') return `<p class="sysline"><span>${esc(m.text)}</span></p>`;
+    if (m.kind === 'handoff') return `<section class="handoff" aria-label="${t('conv.handoffCard')}"><div class="handoff-h">${icon('sparkle', 16)}<b>${t('conv.handoffCard')}</b></div><dl>
       <dt>${t('conv.handoffWhy')}</dt><dd>${esc(m.why)}</dd><dt>${t('conv.handoffDid')}</dt><dd>${esc(m.did)}</dd><dt>${t('conv.handoffLeft')}</dt><dd>${esc(m.left)}</dd></dl></section>`;
-    if (m.kind === 'note') return `<div class="msg note"><span class="meta">${icon('lock', 16)} ${t('conv.noteLabel')} · ${esc(m.by)} · <span class="num">${m.at}</span></span><div class="bubble">${esc(m.text)}</div></div>`;
-    return `<div class="msg ${m.kind}"><div class="bubble">${esc(m.text)}</div><span class="meta num">${m.by ? `${esc(m.by)} · ` : ''}${m.at}</span></div>`;
+    if (m.kind === 'note') return `<div class="msg out note">${av(m.by)}<div class="bubble"><span class="meta-h">${icon('lock', 16)}${t('conv.noteLabel')}</span><p>${esc(m.text)}</p><span class="meta num">${esc(m.by)} · ${m.at}</span></div></div>`;
+    const who = m.kind === 'in' ? q.name : m.by;
+    return `<div class="msg ${m.kind}">${av(who)}<div class="bubble"><p>${esc(m.text)}</p><span class="meta num">${m.by ? `${esc(m.by)} · ` : ''}${m.at}</span></div></div>`;
   }).join('');
   const isNote = state.composer === 'note';
   return `<section class="conv" aria-label="${esc(q.name)}">
@@ -472,7 +475,7 @@ function transcriptHtml() {
   const head = `<p class="tx-note">${icon('mic', 16)}<span>${t('call.transcript')} · ${t('call.transcriptNote')}</span></p><p class="sysline">${t('call.started', { time: D.CALL.at })}</p>`;
   if (state.txHidden) return `${head}<p class="sysline">${t('call.transcriptHidden')}</p>`;
   const lines = D.TRANSCRIPT.slice(0, state.callLines).map((l) => `<div class="tx-line ${l.who}"><span class="sp">${t(l.who === 'agent' ? 'call.speakerAgent' : 'call.speakerCustomer')}<small class="num">${l.at}</small></span><p>${esc(l.text).replace(/(?:●{4} ){3}[۰-۹0-9]{4}/g, (m) => `<bdi dir="ltr" class="num">${m}</bdi>`)}</p></div>`).join('');
-  const notes = state.callNotes.map((n) => `<div class="msg note"><span class="meta">${icon('lock', 16)} ${t('conv.noteLabel')}</span><div class="bubble">${esc(n)}</div></div>`).join('');
+  const notes = state.callNotes.map((n) => `<div class="msg out note"><span class="av" aria-hidden="true">${esc(D.ME.initial)}</span><div class="bubble"><span class="meta-h">${icon('lock', 16)}${t('conv.noteLabel')}</span><p>${esc(n)}</p></div></div>`).join('');
   const tail = live ? '<div class="tx-typing" aria-hidden="true"><span></span><span></span><span></span></div>' : `<p class="sysline">${t('call.ended', { time: state.callDur })}</p>`;
   return head + lines + notes + tail;
 }
