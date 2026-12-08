@@ -558,3 +558,13 @@ a.tab:hover { color: var(--color-text-primary); }
 .rp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-height: 32px; }
 .rp-bar .chips { overflow: visible; }
 .rp-bar .select { width: auto; min-width: 0; height: 32px; padding-block: 0; }
+/* Custom chevron for every select: native arrow removed, chevron drawn from tokens at the inline end with room to breathe. */
+select.select {
+  appearance: none; -webkit-appearance: none;
+  padding-inline-start: var(--space-3); padding-inline-end: var(--space-8);
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-text-muted) 50%), linear-gradient(135deg, var(--color-text-muted) 50%, transparent 50%);
+  background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+  background-position: left 12px center, left 17px center;
+}
+[dir="ltr"] select.select { background-position: right 17px center, right 12px center; }
+select.select:focus-visible { background-image: linear-gradient(45deg, transparent 50%, var(--color-text-primary) 50%), linear-gradient(135deg, var(--color-text-primary) 50%, transparent 50%); }
