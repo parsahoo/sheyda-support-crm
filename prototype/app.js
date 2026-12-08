@@ -118,9 +118,15 @@ function view() {
 }
 
 /* ---------------- Panels ---------------- */
+// On a phone only one column fits, so side panels start closed there until the user opens them.
+const isPhone = () => matchMedia('(max-width: 767px)').matches;
+function isPanelClosed(id) {
+  const v = localStorage.getItem(`proto.panel.${id}.closed`);
+  return v === null ? isPhone() : v === '1';
+}
 function panel(id, side, name, inner) {
   const saved = localStorage.getItem(`proto.panel.${id}`);
-  const closed = localStorage.getItem(`proto.panel.${id}.closed`) === '1';
+  const closed = isPanelClosed(id);
   const w = saved ? `${saved}px` : `var(--size-panel-${id}-default)`;
   return `<section class="pnl ${side}${closed ? ' closed' : ''}" id="pnl-${id}" data-panel="${id}" style="--w:${w}" aria-label="${name}">
     ${inner}
@@ -128,7 +134,7 @@ function panel(id, side, name, inner) {
   </section>`;
 }
 function toggleBtn(id, side, name) {
-  const closed = localStorage.getItem(`proto.panel.${id}.closed`) === '1';
+  const closed = isPanelClosed(id);
   return `<button class="btn ghost ibtn" data-toggle="${id}" aria-expanded="${!closed}" aria-keyshortcuts="Alt+${side === 'start' ? '[' : ']'}" title="${t(closed ? 'common.showPanel' : 'common.hidePanel', { name })}">${icon(side === 'start' ? 'panelStart' : 'panelEnd')}</button>`;
 }
 function bindPanels(root) {
@@ -156,8 +162,7 @@ function bindPanels(root) {
   });
 }
 function togglePanel(id) {
-  const k = `proto.panel.${id}.closed`;
-  localStorage.setItem(k, localStorage.getItem(k) === '1' ? '0' : '1');
+  localStorage.setItem(`proto.panel.${id}.closed`, isPanelClosed(id) ? '0' : '1');
   render();
 }
 
@@ -802,7 +807,7 @@ document.addEventListener('click', (e) => {
   const rm = e.target.closest('[data-rowmenu]');
   if (rm) { e.stopPropagation(); const id = rm.dataset.rowmenu; menu(rm, [[t('common.edit'), 'edit', () => { state.kbSel = id; ACTIONS.editKb(); }], [t('kb.delete.action'), 'trash', () => deleteKb(id), 'danger']]); return; }
   const kb = e.target.closest('[data-kb]'); if (kb) { state.kbSel = kb.dataset.kb; render(); return; }
-  const cv = e.target.closest('[data-conv]'); if (cv) { if (cv.dataset.conv !== state.conv) state.draft = ''; state.conv = cv.dataset.conv; state.identity = 'unverified'; render(); }
+  const cv = e.target.closest('[data-conv]'); if (cv) { if (cv.dataset.conv !== state.conv) state.draft = ''; state.conv = cv.dataset.conv; state.identity = 'unverified'; if (isPhone() && cv.closest('#pnl-queue')) localStorage.setItem('proto.panel.queue.closed', '1'); render(); }
 });
 document.addEventListener('submit', (e) => {
   const f = e.target.dataset.form;
