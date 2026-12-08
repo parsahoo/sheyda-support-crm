@@ -34,8 +34,7 @@ function teamBody() {
   const r = D.REPORT_TEAM;
   const max = Math.max(...r.byCat.map((c) => Math.max(c.n, c.prev)));
   const chTotal = r.byChannel.reduce((s, c) => s + c.n, 0);
-  return `<p class="hint rp-range">${t('reports.rangeHint', { n: fa(Number(state.repRange)) })}</p>
-    <div class="kpis">${r.kpis.map((k) => kpi(t(`reports.kpi.${k.key}`), k.id, k.value, k.value === null ? '' : delta(k.delta, k.good, 'reports.vsPrev'))).join('')}</div>
+  return `<div class="kpis">${r.kpis.map((k) => kpi(t(`reports.kpi.${k.key}`), k.id, k.value, k.value === null ? '' : delta(k.delta, k.good, 'reports.vsPrev'))).join('')}</div>
     <div class="two">
       <section class="blk" aria-labelledby="rc-h"><h2 id="rc-h">${t('reports.byCat')}</h2>
         <div class="panel vol">
@@ -104,10 +103,13 @@ export function reportsView(header) {
   const tab = tabFromRoute(state.route);
   const [meta, actions] = headerParts(tab);
   const body = tab === 'live' ? X.leadBody() : tab === 'team' ? teamBody() : execBody();
-  return `${header(t('reports.title'), null, meta, actions)}
+  return `${header(t('reports.title'))}
   <div class="page rp rp-${tab}">
-    <div class="tabs" role="tablist" aria-label="${t('reports.title')}">
-      ${TABS.map(([k, key]) => `<a class="tab" role="tab" href="#/reports/${k}" aria-selected="${k === tab}">${t(key)}</a>`).join('')}
+    <div class="rp-head">
+      <div class="tabs" role="tablist" aria-label="${t('reports.title')}">
+        ${TABS.map(([k, key]) => `<a class="tab" role="tab" href="#/reports/${k}" aria-selected="${k === tab}">${t(key)}</a>`).join('')}
+      </div>
+      <div class="rp-bar">${meta}${tab === 'team' ? `<span class="hint">${t('reports.rangeHint', { n: X.fa(Number(state.repRange)) })}</span>` : ''}<div class="ph-sp"></div>${actions}</div>
     </div>
     ${body}
   </div>`;

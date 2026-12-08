@@ -550,3 +550,10 @@ button.txn:focus-visible { outline: 2px solid var(--color-accent-text); outline-
   .sheet-h { flex-wrap: wrap-reverse; }
   .kpis.k4 { grid-template-columns: 1fr 1fr; }
 }
+/* Link tabs (lookup, reports) look like the standard underline tab, not like links. */
+a.tab { display: inline-flex; align-items: center; text-decoration: none; }
+a.tab:hover { color: var(--color-text-primary); }
+.rp-head { display: grid; gap: var(--space-3); }
+.rp-head .tabs { margin-bottom: 0; }
+.rp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-height: 32px; }
+.rp-bar .chips { overflow: visible; }
