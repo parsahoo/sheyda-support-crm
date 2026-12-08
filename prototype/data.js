@@ -243,3 +243,49 @@ export const SAMPLE = {
   acwSummary: 'کد ورود روی تلویزیون نمی‌آمد؛ با خروج و ورود دوباره حل شد.',
   incidentBot: 'پرداخت‌ها ثبت شده‌اند و اشتراک‌ها تا ساعتی دیگر خودکار فعال می‌شوند.',
 };
+
+// Reports (SCR-07, D-55). Team performance for the chosen range, and the monthly management report. Aggregates only: no customer data.
+export const REPORT_TEAM = {
+  kpis: [
+    { id: 'M-03', key: 'caseTime', value: '۱۸ دقیقه', delta: -12, good: 'down' },
+    { id: 'M-02', key: 'escCoverage', value: '۹۱٪', delta: 6, good: 'up' },
+    { id: 'M-08', key: 'recontact', value: '۹٪', delta: -2, good: 'down' },
+    { id: 'M-05', key: 'spamShare', value: '۴٪', delta: -9, good: 'down' },
+    { id: 'M-12', key: 'acw', value: '۴۸ ثانیه', delta: -15, good: 'down' },
+    { id: 'M-06', key: 'catAccuracy', value: null },
+  ],
+  byCat: [
+    { cat: 'C2', n: 912, prev: 780 }, { cat: 'C1', n: 604, prev: 650 }, { cat: 'TV', n: 331, prev: 298 },
+    { cat: 'B4', n: 240, prev: 251 }, { cat: 'B3', n: 188, prev: 176 }, { cat: 'B1', n: 120, prev: 133 }, { cat: 'UNK', n: 71, prev: 102 },
+  ],
+  byChannel: [{ ch: 'chat', n: 1688 }, { ch: 'phone', n: 778 }],
+  agents: [
+    { name: 'سارا رحیمی', handled: 512, aht: '۶:۱۰', esc: '۱۱٪', recontact: '۸٪' },
+    { name: 'امید فرهادی', handled: 455, aht: '۷:۴۲', esc: '۱۴٪', recontact: '۱۰٪' },
+    { name: 'نازنین کاظمی', handled: 561, aht: '۵:۳۵', esc: '۹٪', recontact: '۷٪' },
+    { name: 'کیان مرادی', handled: 402, aht: '۸:۰۱', esc: '۱۶٪', recontact: '۱۲٪' },
+    { name: 'الهام یزدانی', handled: 536, aht: '۶:۵۰', esc: '۱۰٪', recontact: '۹٪' },
+  ],
+};
+
+export const REPORT_EXEC = {
+  months: ['آبان ۱۴۰۵'], // the prototype has one month of sample data; the product lists every closed month
+  headline: [
+    { key: 'volume', value: '۱۰٬۴۲۰', delta: 8, good: 'none' },
+    { key: 'caseTime', value: '۱۹ دقیقه', delta: -14, good: 'down' },
+    { key: 'recontact', value: '۹٪', delta: -3, good: 'down' },
+    { key: 'escalated', value: '۱٬۱۴۰', delta: 5, good: 'none' },
+  ],
+  trend: [
+    { m: 'خرداد', n: 8120 }, { m: 'تیر', n: 8740 }, { m: 'مرداد', n: 9310 },
+    { m: 'شهریور', n: 9020 }, { m: 'مهر', n: 9650 }, { m: 'آبان', n: 10420 },
+  ],
+  topIssues: [
+    { cat: 'C2', share: '۳۷٪', delta: 17 }, { cat: 'C1', share: '۲۴٪', delta: -7 }, { cat: 'TV', share: '۱۳٪', delta: 11 },
+  ],
+  incidents: [
+    { cat: 'C2', date: '۱۲ آبان', hours: '۳ ساعت', linked: 214 },
+    { cat: 'TV', date: '۲۵ آبان', hours: '۱ ساعت', linked: 46 },
+  ],
+  summary: 'حجم گفتگو نسبت به مهر ۸٪ بیشتر شد و بیشترش از پرداخت و فعال‌سازی بود؛ حادثهٔ درگاه در ۱۲ آبان به‌تنهایی ۲۱۴ گفتگو ساخت. با این حال زمان کل هر مورد ۱۴٪ کوتاه‌تر شد و سهم مشتری‌هایی که تا ۷ روز دوباره تماس گرفتند به ۹٪ رسید.',
+};

@@ -232,6 +232,9 @@
 | `DashSearch` | — | FR-DASH-02؛ فیلد ۵۲ پیکسلی، خط `border.strong`، فوکوس `focus.ring` با هالهٔ ۲۵٪؛ نتیجه‌ها در کارت زیر آن با گروه |
 | `HeaderSearch` | — | FR-UI-07؛ دکمه‌ای به شکل فیلد در انتهای `PageHeader`: ۳۲۰×۳۶، زمینهٔ `bg.raised`، خط `border.strong`، گوشهٔ ۸، آیکن ۱۶، متن `text.muted` و `Kbd` «⌘K»؛ hover زمینهٔ `bg.surface`. زیر ۹۶۰ فقط آیکن (D-52) |
 | `QuickTile` | — | FR-DASH-03؛ آیکن ۲۰ در مربع ۳۶ با زمینهٔ `bg.raised`، عدد `font.size.xl` وزن ۸۰۰ در گوشهٔ مقابل، عنوان ۱۴ و زیرنویس ۱۲ `text.muted`؛ گوشهٔ ۱۲؛ hover `bg.raised` و خط `border.strong`؛ عدد خطر `status.danger` |
+| `KpiTile` | — | FR-REP-01، FR-REP-03؛ عنوان ۱۲ با شناسهٔ شاخص (`M-xx`، `text.muted`)، عدد `font.size.xl`، تغییر با پیکان و `status.success` یا `status.danger` و متن پنهان «بهتر/بدتر»؛ شاخص بی‌جهت رنگ خنثی می‌گیرد. چند کاشی در یک قاب با خط جداکننده، نه کارت جدا |
+| `ReportSheet` | — | FR-REP-03؛ برگهٔ حداکثر ۹۲۰ پیکسل روی `bg.surface` با سر برگه (لوگو، عنوان)، پانویس حریم خصوصی؛ همان چیزی که در PDF چاپ می‌شود. در `@media print` ناوبری و دکمه‌ها پنهان |
+| `TrendBars` | — | FR-REP-03؛ ۶ ستون عمودی از صفر، ماه انتخاب‌شده `accent.solid`، بقیه `bg.selected`؛ عدد بالای هر ستون با جداکنندهٔ هزارگان؛ `role="img"` با برچسب کامل |
 | `CommandPalette` | — | SCR-04 |
 | `KbdHint` | — | نمایش میانبر |
 

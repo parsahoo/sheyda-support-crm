@@ -2,6 +2,7 @@
 // All UI text comes from locales/fa.json. Synthetic data lives in data.js.
 import { icon } from './icons.js';
 import * as D from './data.js';
+import { initReports, reportsView, REPORT_ACTIONS, onReportsClick, onReportsChange } from './reports.js';
 import { initLookup, lookupView, openRecord, adminLink, fileAccount, fileTxns, fileGifts, searchGroups } from './lookup.js';
 
 let FA = {};
@@ -66,16 +67,20 @@ const state = {
   flmDown: false,
   lk: { f: {} },
   custSel: null,
+  repRange: '30',
+  repMonth: 0,
+  repSummary: null,
+  repEdit: false,
 };
 
 /* ---------------- Shell ---------------- */
 const NAV = [
-  ['#/dash', 'grid', 'nav.dash'], ['#/work', 'inbox', 'nav.work'], ['#/lookup', 'fileSearch', 'nav.lookup'], ['#/lead', 'activity', 'nav.lead'],
+  ['#/dash', 'grid', 'nav.dash'], ['#/work', 'inbox', 'nav.work'], ['#/lookup', 'fileSearch', 'nav.lookup'], ['#/reports', 'barChart', 'nav.reports'],
   ['#/kb', 'book', 'nav.knowledge'], ['#/settings', 'settings', 'nav.settings'],
 ];
 
 function shell() {
-  const cur = state.route.startsWith('#/kb') ? '#/kb' : state.route.startsWith('#/lookup') ? '#/lookup' : state.route;
+  const cur = ['#/kb', '#/lookup', '#/reports'].find((p) => state.route.startsWith(p)) ?? state.route;
   return `
   <a class="skip" href="#main">${t('app.skipToContent')}</a>
   <div class="app">
@@ -112,8 +117,8 @@ function headerSearch() {
 
 function view() {
   if (state.route.startsWith('#/lookup')) return lookupView(header);
+  if (state.route.startsWith('#/reports')) return reportsView(header);
   switch (state.route) {
-    case '#/lead': return leadView();
     case '#/kb': return kbView();
     case '#/kb/quality': return qualityView();
     case '#/settings': return settingsView();
@@ -661,8 +666,8 @@ function customersBody() {
     </div>`;
 }
 
-/* ---------------- Lead (SCR-06) ---------------- */
-function leadView() {
+/* ---------------- Live tab of reports (SCR-06, D-55) ---------------- */
+function leadBody() {
   const max = Math.max(...D.VOLUME.map((v) => Math.max(v.n, v.avg)));
   const att = [
     { sev: 'danger', ico: 'activity', text: t('lead.spike', { category: t('category.C2'), n: 38, x: '۲٫۷' }), act: t('lead.declareIncident'), primary: true },
@@ -670,9 +675,7 @@ function leadView() {
     { sev: 'warning', ico: 'link', text: t('lead.unlinkedItem', { n: 6, category: t('category.C2') }), act: t('flm.title') },
     { sev: 'warning', ico: 'upload', text: t('lead.sendFailedItem', { n: 2 }), act: t('common.retry') },
   ];
-  return `${header(t('lead.title'), null, `<span class="badge success"><span class="live-dot"></span>${t('lead.fresh', { time: '۱۰:۵۲' })}</span>`)}
-  <div class="page">
-    <section class="blk" aria-labelledby="att-h"><h2 id="att-h">${t('lead.attention')}</h2>
+  return `<section class="blk" aria-labelledby="att-h"><h2 id="att-h">${t('lead.attention')}</h2>
       <ul class="att panel">${att.map((a) => `<li><span class="sev-${a.sev}">${icon(a.ico)}</span><p>${a.text}</p><button class="btn ${a.primary ? 'primary' : 'secondary'} sm" ${a.primary ? 'data-act="incident"' : ''}>${a.act}</button></li>`).join('')}</ul>
     </section>
     <nav class="strip" aria-label="${t('lead.title')}">
@@ -694,8 +697,7 @@ function leadView() {
         <div class="flm-health-h"><h2>${t('lead.flamingoHealth')}</h2><span class="badge ${state.flmDown ? 'danger' : 'success'}"><span class="dot"></span>${t(state.flmDown ? 'flm.down' : 'flm.up')}</span><div class="ph-sp"></div><button class="btn secondary sm" data-act="flmRetry">${t('flm.retry')}</button></div>
         <div class="panel"><dl class="kv" style="padding:var(--space-4)"><dt>${t('flm.status.pendingSend')}</dt><dd class="num" style="color:var(--color-status-warning)">${fa(2 + Object.values(state.flm).filter((x) => x.status === 'pending_send').length)}</dd><dt>${t('flm.status.submitted')}</dt><dd class="num">${fa(17)}</dd><dt>${t('flm.status.needsInfo')}</dt><dd class="num">${fa(1)}</dd></dl></div>
       </section>
-    </div>
-  </div>`;
+    </div>`;
 }
 function incidentDialog() {
   const body = `<div class="field"><label for="i-b">${t('lead.incidentBanner')}</label><input class="input" id="i-b" value="${esc(t('hc.incident', { category: t('category.C2') }))}"></div>
@@ -851,6 +853,7 @@ function toast(text, actionLabel, onAction, ms = 4000) {
 
 /* ---------------- Events ---------------- */
 const ACTIONS = {
+  ...REPORT_ACTIONS,
   palette, theme: () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('proto.theme', state.theme); document.documentElement.dataset.theme = state.theme; render(); },
   status: (el) => menu(el, ['available', 'break', 'offline'].map((s) => [t(`status.${s}`), 'activity', () => { state.status = s; render(); }])),
   resolve: wrapupDialog, escalate: escalateDialog,
@@ -897,6 +900,7 @@ function bind() {
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-act]');
   if (a && ACTIONS[a.dataset.act] && !a.disabled) { e.preventDefault(); ACTIONS[a.dataset.act](a); return; }
+  if (onReportsClick(e)) return;
   const tg = e.target.closest('[data-toggle]'); if (tg) { togglePanel(tg.dataset.toggle); return; }
   // Admin panel deep link (D-41): audit first, then a new tab. The prototype has no real panel URL, so it only confirms.
   const ad = e.target.closest('[data-admin]'); if (ad) { e.stopPropagation(); toast(t('admin.opened')); return; }
@@ -940,7 +944,7 @@ document.addEventListener('submit', (e) => {
 });
 let lkTimer = 0;
 const setLkFilter = (el) => { state.lk = { f: { ...state.lk.f, [el.dataset.lkf]: el.value.trim() || undefined } }; render(); };
-document.addEventListener('change', (e) => { if (e.target.matches('select[data-lkf]')) setLkFilter(e.target); });
+document.addEventListener('change', (e) => { if (e.target.matches('select[data-lkf]')) setLkFilter(e.target); else onReportsChange(e); });
 document.addEventListener('input', (e) => {
   if (e.target.matches('input[data-lkf]')) { clearTimeout(lkTimer); const el = e.target; lkTimer = setTimeout(() => setLkFilter(el), 300); return; }
   if (e.target.id !== 'cmp') return;
@@ -970,7 +974,9 @@ document.addEventListener('keydown', (e) => {
     if (n) { state.conv = n.id; render(); $(`[data-conv="${n.id}"]`)?.focus(); }
   }
 });
-window.addEventListener('hashchange', () => { if (location.hash === '#/customers') { location.replace('#/lookup/customers'); return; } state.route = location.hash || '#/dash'; render(); $('#main')?.focus(); });
+// Old addresses keep working: customers moved into lookup (D-53), live team into reports (D-55).
+const MOVED = { '#/customers': '#/lookup/customers', '#/lead': '#/reports/live' };
+window.addEventListener('hashchange', () => { const moved = MOVED[location.hash]; if (moved) { location.replace(moved); return; } state.route = location.hash || '#/dash'; render(); $('#main')?.focus(); });
 
 function render() {
   const ae = document.activeElement;
@@ -986,6 +992,7 @@ function render() {
   if (keepId) { const el = document.getElementById(keepId); el?.focus(); if (sel && el?.setSelectionRange) el.setSelectionRange(...sel); }
 }
 
+initReports({ leadBody: () => leadBody(), cat, t, fa, esc, icon, D, state, render: () => render(), toast: (...a) => toast(...a) });
 initLookup({ customersBody: () => customersBody(), t, fa, esc, icon, D, state, render: () => render(), toast: (...a) => toast(...a), dialog: (...a) => dialog(...a), $, $$ });
 
 async function boot() {
@@ -997,6 +1004,7 @@ async function boot() {
     throw err;
   }
   document.title = `${t('nav.dash')} · ${t('app.name')}`;
+  if (MOVED[location.hash]) history.replaceState(null, '', MOVED[location.hash]);
   state.route = location.hash || '#/dash';
   render();
 }

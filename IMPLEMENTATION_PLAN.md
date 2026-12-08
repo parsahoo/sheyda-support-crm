@@ -15,7 +15,7 @@
 |---|---|---|---|
 | ن۱ | S1–S4 | ۲۱ آذر تا ۱۶ بهمن ۱۴۰۵ | همهٔ سناریوهای ن۱ در `10-test-scenarios.md` (جریان‌های FL-01..FL-08، FL-12 و سناریوهای مشترک X) در Playwright و تست قرارداد سبز، بدون ایراد critical؛ axe ۰ serious؛ k6 NFR-SCALE-01. |
 | پایلوت ن۱ + ن۲ | S5–S6 | ۱۷ بهمن تا ۱۴ اسفند ۱۴۰۵ | سناریوهای ن۲ (FL-09، FL-13، FL-14، استعلام با زبانهٔ مشتری‌ها) سبز؛ کار نگه‌داری ضبط تأیید شد؛ M-06 ≥ ۹۰٪ در نمونهٔ هفتگی؛ هیچ ایراد critical باز از پایلوت. |
-| ن۳ | S7–S8 | ۱۴ فروردین تا ۱۰ اردیبهشت ۱۴۰۶ | سناریوهای ن۳ (FL-10، FL-11) سبز؛ کلید قطع AI < ۵ ثانیه؛ دروازهٔ هر دسته از دادهٔ واقعی. |
+| ن۳ | S7–S8 | ۱۴ فروردین تا ۱۰ اردیبهشت ۱۴۰۶ | سناریوهای ن۳ (FL-10، FL-11، گزارش مدیریتی TS-REP) سبز؛ کلید قطع AI < ۵ ثانیه؛ دروازهٔ هر دسته از دادهٔ واقعی. |
 
 ## S1 · ۲۱ آذر تا ۴ دی ۱۴۰۵ (2026-12-12 → 2026-12-25) · FE 8.5 / BE 9 روز
 
@@ -85,7 +85,7 @@
 | TSK-041 | ST-25 | BE | 0.5 | Flamingo webhook (HMAC, idempotent) + ticket.updated socket |
 | TSK-042 | ST-26 | BE | 1 | Outbox worker (BullMQ, backoff x5) + nightly reconciliation 03:00 |
 | TSK-043 | ST-27 | BE | 1 | Lead overview API + attention rules |
-| TSK-044 | ST-27 | FE | 1 | Live team UI (SCR-06) |
+| TSK-044 | ST-27 | FE | 1 | Live team UI (SCR-06) as the «زنده» tab of /reports, role/version tabs, /lead redirect |
 | TSK-045 | ST-28 | BE | 1 | Spike detector job + incidents API + SMS broadcast via Outbox |
 | TSK-046 | ST-28 | FE | 0.5 | Incident declare/resolve dialogs |
 | TSK-048 | ST-29 | FE | 2 | KB list (responsive columns) + editor drawer + preview panel |
@@ -123,7 +123,7 @@
 | TSK-033 | ST-20 | FE | 1 | Lookup customers tab (merged page SCR-15, D-53): search, filters, table, open file |
 | TSK-060 | ST-37 | BE | 1 | Activation API (idempotent, 20/day, audit) + dialog |
 | TSK-061 | ST-38 | BE | 2 | Recording announce + retention job + transcript masking |
-| TSK-062 | ST-39 | FE | 2 | Reports API + SCR-07 charts + CSV |
+| TSK-062 | ST-39 | FE | 2 | Reports API + «عملکرد تیم» tab (/reports/team) charts + CSV |
 | TSK-063 | ST-40 | BE | 2 | Callback queue + My requests (OTP) + two-way notes + category guide |
 | TSK-071 | ST-48 | FE | 1 | File sections (account, gift codes) + transaction drawer with copy buttons |
 | TSK-072 | ST-48 | BE | 0.5 | Diagnosis rule paymentPending + customer gift-codes API |
@@ -148,7 +148,7 @@
 
 **خروج S6:** همهٔ سناریوهای `TS-*` داستان‌های این اسپرینت سبز؛ هیچ سناریوی قرمزی به اسپرینت بعد نمی‌رود.
 
-## S7 · ۱۴ فروردین تا ۲۷ فروردین ۱۴۰۶ (2027-04-03 → 2027-04-16) · FE 5.5 / BE 8.5 روز
+## S7 · ۱۴ فروردین تا ۲۷ فروردین ۱۴۰۶ (2027-04-03 → 2027-04-16) · FE 7 / BE 10 روز
 
 | تسک | داستان | نقش | روز | شرح |
 |---|---|---|---|---|
@@ -158,15 +158,19 @@
 | TSK-067 | ST-43 | FE | 2 | Suggestion pipeline + composer ghost text + outcome buttons |
 | TSK-068 | ST-44 | BE | 3 | Learning jobs (collect, cluster, compare, promote, retire, expire) |
 | TSK-069 | ST-45 | FE | 1 | Assistant quality page + kill switch + gate auto-downgrade |
+| TSK-100 | ST-56 | BE | 1.5 | Monthly aggregate job + GET /reports/exec (closed months, Tehran boundaries, aggregates only) |
+| TSK-101 | ST-56 | FE | 1.5 | «گزارش مدیریتی» tab: ReportSheet, KpiTile, TrendBars, month picker, summary edit |
 | TSK-096 | ST-55 | FE | 1.5 | S7 scenario suite: Playwright + axe scenarios (UI flows, states, RTL, mobile) for stories closed in this sprint |
 | TSK-097 | ST-55 | BE | 1.5 | S7 scenario suite: API, contract and integration scenarios (RBAC negative, audit row, PII mask, idempotency, outage) for stories closed in this sprint |
 
 **خروج S7:** همهٔ سناریوهای `TS-*` داستان‌های این اسپرینت سبز؛ هیچ سناریوی قرمزی به اسپرینت بعد نمی‌رود.
 
-## S8 · ۲۸ فروردین تا ۱۰ اردیبهشت ۱۴۰۶ (2027-04-17 → 2027-04-30) · FE 1.5 / BE 1.5 روز
+## S8 · ۲۸ فروردین تا ۱۰ اردیبهشت ۱۴۰۶ (2027-04-17 → 2027-04-30) · FE 1.5 / BE 3.5 روز
 
 | تسک | داستان | نقش | روز | شرح |
 |---|---|---|---|---|
+| TSK-102 | ST-56 | BE | 1 | Summary draft via AiProvider from aggregates only + PUT summary with versions (audit) |
+| TSK-103 | ST-56 | BE | 1 | Server-side A4 PDF (headless Chromium, self-hosted font) + AuditLog report.export |
 | TSK-098 | ST-55 | FE | 1.5 | S8 scenario suite: Playwright + axe scenarios (UI flows, states, RTL, mobile) for stories closed in this sprint |
 | TSK-099 | ST-55 | BE | 1.5 | S8 scenario suite: API, contract and integration scenarios (RBAC negative, audit row, PII mask, idempotency, outage) for stories closed in this sprint |
 

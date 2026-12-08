@@ -502,3 +502,51 @@ button.txn:focus-visible { outline: 2px solid var(--color-accent-text); outline-
   .toasts { inset-inline: var(--space-3); bottom: calc(var(--size-touch) + var(--space-6)); }
   .proto { display: none; } /* prototype-only tool; the desk on a phone is for reading and replying */
 }
+
+/* ---------- Reports (SCR-06, SCR-07, D-55) ---------- */
+.page.rp { gap: var(--space-6); }
+.page.rp > .tabs { margin-bottom: 0; }
+.rp-range { margin: calc(var(--space-2) * -1) 0 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); background: var(--color-bg-surface); overflow: hidden; }
+.kpi { display: grid; gap: var(--space-1); align-content: start; padding: var(--space-4); border-inline-start: 1px solid var(--color-border-subtle); margin-inline-start: -1px; }
+.kpi-l { display: flex; gap: var(--space-2); align-items: baseline; justify-content: space-between; font-size: var(--font-size-xs); color: var(--color-text-secondary); font-weight: 600; }
+.kpi-id { font-weight: 500; color: var(--color-text-muted); direction: ltr; }
+.kpi b { font-size: var(--font-size-xl); line-height: var(--font-size-xl-lh); font-variant-numeric: tabular-nums; }
+.kpi-d { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); align-items: baseline; font-size: var(--font-size-xs); }
+.kpi-na { margin: 0; font-size: var(--font-size-xs); }
+.dl { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-text-secondary); }
+.dl.good { color: var(--color-status-success); }
+.dl.bad { color: var(--color-status-danger); }
+.dl .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sheet { width: 100%; max-width: 920px; margin-inline: auto; display: grid; gap: var(--space-8); padding: var(--space-8); background: var(--color-bg-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); }
+.sheet-h { display: flex; gap: var(--space-4); align-items: center; justify-content: space-between; padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border-subtle); }
+.sheet-h h2 { margin: 0; font-size: var(--font-size-lg); }
+[data-theme="dark"] .sheet-h img { filter: invert(1); }
+.sheet h3 { margin: 0; font-size: var(--font-size-md); font-weight: 700; }
+.sheet-sum { margin: 0; font-size: var(--font-size-md); line-height: 2; max-width: 70ch; }
+.ex-ai { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; }
+.sheet .kpis { background: transparent; }
+.kpis.k4 { grid-template-columns: repeat(4, 1fr); }
+.trend { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-3); align-items: end; height: 180px; }
+.tr-c { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: var(--space-1); height: 100%; font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.tr-c i { align-self: end; width: 100%; max-width: 56px; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--color-bg-selected); }
+.tr-c i.cur { background: var(--color-accent-solid); }
+.top3 { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); counter-reset: n; }
+.top3 li { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1) var(--space-3); align-items: baseline; padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border-subtle); }
+.top3 li > .hint, .top3 li > .dl { grid-column: auto; font-size: var(--font-size-xs); }
+.sheet-f { display: flex; align-items: center; gap: var(--space-2); margin: 0; padding-top: var(--space-4); border-top: 1px solid var(--color-border-subtle); }
+@media (max-width: 960px) { .kpis.k4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 767px) { .sheet { padding: var(--space-4); gap: var(--space-6); } .trend { height: 140px; gap: var(--space-1); } }
+@media print {
+  .rail, .ph, .tabs, .toasts, .proto, .skip, .ex-ai .btn { display: none !important; }
+  .view, .page { overflow: visible !important; padding: 0 !important; }
+  .sheet { border: 0; padding: 0; max-width: none; }
+}
+.sheet td, .sheet th { white-space: nowrap; }
+.page.rp > *, .sheet > *, .sheet .two > * { min-width: 0; }
+.sheet .tbl-x { overflow-x: auto; }
+@media (max-width: 767px) {
+  .sheet .two, .rp .two { grid-template-columns: 1fr; }
+  .sheet-h { flex-wrap: wrap-reverse; }
+  .kpis.k4 { grid-template-columns: 1fr 1fr; }
+}

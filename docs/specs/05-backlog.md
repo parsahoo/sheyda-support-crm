@@ -23,6 +23,7 @@
 | EP-13 | دستیار و یادگیری | Agent assist & learning | v3 | پیشنهاد، یادگیری خودکار، کیفیت دستیار | 6 |
 | EP-14 | استعلام و پیوند پنل مدیریت | Admin panel lookups & links | v1 + v2 | دادهٔ تکمیلی تراکنش، لینک پنل با لاگ، صفحهٔ استعلام، کد هدیه، کاتالوگ، کانال زنده (D-37..D-42) | 8.5 |
 | EP-15 | سناریوهای تست و دروازهٔ کیفیت | Test scenarios & quality gates | v1 + v2 + v3 | `10-test-scenarios.md`، مجموعهٔ سناریوی هر اسپرینت، دروازهٔ خروج نسخه | 24 |
+| EP-16 | گزارش مدیریتی | Management report | v3 | برگهٔ ماهانه با عدد تجمیعی، خلاصهٔ دستیار، PDF با لاگ (D-55) | 5 |
 
 ## ۲. ظرفیت در برابر برنامه (Capacity check)
 
@@ -34,8 +35,8 @@
 | S4 | 6.5 | 8.5 | 15 | ۱۸ | در ظرفیت؛ پایان ن۱ |
 | S5 | 7.5 | 8.5 | 16 | ۱۸ | در ظرفیت؛ ن۲ + شروع پایلوت |
 | S6 | 1.5 | 3 | 4.5 | ۱۸ | در ظرفیت؛ پایلوت و تثبیت؛ ظرفیت خالی برای رفع ایرادهای سناریو |
-| S7 | 5.5 | 8.5 | 14 | ۱۸ | در ظرفیت؛ ن۳ |
-| S8 | 1.5 | 1.5 | 3 | ۱۸ | در ظرفیت؛ تثبیت ن۳؛ ظرفیت خالی برای رفع ایرادهای سناریو |
+| S7 | 7 | 10 | 17 | ۱۸ | در ظرفیت؛ ن۳ |
+| S8 | 1.5 | 3.5 | 5 | ۱۸ | در ظرفیت؛ تثبیت ن۳؛ ظرفیت خالی برای رفع ایرادهای سناریو |
 
 **قاعدهٔ برش (MoSCoW):** اگر اسپرینتی بیش از ظرفیت شد، اول تسک‌های داستان‌های P1 همان اسپرینت به اسپرینت بعد می‌روند؛ P0 جابه‌جا نمی‌شود مگر با تصمیم ثبت‌شده در `DECISIONS.md`.
 
@@ -335,14 +336,14 @@
 
 **ST-27** · P0 · P-03 — به‌عنوان مسئول تیم، می‌خواهم اول کارهای فوری را ببینم
 
-- نیازها: FR-LEAD-01, FR-LEAD-02, FR-LEAD-05, FR-LEAD-06
+- نیازها: FR-LEAD-01, FR-LEAD-02, FR-LEAD-05, FR-LEAD-06, FR-REP-06
 - صفحه‌ها: SCR-06 · جریان‌ها: FL-04
 - معیار پذیرش: همهٔ Given/When/Then نیازهای بالا در `01-prd.md` §۷ و صفحه‌ها در `03-screens/` + تست E2E جریان‌های بالا سبز + axe بدون خطای serious.
 
 | تسک | شرح | نقش | روز | اسپرینت |
 |---|---|---|---|---|
 | TSK-043 | Lead overview API + attention rules | BE | 1 | S3 |
-| TSK-044 | Live team UI (SCR-06) | FE | 1 | S3 |
+| TSK-044 | Live team UI (SCR-06) as the «زنده» tab of /reports, role/version tabs, /lead redirect | FE | 1 | S3 |
 
 **ST-28** · P0 · P-03 — به‌عنوان مسئول تیم، می‌خواهم جهش را همان ساعت ببینم و حادثه اعلام کنم
 
@@ -476,7 +477,7 @@
 
 | تسک | شرح | نقش | روز | اسپرینت |
 |---|---|---|---|---|
-| TSK-062 | Reports API + SCR-07 charts + CSV | FE | 2 | S5 |
+| TSK-062 | Reports API + «عملکرد تیم» tab (/reports/team) charts + CSV | FE | 2 | S5 |
 
 **ST-40** · P1 · P-01 — به‌عنوان مشتری، می‌خواهم تماس برگشتی بگیرم و درخواست‌هایم را ببینم
 
@@ -665,6 +666,21 @@
 | TSK-097 | S7 scenario suite: API, contract and integration scenarios (RBAC negative, audit row, PII mask, idempotency, outage) for stories closed in this sprint | BE | 1.5 | S7 |
 | TSK-098 | S8 scenario suite: Playwright + axe scenarios (UI flows, states, RTL, mobile) for stories closed in this sprint | FE | 1.5 | S8 |
 | TSK-099 | S8 scenario suite: API, contract and integration scenarios (RBAC negative, audit row, PII mask, idempotency, outage) for stories closed in this sprint | BE | 1.5 | S8 |
+
+### EP-16 — گزارش مدیریتی (Management report) · v3
+
+**ST-56** · P1 · P-03، P-07 — به‌عنوان مسئول تیم، می‌خواهم گزارش ماهانهٔ مدیریتی را با یک کلیک PDF بگیرم تا برای مدیرعامل و هیئت‌مدیره بفرستم
+
+- نیازها: FR-REP-03, FR-REP-04, FR-REP-05
+- صفحه‌ها: SCR-07 · جریان‌ها: —
+- معیار پذیرش: همهٔ Given/When/Then نیازهای بالا در `01-prd.md` §۷ و صفحه‌ها در `03-screens/` + سناریوهای TS-REP-04..09 سبز + axe بدون خطای serious.
+
+| تسک | شرح | نقش | روز | اسپرینت |
+|---|---|---|---|---|
+| TSK-100 | Monthly aggregate job + GET /reports/exec (closed months, Tehran boundaries, aggregates only) | BE | 1.5 | S7 |
+| TSK-101 | «گزارش مدیریتی» tab: ReportSheet, KpiTile, TrendBars, month picker, summary edit | FE | 1.5 | S7 |
+| TSK-102 | Summary draft via AiProvider from aggregates only + PUT summary with versions (audit) | BE | 1 | S8 |
+| TSK-103 | Server-side A4 PDF (headless Chromium, self-hosted font) + AuditLog report.export | BE | 1 | S8 |
 
 ## ۴. تعریف «انجام شد» (Definition of Done)
 
