@@ -180,7 +180,7 @@ svg.i.s16 { width: 16px; height: 16px; }
 .q-list { list-style: none; margin: 0; padding: var(--space-1) 0; }
 .q-row { display: grid; grid-template-columns: 20px 1fr auto; gap: 2px var(--space-3); padding: var(--space-3) var(--space-4); cursor: pointer; border-inline-start: 2px solid transparent; }
 .q-row:hover { background: var(--color-bg-raised); }
-.q-row[aria-selected="true"] { background: var(--color-bg-raised); border-inline-start-color: var(--color-text-primary); }
+.q-row[aria-selected="true"] { background: var(--color-bg-raised); }
 .q-row .ch { grid-row: span 2; color: var(--color-text-muted); padding-top: 2px; }
 .q-row .nm { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .q-row .tm { font-size: var(--font-size-xs); color: var(--color-text-muted); }
